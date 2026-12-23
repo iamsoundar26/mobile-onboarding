@@ -228,7 +228,8 @@ const A={
 function installed(){
   const man=S.manual,id=S.run;S.installed=true;S.install=100;S.wins.installer.open=false;S.wins.connector.open=man;S.con.signing=true;S.chat.push({ok:STEPS[0][0]});
   track('Connector installed, signed in with one-time code');render();focusWin(man?'connector':'web');render();
-  wait(man?1600:1100).then(()=>{if(id!==S.run)return;S.con.signing=false;S.chat.push({ok:STEPS[1][0],sub:'Signed in as '+myEmail()});Pal.react('happy',1500);if(man)focusWin('web');render();});
+  wait(man?1600:1100).then(()=>{if(id!==S.run)return;S.con.signing=false;S.chat.push({ok:STEPS[1][0],sub:signedAs()});
+Pal.react('happy',1500);if(man)focusWin('web');render();});
 }
 async function syncLoop(){
   const id=S.run,y=S.sync,dead=()=>id!==S.run||y!==S.sync;

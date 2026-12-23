@@ -217,7 +217,7 @@ Object.assign(A,{
 /* sign-up finished: before, it went to the questions; now it goes on from the Tally answer */
 const obEnter0=A.obEnter;
 /* 22 Dec: a short loading screen after sign-up or log-in, then Zane's first screen with their name */
-function bootScreen(o,back){if(FAST)return;const first=o.first||'there',L=back?[`Welcome back, ${first}`]:['Creating your account',`Setting up your workspace, ${first}`,`Getting ${NAME} ready`];
+function bootScreen(o,back){if(FAST)return;const f=esc(o.first||''),L=back?[f?`Welcome back, ${f}`:'Welcome back']:['Creating your account',f?`Setting up your workspace, ${f}`:'Setting up your workspace',`Getting ${NAME} ready`];
   let el=document.getElementById('boot');if(el)el.remove();el=document.createElement('div');el.id='boot';el.setAttribute('role','status');
   el.innerHTML=`<div class="bt"><span class="btlogo"><img src="assets/favicon-light.svg" alt=""></span><span class="btface">${palSVG()}</span><p class="btl">${L[0]}</p><div class="btbar"><i></i></div><p class="btn2">AI Accountant</p></div>`;
   document.body.append(el);const bar=el.querySelector('.btbar i'),line=el.querySelector('.btl'),each=back?1100:850;
@@ -225,8 +225,8 @@ function bootScreen(o,back){if(FAST)return;const first=o.first||'there',L=back?[
   L.slice(1).forEach((t,i)=>setTimeout(()=>{line.classList.add('out');setTimeout(()=>{line.textContent=t;line.classList.remove('out');},180);},each*(i+1)));
   setTimeout(()=>{el.classList.add('done');setTimeout(()=>el.remove(),400);},each*L.length+200);}
 A.obEnter=()=>{const o=S.ob,m=o.dm;if(!m)return obEnter0();const back=S.page==='login';
-  if(!o.first&&o.email){let u=null;try{u=JSON.parse(localStorage.getItem('zane.last.11'));}catch(e){}if(u&&u.email===o.email.trim())Object.assign(o,{first:u.first,last:u.last});else{const n=o.email.split('@')[0].split(/[._-]/)[0];o.first=n.charAt(0).toUpperCase()+n.slice(1);}}
-  if(o.sso==='WhatsApp'||!o.email)Object.assign(o,{first:o.first||'Asha',last:o.last||'Rao',email:o.email||'asha@inter-test.in'});
+  /* fix 5 (23 Dec): only a name the user gave us. No guess from the email, no sample name after WhatsApp */
+  if(!o.first&&o.email){let u=null;try{u=JSON.parse(localStorage.getItem('zane.last.11'));}catch(e){}if(u&&u.email===o.email.trim())Object.assign(o,{first:u.first,last:u.last});}
   try{const u=JSON.stringify({first:o.first,last:o.last,email:o.email.trim()});sessionStorage.setItem(USER,u);localStorage.setItem('zane.last.11',u);}catch(e){}bootScreen(o,back);
   o.name=[o.first,o.last].map(x=>x.trim()).filter(Boolean).join(' ');o.email=o.email.trim();o.pw='';o.biz=guessBiz(o.email);S.page='welcome';S.chatSetup=true;m.auth=true;o.vf=null;
   if(m.where){o.fresh=true;return carryOn();}             // signed up after the Tally answer
@@ -268,7 +268,8 @@ function morph(a,b){
 function demoDraw(){
   const m=dm(),pre=dmPre()&&inChat(),busy=pre&&!!m&&['run','value'].includes(m.phase);
   const mode=!m||!m.goal||!inChat()||cardMode()?'':busy?'side':m.view?'over':'';      // beside the chat while the demo runs; over the page when asked for again
-  AI.classList.toggle('vpre',pre);AI.classList.toggle('signed',!!(S.ob.email&&S.ob.name));AI.classList.toggle('dmside',!!mode);AI.classList.toggle('dmover',mode==='over');AI.classList.toggle('dmbusy',busy&&m.phase==='run');
+  AI.classList.toggle('vpre',pre);AI.classList.toggle('signed',!!(S.ob.email&&S.ob.name)||!!(m&&m.auth));
+AI.classList.toggle('dmside',!!mode);AI.classList.toggle('dmover',mode==='over');AI.classList.toggle('dmbusy',busy&&m.phase==='run');
   let p=$('#dpanel');if(!p){p=document.createElement('div');p.id='dpanel';p.hidden=true;p.setAttribute('aria-label','What Zane is doing');AI.append(p);}
   if(!mode){if(!p.hidden&&!p.classList.contains('leave')){p.classList.add('leave');setTimeout(()=>{if(p.classList.contains('leave')){p.hidden=true;p.classList.remove('leave');}},calm()?0:320);}}
   else{p.classList.remove('leave');p.hidden=false;const h=panelHTML(mode==='over');if(p._h!==h){const first=!p._h;p._h=h;const t=document.createElement('div');t.innerHTML=h;

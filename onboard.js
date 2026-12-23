@@ -5,7 +5,8 @@ const PHONE=new URLSearchParams(location.search).has('phone');   // inside mobil
 const SAVE='zane.onboarding.11'+(PHONE?'.phone':'');if(PHONE){try{localStorage.removeItem(SAVE);}catch(e){}document.getElementById('bar').hidden=true;}
 const newOb=()=>({step:0,name:'',first:'',last:'',email:'',pw:'',terms:false,show:false,sso:'',err:{},biz:'',goal:'',where:'',sent:false,ca:'',mode:'auto',qa:[],busy:false,done:false});
 const bizName=()=>S.connected?'Inter Test':S.ob&&S.ob.biz||'My company';   // a guess from the email until Tally tells us
-const myEmail=()=>S.ob&&S.ob.email||'you@yourcompany.com';
+const myEmail=()=>S.ob&&S.ob.email||'';   // fix 5: never a made-up email
+const signedAs=()=>myEmail()?'Signed in as '+myEmail():'Signed in';
 
 /* the name in a work email is a first guess, until Tally gives the real one; a personal email tells us nothing */
 function guessBiz(e){const d=(e.split('@')[1]||'').split('.')[0];return !d||/^(gmail|yahoo|hotmail|outlook|icloud|rediffmail|proton|live)$/i.test(d)?'':d.split(/[-_]/).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');}
@@ -56,6 +57,8 @@ function authHTML(){
     <ol>${STEPS.map(([t],i)=>`<li>${ck('done',18)}${i?t:`<span>${t}<small>A small app that lets AI Accountant read your Tally.</small></span>`}</li>`).join('')}</ol>
 </div><p class="pvn">Prefer to do it yourself? You can set up manually too.</p></div>`
   :`<div class="aul"><h2>Trusted by businesses and CAs</h2><div class="tst">${TST.map(([q,n,w],i)=>`<figure data-i="${i}">${ic('sparkles',16)}<blockquote>“${q}”</blockquote><figcaption><div><b>${n}</b><small>${w}</small></div><span role="img" aria-label="5 out of 5 stars">${ic('star',11).repeat(5)}</span></figcaption></figure>`).join('')}</div><div class="tdots">${TST.map((t,i)=>`<button type="button" data-t="${i}" aria-label="Review ${i+1}"></button>`).join('')}</div><dl>${[['98%','Time saved'],['1,000+','Firms onboarded'],['95%','Accuracy']].map(([a,b])=>`<div><dt>${b}</dt><dd>${a}</dd></div>`).join('')}</dl></div>`;
+  /* fix 5 (23 Dec): WhatsApp asks first, and says what it is for, before anything opens */
+  if(o.waAsk)return `<div class="au" data-n="${tst}">${left}<div class="aur"><section class="auf wask"><span class="waic big">${ic('message-circle',22)}</span><h1>Sign in with WhatsApp?</h1><p>We’ll open WhatsApp to sign you in with your phone number.</p><p>If you continue, you agree to the <button type="button" class="lk" data-a="obLink">Terms of Service</button> and <button type="button" class="lk" data-a="obLink">Privacy Policy</button>.</p><div class="waq"><button type="button" class="btn" data-a="obWaYes">Yes, open WhatsApp</button><button type="button" class="btn o" data-a="obWaNo">Go back</button></div></section></div></div>`;
   if(o.sso)return `<div class="au" data-n="${tst}">${left}<div class="aur"><section class="auf opening">${o.sso==='WhatsApp'?`<span class="waic big">${ic('message-circle',22)}</span>`:`<img src="assets/${o.sso.toLowerCase()}.webp" width="32" height="32" alt="">`}<div><h1>Opening ${o.sso}...</h1><p>You'll return to AI Accountant automatically</p></div><div class="dotx" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ul><li>${ic('lock-keyhole',14)} This connection is encrypted</li>${o.sso==='WhatsApp'?'<li>• We only receive your name and phone number</li><li>• Nothing is sent to your contacts</li>':`<li>• We only receive your name and email from ${o.sso}</li><li>• We never store your ${o.sso} password</li>`}</ul></section></div></div>`;
   return `<div class="au" data-n="${tst}">${left}<div class="aur"><section class="auf">${o.step===0&&(o.vf||(o.dm&&o.dm.goal))?'<button type="button" class="lk" data-a="vfBack" style="margin-bottom:16px">Back to chat</button>':''}<h1>${up?'Create your account':'Welcome Back'}</h1><p>${up?(vChecked().length?'Your supplier check will be saved. ':'')+'Next, connect TallyPrime. It needs Windows 10 or newer.':'Continue where you left off'
 }</p>
@@ -99,7 +102,13 @@ Object.assign(A,{
   obAuth:v=>{S.page=v;Object.assign(S.ob,{pw:'',show:false,err:{}});setTimeout(()=>$(v==='signup'?'#su-first':'#su-email')?.focus(),0);},
   obEye:()=>{S.ob.show=!S.ob.show;},
   obLink:()=>toast('This opens the real page in the product'),
-  obSso:p=>{const o=S.ob,id=S.run;o.sso=p;track('Continue with '+p);wait(1600).then(()=>{if(id!==S.run||S.ob!==o)return;o.sso='';Object.assign(o,{first:'Asha',last:'Rao',email:'asha@inter-test.in'});A.obEnter();render();});},
+  obSso:p=>{const o=S.ob,id=S.run;if(p==='WhatsApp'&&!o.waOk){o.waAsk=true;track('Asked to agree before WhatsApp');setTimeout(()=>$('.wask .btn')?.focus(),0);return;}
+    o.waOk=false;o.sso=p;track('Continue with '+p);wait(1600).then(()=>{if(id!==S.run||S.ob!==o)return;o.sso='';
+    /* fix 5: WhatsApp gives no name or email here, so none is shown. Google and Microsoft give the sample account below */
+    Object.assign(o,p==='WhatsApp'?{first:'',last:'',email:'',via:'WhatsApp'}:{first:'Asha',last:'Rao',email:'asha@inter-test.in',via:p});A.obEnter();render();});},
+  obWaYes:()=>{const o=S.ob;o.waAsk=false;o.waOk=true;track('Agreed to sign in with WhatsApp');A.obSso('WhatsApp');},
+  obWaNo:()=>{S.ob.waAsk=false;track('Went back from WhatsApp');setTimeout(()=>$('.wa')?.focus(),0);},
+
   /* fix 4 (23 Dec): Create Account stays active. On tap, each field says what is missing, and the first one gets the focus */
   obSignup:()=>{if(canAuth())return A.obEnter();const o=S.ob,e=o.err={},x=strength(o.pw),m=o.email.trim();
     if(!o.first.trim())e.first='Enter your first name.';

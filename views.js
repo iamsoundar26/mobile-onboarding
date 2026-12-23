@@ -89,7 +89,7 @@ function webHTML(){
 
 function conHTML(){
   const t=S.tally,c=S.con,live=c.saved&&t.running;
-  if(c.signing) return `<div class="body"><div class="login"><div><div class="logo" style="justify-content:center">${LOGO_B}AI Accountant</div><h2>Log In</h2><div class="mut sm">Log into AI Accountant to connect your tally</div><input value="${esc(myEmail())}" readonly><input type="password" value="••••••••••" readonly><button class="btn">Signing you in from your browser…</button></div></div></div>`;
+  if(c.signing) return `<div class="body"><div class="login"><div><div class="logo" style="justify-content:center">${LOGO_B}AI Accountant</div><h2>Log In</h2><div class="mut sm">Log into AI Accountant to connect your tally</div><input value="${esc(myEmail())}" placeholder="Your account" readonly><input type="password" value="••••••••••" readonly><button class="btn">Signing you in from your browser…</button></div></div></div>`;
   const card=(name,open,last,syncing)=>`<div class="cc"><div class="row"><span class="row b" style="justify-content:flex-start;gap:6px">${ic('building-2',13)}${name}</span><span class="chip ${open?'':'bad'}">${ic(open?'check':'circle-x',11)}${open?'Opened':'Closed'} in Tally</span></div>
     <div class="row" style="margin-top:8px"><span class="mut sm">Last sync: ${last}</span><span class="sync ${open?'':'dis'}">${ic('refresh-cw',11)}${syncing?'T2A syncing…':'Sync from Tally'}</span></div></div>`;
   let main;
@@ -109,7 +109,8 @@ function conHTML(){
   }
   return `<div class="body"><div class="cwrap"><div class="cside"><div class="cbrand"><div>${LOGO_B}AI Accountant</div><span class="sm mut">Tally Connector v1.2.60</span></div>
   <button class="${c.tab==='status'?'on':''}" data-a="tab" data-v="status">${ic('monitor',14)}Connection Status</button><button class="${c.tab==='config'?'on':''}" data-a="tab" data-v="config" data-g="con-config">${ic('settings',14)}Tally Configuration</button>
-  <div class="row sm" style="margin-top:auto;padding:0 6px"><span style="overflow:hidden;text-overflow:ellipsis">${esc(myEmail())}</span> ${ic('copy',13)}</div><button>${ic('log-out',14)}Log out</button></div><div class="cmain">${main}</div></div></div>`;
+  <div class="row sm" style="margin-top:auto;padding:0 6px"><span style="overflow:hidden;text-overflow:ellipsis">${esc(myEmail()||'Signed in')}</span>
+ ${ic('copy',13)}</div><button>${ic('log-out',14)}Log out</button></div><div class="cmain">${main}</div></div></div>`;
 }
 
 /* Tally: coordinates are pixels in the screenshot; y0 is where the Tally app starts inside it. */

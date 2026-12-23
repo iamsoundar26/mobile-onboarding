@@ -10,7 +10,7 @@ const asksNow=()=>S.chatSetup&&!S.ob.done;               // still on the two que
 const NOTES=[[/^Tally connected on port/,()=>[STEPS[2][0],'Port '+S.con.field]],[/^Sync started/,()=>[STEPS[3][0],`Inter Test, ${(+S.vouchers).toLocaleString('en-IN')} vouchers per request`]],[/^Sync complete/,()=>[STEPS[4][0],'Accounts, vendors, customers and vouchers']],
   [/^Bill read in ([\d.]+s), (\d+)/,m=>['I read your bill',`${m[2]} fields in ${m[1]}`]],[/^Vendor added/,()=>['Vendor added']],[/^Bill approved/,()=>['Bill approved']]];
 function note(e){if(/^Sync complete/.test(e))forget();if(!S.mode&&!S.manual)return;for(const[re,f]of NOTES){const m=e.match(re);if(m){const[ok,sub]=f(m);if(/^(Tally|Sync)/.test(e))S.chat=S.chat.filter(x=>x.ok!==ok);S.chat.push({ok,sub});return;}}}
-const ticks=n=>{const sub=['','Signed in as '+myEmail(),'Port '+S.tally.port,'Inter Test','Accounts, vendors, customers and vouchers'];STEPS.slice(0,n).forEach((x,i)=>S.chat.push({ok:x[0],sub:sub[i]}));};   // steps already finished
+const ticks=n=>{const sub=['',signedAs(),'Port '+S.tally.port,'Inter Test','Accounts, vendors, customers and vouchers'];STEPS.slice(0,n).forEach((x,i)=>S.chat.push({ok:x[0],sub:sub[i]}));};   // steps already finished
 
 /* ---------- the live step ---------- */
 const rowsHTML=r=>`<ol class="lrows">${r.map(([s,t,d,x])=>`<li class="${s}">${ck(s,18,s==='doing'&&!!x)}<div><b>${t}</b>${d?`<small>${d}</small>`:''}${x&&x!==true?x:''}</div></li>`).join('')}</ol>`;
@@ -24,7 +24,8 @@ function live(st){                                        // [key, small line, h
   const q=asking(),c=S.con,auto=S.mode==='auto';
   if(st.id==='suppliers')return supLive();
   if(st.id==='download')return['download','',STEPS[0][0],`<p class="obt">The Tally helper app is a small, free app that lets AI Accountant read your Tally. ${S.ob.dm?'It isn’t on this computer yet. ':''}Download it, then open the file to install it. I’ll check each step with you.</p><p class="obs">${ic('lock-keyhole',14)}<span>We only read your Tally. We never change or delete anything.</span></p>${btns(`<button class="btn xl" data-a="download" data-g="download">${ic('download',16)}Get Tally helper app</button>`)}`];
-  if(c.signing)return['login','',STEPS[1][0],`<p class="obt">I’m signing you in with this browser’s account, ${esc(myEmail())}.</p><p class="say think">Signing in…</p>`];
+  if(c.signing)return['login','',STEPS[1][0],`<p class="obt">I’m signing you in with this browser’s account${myEmail()?', '+esc(myEmail()):''}.</p>
+<p class="say think">Signing in…</p>`];
   if(st.plan===0&&S.downloaded){const i=S.install;
     return['install','',i>=0?'Installing the Tally helper app':'Open the file you just downloaded',
       rowsHTML([['done','Downloaded','AI_Accountant_Connector.exe'],[i>=0?'done':'doing',i>=0?'Opened':'Waiting for you to open it',i>=0?'':'It’s at the top right of your browser. I’ll notice when you open it.'],[i>=0?'doing':'later','Install','',i>=0?bar(i):'']])+(i<0?btns('<button class="btn o" data-a="dlAgain">Download again</button>'):'')];
