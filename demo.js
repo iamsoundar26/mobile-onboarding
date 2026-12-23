@@ -19,9 +19,9 @@ const TQ='Is TallyPrime installed on this computer?';
 const BILL={v:'Model Traders',a:'18 Industrial Road, Bengaluru, Karnataka',g:'29AAAAA0000A1ZY',no:'MT/2026/1187',d:'12 Oct 2026',
   items:[['Corrugated cartons, 5 ply','4819',200,62],['Packing tape, 48 mm','3919',60,60]]};
 const STMT=[['03 Nov','NEFT CR CITY ELECTRICALS INV-1041',48200,'City Electricals, receipt, 3 Nov','y'],['04 Nov','UPI DR MODEL TRADERS',-18880,'Model Traders, payment, 4 Nov','y'],
-  ['06 Nov','NEFT DR METRO COURIERS',-4130,'Metro Couriers, payment, 6 Nov','y'],['07 Nov','CHQ 004512 OFFICE HUB',-9440,'Office Hub, cheque 4512, 5 Nov','p','Same amount and cheque number. The bank cleared it 2 days after your entry.'],
-  ['09 Nov','NEFT CR SAMPLE RETAIL INV-1043',141600,'Sample Retail, receipt, 9 Nov','y'],['11 Nov','IMPS DR SPECIMEN TOOLS',-26300,'Specimen Tools, payment, 13 Nov','p','Same amount and supplier. Your entry is dated 2 days after the bank.'],
-  ['12 Nov','BANK CHARGES INCL GST',-590,'','n','Bank charges are not in your books. Record them under Bank Charges.'],['14 Nov','NEFT CR NORTH STAR',12000,'','n','No invoice or entry for North Star. It may be an advance. Ask before you record it.']];
+  ['06 Nov','NEFT DR METRO COURIERS',-4130,'Metro Couriers, payment, 6 Nov','y'],['07 Nov','CHQ 004512 OFFICE HUB',-9440,'Office Hub, cheque 4512, 5 Nov','p','Same amount and cheque number. The bank cleared it 2 days after the entry.'],
+  ['09 Nov','NEFT CR SAMPLE RETAIL INV-1043',141600,'Sample Retail, receipt, 9 Nov','y'],['11 Nov','IMPS DR SPECIMEN TOOLS',-26300,'Specimen Tools, payment, 13 Nov','p','Same amount and supplier. The entry is dated 2 days after the bank.'],
+  ['12 Nov','BANK CHARGES INCL GST',-590,'','n','Bank charges are not in the books. Record them under Bank Charges.'],['14 Nov','NEFT CR NORTH STAR',12000,'','n','No invoice or entry for North Star. It may be an advance. Ask before you record it.']];
 const SALE={c:'Sample Retail Pvt Ltd',g:'33AAACS0000S1ZM',at:'Chennai, Tamil Nadu',item:'Steel storage rack',hsn:'9403',q:50,r:2400,no:'SI/2026/0042'};
 
 const DEMOS={
@@ -33,22 +33,22 @@ const DEMOS={
    ['Checking the GST','Same state, so CGST 9% + SGST 9%',2],['Checking the total and GST number','Everything adds up to ₹18,880',2],
    ['Writing the Tally entry','A purchase entry',3],['Choosing the accounts','Packing Materials, GST, and Model Traders',3],['Checking both sides match','₹18,880 on each side',3],['Entry ready','Waiting for your OK',3]],
   res:['Tally entry for Model Traders','₹18,880 · example · see the full entry'],
-  value:['Your bill is now a Tally entry',['I read the supplier, bill number, items and GST from the PDF','I checked the total and the supplier’s GST number','I wrote the purchase entry, ready for Tally'],'With your own bills, you only check my work and say OK. Nothing goes into Tally without your OK.']},
+  value:['This example bill is now a Tally entry',['I read the supplier, bill number, items and GST from the PDF','I checked the total and the supplier’s GST number','I wrote the purchase entry, ready for Tally'],'With your own bills, you only check my work and say OK. Nothing goes into Tally without your OK.']},
  bank:{label:'Match my bank statement',icon:'landmark',out:'Every bank line matched with your books',me:'Match my bank statement',
   ack:'Here’s how I match a bank statement with your books. This one is a made-up example. Just watch, you don’t need to do anything.',
   stages:['Statement','Transactions','Matching','Needs a look','Summary'],
-  steps:[['Reading the statement','Sample Bank, 1 to 15 Nov 2026',0],['Listing each transaction','8 transactions',1],['Comparing with your books','8 bank lines, 30 entries in the books',2],
-   ['Finding sure matches','4 match on amount, date and name',2],['Finding likely matches','2 match on amount, but the dates differ',2],['Finding what’s missing','2 aren’t in your books',3],
+  steps:[['Reading the statement','Sample Bank, 1 to 15 Nov 2026',0],['Listing each transaction','8 transactions',1],['Comparing with the books','8 bank lines, 30 entries in the books',2],
+   ['Finding sure matches','4 match on amount, date and name',2],['Finding likely matches','2 match on amount, but the dates differ',2],['Finding what’s missing','2 aren’t in the books',3],
    ['Saying why','A short reason for each one',4],['Summing up','4 matched, 2 to confirm, 2 to look at',4]],
   res:['Bank match for 1 to 15 Nov','8 lines · example · see each match'],
-  value:['Your bank statement is matched with your books',['4 transactions matched by themselves','2 likely matches for you to confirm','2 missing from your books, with what to do'],'With your own statements, you only look at the few I set aside. I record only what you say OK to.']},
+  value:['This example statement is matched with the books',['4 transactions matched by themselves','2 likely matches for you to confirm','2 missing from the books, with what to do'],'With your own statements, you only look at the few I set aside. I record only what you say OK to.']},
  sales:{label:'Create sales invoices',icon:'shopping-cart',out:'One sentence becomes a GST invoice',me:'Create sales invoices',
   ack:'Here’s how I make a sales invoice from one plain sentence. The customer is made up. Just watch, you don’t need to do anything.',
-  stages:['Your words','Customer and items','GST','Invoice','Ready to check'],
-  steps:[['Reading what you asked for','Customer, item, quantity, price and place',0],['Finding the customer','Sample Retail Pvt Ltd, Chennai',1],['Adding the items','50 steel storage racks at ₹2,400',1],
+  stages:['The request','Customer and items','GST','Invoice','Ready to check'],
+  steps:[['Reading the request','Customer, item, quantity, price and place',0],['Finding the customer','Sample Retail Pvt Ltd, Chennai',1],['Adding the items','50 steel storage racks at ₹2,400',1],
    ['Working out the GST','Different states, so IGST 18%',2],['Making the invoice','SI/2026/0042, ₹1,41,600',3],['Saving it, not sending it','Ready for you to check',4]],
   res:['Invoice SI/2026/0042 for Sample Retail','₹1,41,600 with GST · example · see the invoice'],
-  value:['Your sentence is now a GST invoice',['I found the customer and the item','I worked out the GST: IGST, because it goes to another state','I made the invoice and saved it, without sending it'],'With your own books, I use your real customers, items and prices. Nothing is sent until you say so.']}};
+  value:['This example sentence is now a GST invoice',['I found the customer and the item','I worked out the GST: IGST, because it goes to another state','I made the invoice and saved it, without sending it'],'With your own books, I use your real customers, items and prices. Nothing is sent until you say so.']}};
 const DGOALS=['bills','bank','sales'];
 
 /* ---------- state ---------- */
@@ -73,7 +73,7 @@ function blocks(goal,n,run){                             // n: steps finished; r
      <table class="${lit(n>4)}"><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${BILL.items.map(([d,,q,r])=>`<tr><td>${d}</td><td>${q}</td><td>${n2(r)}</td><td>${n2(q*r)}</td></tr>`).join('')}</table>
      <dl class="dsum"><div><dt>Taxable value</dt><dd>${n2(sub)}</dd></div><div class="${lit(n>5)}"><dt>CGST 9% + SGST 9%</dt><dd>${n2(2*tax)}</dd></div><div class="${lit(n>6)}"><dt><b>Total</b></dt><dd><b>${n2(sub+2*tax)}</b></dd></div></dl></div>`]);
     if(n>2||run===2)B.push([1,`<div class="dmcard"><h4>What I found</h4><dl class="dmfacts">${fact('Supplier',BILL.v,'GST number found',n>2,3)}${fact('Bill number',BILL.no,BILL.d,n>3,4)}${fact('Items','2 items','₹16,000 before GST',n>4,5)}${fact('Total','₹18,880','with GST',n>4,5)}</dl></div>`]);
-    if(n>5||run===5)B.push([2,`<div class="dmcard"><h4>Checks</h4><ul class="dmchk">${n>5?tick('Right GST: supplier and you are both in Karnataka',6):''}${n>6?tick('Total adds up to ₹18,880',7)+tick('Supplier’s GST number is real',7)+tick('Not entered before',7):''}</ul>${run===5||run===6?wk('Checking'):''}</div>`]);
+    if(n>5||run===5)B.push([2,`<div class="dmcard"><h4>Checks</h4><ul class="dmchk">${n>5?tick('Right GST: supplier and buyer are both in Karnataka',6):''}${n>6?tick('Total adds up to ₹18,880',7)+tick('Supplier’s GST number is real',7)+tick('Not entered before',7):''}</ul>${run===5||run===6?wk('Checking'):''}</div>`]);
     if(n>7||run===7){const L=[['Packing Materials',sub,0],['Input CGST 9%',tax,0],['Input SGST 9%',tax,0],[BILL.v,0,sub+2*tax]];
       B.push([3,`<div class="dmcard"><h4>Tally entry ${n>9?`<span class="dmtag ok${nw(n,10)}">${ic('check',12)}Both sides match</span>`:''}</h4>
       <table class="dmt dmv"><tr><th>Account</th><th>Debit</th><th>Credit</th></tr>${L.map(([l,dr,cr])=>`<tr><td>${n>8?`<span class="${nw(n,9)}">${l}</span>`:ph}</td><td>${dr?n2(dr):''}</td><td>${cr?n2(cr):''}</td></tr>`).join('')}${n>9?`<tr class="tot${nw(n,10)}"><td>Total</td><td>${n2(sub+2*tax)}</td><td>${n2(sub+2*tax)}</td></tr>`:''}</table>
@@ -85,16 +85,17 @@ function blocks(goal,n,run){                             // n: steps finished; r
     B.push([0,`<div class="dmdoc stmt${run===0?' scan':''}"><i class="sl"></i><div class="dh"><div><b>Sample Bank</b><small>Current account ··4821</small></div><div class="r"><b>STATEMENT</b><small>1 to 15 Nov 2026</small></div></div></div>`]);
     if(n>1||run===1)B.push([1,`<div class="dmcard"><h4>8 transactions found</h4><table class="dmt dmbank"><tr><th>Date</th><th>Who</th><th>Amount</th>${n>2?'<th></th>':''}</tr>
       ${STMT.map((r,i)=>`<tr class="${nw(n,2)}"><td>${r[0]}</td><td>${who[i]}</td><td class="${r[2]<0?'dr':'cr'}">${r[2]<0?'−':'+'}${r0(Math.abs(r[2]))}</td>${n>2?`<td class="dms">${pill(r)}</td>`:''}</tr>`).join('')}</table>${run===1?wk('Reading each line'):run===2?wk('Comparing with the books'):''}</div>`]);
-    if(n>3||run===3)B.push([2,`<div class="dmcard"><h4>Matched with your books</h4><div class="dmnum"><div class="y"><b>${n>3?4:'…'}</b><small>Sure</small></div><div class="p"><b>${n>4?2:'…'}</b><small>Likely</small></div></div>
-      ${n>4?`<ul class="dmlist${nw(n,5)}"><li><b>Office Hub, ₹9,440</b><span>The bank cleared the cheque 2 days later</span></li><li><b>Specimen Tools, ₹26,300</b><span>Your entry is dated 2 days later</span></li></ul>`:''}</div>`]);
-    if(n>5||run===5)B.push([3,`<div class="dmcard"><h4>Not in your books</h4>${n>5?`<ul class="dmlist${nw(n,6)}"><li class="n"><b>Bank charges, ₹590</b><span>${n>6?'Add it as Bank Charges':''}</span></li><li class="n"><b>North Star, +₹12,000</b><span>${n>6?'Ask what it is. It may be an advance.':''}</span></li></ul>`:wk('Looking for what’s left')}</div>`]);
-    if(n>7||run===7)B.push([4,`<div class="dmcard"><h4>In short</h4>${n>7?`<div class="dmnum four${nw(n,8)}"><div class="y"><b>4</b><small>Matched</small></div><div class="p"><b>2</b><small>To confirm</small></div><div class="n"><b>2</b><small>Look at</small></div><div><b>8</b><small>In all</small></div></div><p class="dmnote">Sort out these 4, and your books match the bank.</p>`:wk('Adding it up')}</div>`]);
+    if(n>3||run===3)B.push([2,`<div class="dmcard"><h4>Matched with the books</h4><div class="dmnum"><div class="y"><b>${n>3?4:'…'}</b><small>Sure</small></div><div class="p"><b>${n>4?2:'…'}</b><small>Likely</small></div></div>
+      ${n>4?`<ul class="dmlist${nw(n,5)}"><li><b>Office Hub, ₹9,440</b><span>The bank cleared the cheque 2 days later</span></li><li><b>Specimen Tools, ₹26,300</b><span>The entry is dated 2 days later</span></li></ul>`:''}</div>`]);
+    if(n>5||run===5)B.push([3,`<div class="dmcard"><h4>Not in the books</h4>${n>5?`<ul class="dmlist${nw(n,6)}"><li class="n"><b>Bank charges, ₹590</b><span>${n>6?'Add it as Bank Charges':''}</span></li><li class="n"><b>North Star, +₹12,000</b><span>${n>6?'Ask what it is. It may be an advance.':''}</span></li></ul>`:wk('Looking for what’s left')}</div>`]);
+    if(n>7||run===7)B.push([4,`<div class="dmcard"><h4>In short</h4>${n>7?`<div class="dmnum four${nw(n,8)}"><div class="y"><b>4</b><small>Matched</small></div><div class="p"><b>2</b><small>To confirm</small></div><div class="n"><b>2</b><small>Look at</small></div><div><b>8</b><small>In all</small></div></div><p class="dmnote">Sort out these 4, and the books match the bank.</p>`:wk('Adding it up')}</div>`]);
   }
   if(goal==='sales'){
     const amt=SALE.q*SALE.r,tax=amt*.18;
     B.push([0,`<div class="dmreq">“Invoice Sample Retail for 50 steel storage racks at ₹2,400 each, delivered to Chennai.”<small>Example request</small></div>${n>0?`<div class="dmchips${nw(n,1)}">${[['Customer','Sample Retail'],['Item','Steel rack'],['Qty','50'],['Rate','₹2,400'],['To','Chennai']].map(([a,b])=>`<span><small>${a}</small>${b}</span>`).join('')}</div>`:''}${run===0?wk('Reading the request'):''}`]);
     if(n>1||run===1)B.push([1,`<div class="dmcard"><h4>Customer and items</h4><dl class="dmfacts">${fact('Customer','Sample Retail Pvt Ltd','Chennai, Tamil Nadu',n>1,2)}${fact('Items','50 steel racks','₹2,400 each, ₹1,20,000',n>2,3)}</dl></div>`]);
-    if(n>3||run===3)B.push([2,`<div class="dmcard"><h4>GST</h4>${n>3?`<p class="dmsay${nw(n,4)}">You’re in Karnataka and the customer is in Tamil Nadu. Between states, GST is <b>IGST 18%</b>.</p><div class="dmnum three${nw(n,4)}"><div><b>₹1,20,000</b><small>Before GST</small></div><div><b>₹21,600</b><small>IGST</small></div><div class="t"><b>₹1,41,600</b><small>Total</small></div></div>`:wk('Working out the tax')}</div>`]);
+    if(n>3||run===3)B.push([2,`<div class="dmcard"><h4>GST</h4>${n>3?`<p class="dmsay${nw(n,4)}">This example business is in Karnataka and the customer is in Tamil Nadu.
+ Between states, GST is <b>IGST 18%</b>.</p><div class="dmnum three${nw(n,4)}"><div><b>₹1,20,000</b><small>Before GST</small></div><div><b>₹21,600</b><small>IGST</small></div><div class="t"><b>₹1,41,600</b><small>Total</small></div></div>`:wk('Working out the tax')}</div>`]);
     if(n>4||run===4)B.push([3,`<div class="dmdoc inv${run===4?' scan':''}${nw(n,5)}"><i class="sl"></i><div class="dh"><div><b>Inter Test</b><small>Bengaluru, Karnataka</small></div><div class="r"><b>TAX INVOICE</b><small>No. ${SALE.no}</small><small>22 Dec 2026</small></div></div><p class="dto">Bill to: ${SALE.c}, ${SALE.at}</p>
       <table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr><tr><td>${SALE.item}</td><td>${SALE.q}</td><td>${n2(SALE.r)}</td><td>${n2(amt)}</td></tr></table><dl class="dsum"><div><dt>Taxable value</dt><dd>${n2(amt)}</dd></div><div><dt>IGST 18%</dt><dd>${n2(tax)}</dd></div><div><dt><b>Total</b></dt><dd><b>${n2(amt+tax)}</b></dd></div></dl></div>`]);
     if(n>5||run===5)B.push([4,`<div class="dmcard"><h4>Saved, not sent ${n>5?`<span class="dmtag${nw(n,6)}">Example</span>`:''}</h4>${n>5?`<p class="dmsay${nw(n,6)}">Saved for you to check. Nothing is sent until you say so.</p>`:wk('Saving the draft')}</div>`]);
