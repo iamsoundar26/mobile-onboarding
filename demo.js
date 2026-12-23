@@ -146,14 +146,16 @@ function demoTurns(){
 const valHTML=d=>`${FACE()}<h2 class="obh">${d.value[0]}</h2><ul class="dmdone">${d.value[1].map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul><p class="obt">${d.value[2]}</p>${resCard()}`;
 /* the result stays in the chat as one small card; on a computer View opens the panel again, over the page */
 const resCard=()=>{const d=DMX();return `<div class="dmres">${ck('done',18)}<div><b>${d.res[0]}</b><small>${d.res[1]}</small></div>${cardMode()?'':`<button class="btn o" data-a="dmView">View</button>`}</div>`;};
-/* security, in plain words, where the worry comes up. Points marked "to confirm" need the facts from Security or Engineering */
-const SEC=[['eye','We only read your Tally','We never change or delete anything in it.',0],['circle-check','You say OK to every entry','Nothing goes into Tally without your OK.',0],
-  ['key-round','We never see your password','You sign in with Google or Microsoft.',0],['user-plus','You choose who sees it','Only you, and people you invite, like your accountant.',1],
-  ['lock-keyhole','Kept safe','How we lock and store your data, and the security checks we pass.',1],['log-out','Leave any time','Disconnect Tally, and ask us to delete your data.',1]];
+/* security, in plain words, where the worry comes up.
+   fix 7 (23 Dec): only the points already treated as confirmed. The real app does write entries to Tally (after an OK),
+   so "we never change anything" is gone. The password line names only Google and Microsoft, because email sign-up has a password.
+   Not shown until Security confirms them: who sees the data, how it is stored and checked, leaving and deleting. */
+const SEC=[['eye','Setup only reads your Tally','It brings your books into AI Accountant.'],['circle-check','You say OK to every entry','Nothing goes into Tally without your OK.'],
+  ['key-round','Google and Microsoft sign-in','We never see your Google or Microsoft password.']];
 function secHTML(){
   const m=dm();
-  return `<div class="dmsec ${m.sec?'open':''}"><button class="dmsech" data-a="dmSec" aria-expanded="${m.sec}"><span class="dmshield">${ic('lock-keyhole',18)}</span><span class="dmst1"><b>Is my data safe?</b><small>We only read your Tally · You say OK to every entry</small></span><span class="dmmore">${m.sec?'Hide':'How it works'}${ic('chevron-down',14)}</span></button>
-  ${m.sec?`<div class="dmtiles">${SEC.map(([icon,k,v,c])=>`<div class="dmtile"><span class="dmti">${ic(icon,16)}</span><div><b>${k}${c?' <i class="dmconf" title="To confirm with Security">To confirm</i>':''}</b><small>${v}</small></div></div>`).join('')}</div><p class="dmnote dmsecn">Prototype note: points marked “To confirm” need facts from the Security team.</p>`:''}</div>`;
+  return `<div class="dmsec ${m.sec?'open':''}"><button class="dmsech" data-a="dmSec" aria-expanded="${m.sec}"><span class="dmshield">${ic('lock-keyhole',18)}</span><span class="dmst1"><b>Is my data safe?</b><small>Setup only reads your Tally · You say OK to every entry</small></span><span class="dmmore">${m.sec?'Hide':'How it works'}${ic('chevron-down',14)}</span></button>
+  ${m.sec?`<div class="dmtiles">${SEC.map(([icon,k,v])=>`<div class="dmtile"><span class="dmti">${ic(icon,16)}</span><div><b>${k}</b><small>${v}</small></div></div>`).join('')}</div>`:''}</div>`;
 }
 
 /* 22 Dec: the account now exists before this chat starts, so WHY and acctHTML are no longer shown. Kept for the record. */
@@ -211,7 +213,8 @@ Object.assign(A,{
   dmSkip:()=>{const m=dm(),d=DMX();m.tok++;Object.assign(m,{at:d.steps.length,end:true,phase:'tally'});track('Skipped the demo');toEnd();},
   dmView:()=>{dm().view=true;track('Opened the sample result again');},
   dmClose:()=>{dm().view=false;},
-  dmSec:()=>{const m=dm();m.sec=!m.sec;if(m.sec)track('Opened: how your data is kept safe');},
+  dmSec:()=>{const m=dm();m.sec=!m.sec;if(m.sec){track('Opened: how your data is kept safe');secInView();}},
+
   dmWa:()=>{const m=dm(),id=S.run;m.wa='1';m.phase='busy';track('Continue with WhatsApp');render();toEnd();
     wait(1600).then(()=>{if(id!==S.run||dm()!==m)return;m.phase='end';m.auth=true;track('Signed in with WhatsApp (simulated)');render();toEnd();});},
   dmShare:()=>toast('In the real product, WhatsApp opens with this invite'),
@@ -245,7 +248,8 @@ const obAsk0=A.obAsk;
 A.obAsk=()=>{const o=S.ob,m=dm(),q=(o.text||'').trim();if(!m||o.step!==0||!q)return obAsk0();o.text='';
   if(m.phase==='pick'){const g=[['bills',/bill|purchase|vendor|supplier/i],['bank',/bank|statement|reconcil|match/i],['sales',/sale|invoice|customer/i]].find(x=>x[1].test(q));if(g)return A.dmGoal(g[0]);}
   if(m.phase==='tally'){const x=[...WHERE].reverse().find(x=>x[3].test(q));if(x)return A.dmWhere(x[0]);}
-  if(/(safe|secur|privacy|private|data|trust|hack|leak)/i.test(q)){m.sec=true;if(m.phase==='pick'){toast('This is only an example. I won’t look at any of your business data until you connect Tally.');return;}return toEnd();}
+  if(/(safe|secur|privacy|private|data|trust|hack|leak)/i.test(q)){m.sec=true;if(m.phase==='pick'){toast('This is only an example. I won’t look at any of your business data until you connect Tally.');return;}return secInView();}
+
   const hit=OBQA.find(x=>x[0].test(q));toast(hit?hit[1]:m.phase==='run'?'I’m nearly done with the demo. Then I’ll ask you one question.':'Pick one of the options, or ask me a question.');};
 /* the question about Tally, after sign-up, reads as it did before sign-up */
 const ask2=OB[2].ask;OB[2].ask=o=>o.dm&&o.dm.goal?[TRANSITION,TQ]:ask2(o);
@@ -344,3 +348,10 @@ Object.assign(A,{
 });
 document.addEventListener('change',e=>{if(e.target.dataset?.j!=='file')return;const f=e.target.files[0];if(!f)return;S.ob.wbill=f.name;keep();track('Sent a bill while waiting');render();});
 
+
+/* fix 7 (23 Dec): the open security panel scrolls fully into view, below the sticky header and above the input */
+function secInView(){requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  const p=$('.dmsec.open'),t=p&&p.closest('#thread');if(!p||!t)return;
+  const tr=t.getBoundingClientRect(),r=p.getBoundingClientRect(),hd=(AI.querySelector('header')?.offsetHeight||0)+12,pad=16;
+  let by=0;if(r.bottom>tr.bottom-pad)by=r.bottom-(tr.bottom-pad);if(r.top-by<tr.top+hd)by=r.top-(tr.top+hd);   // too tall: show its top
+  if(Math.abs(by)>2)t.scrollBy({top:by,behavior:calm()?'auto':'smooth'});}));}

@@ -30,7 +30,8 @@ const OB=[null,
 ];
 
 /* questions people ask before they trust us */
-const OBQA=[[/(safe|secur|privacy|private|read|delete|change)/i,'We only read your Tally. We never change or delete anything, and nothing goes into Tally without your OK.'],[/(how long|time|minutes)/i,'There are two short questions, then we connect Tally. The sync depends on how much data you have, so I won’t guess.'],[/(helper|connector|install|download)/i,'The Tally helper app is a small app for the computer that has Tally. It lets AI Accountant read your Tally.'],[/(price|cost|pay|free)/i,'I don’t have prices here. I won’t ask for a card during setup.'],[/(who|what) are you|your name|human|robot|\bai\b/i,`I’m ${NAME}, your assistant in AI Accountant. I’m software, not a person. I’ll help with setup and with your daily work.`]];
+const OBQA=[[/(safe|secur|privacy|private|read|delete|change)/i,'Setup only reads your Tally. After that, nothing goes into Tally without your OK.']
+,[/(how long|time|minutes)/i,'There are two short questions, then we connect Tally. The sync depends on how much data you have, so I won’t guess.'],[/(helper|connector|install|download)/i,'The Tally helper app is a small app for the computer that has Tally. It lets AI Accountant read your Tally.'],[/(price|cost|pay|free)/i,'I don’t have prices here. I won’t ask for a card during setup.'],[/(who|what) are you|your name|human|robot|\bai\b/i,`I’m ${NAME}, your assistant in AI Accountant. I’m software, not a person. I’ll help with setup and with your daily work.`]];
 
 /* ---------- pages ---------- */
 /* Log in follows the updated screen (17 Dec 2026). Sign up is our own design in the same style: the app's fields and password rules, and a look at the chat that comes next.

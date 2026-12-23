@@ -23,7 +23,8 @@ function syncCard(){
 function live(st){                                        // [key, small line, heading, body]
   const q=asking(),c=S.con,auto=S.mode==='auto';
   if(st.id==='suppliers')return supLive();
-  if(st.id==='download')return['download','',STEPS[0][0],`<p class="obt">The Tally helper app is a small, free app that lets AI Accountant read your Tally. ${S.ob.dm?'It isn’t on this computer yet. ':''}Download it, then open the file to install it. I’ll check each step with you.</p><p class="obs">${ic('lock-keyhole',14)}<span>We only read your Tally. We never change or delete anything.</span></p>${btns(`<button class="btn xl" data-a="download" data-g="download">${ic('download',16)}Get Tally helper app</button>`)}`];
+  if(st.id==='download')return['download','',STEPS[0][0],`<p class="obt">The Tally helper app is a small, free app that lets AI Accountant read your Tally. ${S.ob.dm?'It isn’t on this computer yet. ':''}Download it, then open the file to install it. I’ll check each step with you.</p><p class="obs">${ic('lock-keyhole',14)}<span>Setup only reads your Tally. Nothing goes into Tally without your OK.</span>
+</p>${btns(`<button class="btn xl" data-a="download" data-g="download">${ic('download',16)}Get Tally helper app</button>`)}`];
   if(c.signing)return['login','',STEPS[1][0],`<p class="obt">I’m signing you in with this browser’s account${myEmail()?', '+esc(myEmail()):''}.</p>
 <p class="say think">Signing in…</p>`];
   if(st.plan===0&&S.downloaded){const i=S.install;
