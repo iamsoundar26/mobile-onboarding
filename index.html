@@ -81,9 +81,11 @@ let S,run=0,z=10,t0;
 
 /* 22 Dec: the prototype starts at sign-up. The self-tests (?test) and a signed-in session (kept until Restart or ?fresh) skip it */
 const USER='zane.user.11';
-function startAs(){let u=null;try{sessionStorage.removeItem(USER);}catch(e){}   // 22 Dec: every load and refresh starts at sign-up
+function startAs(){let u=null;try{sessionStorage.removeItem(USER);}catch(e){}
   if(FAST||Q.has('test'))u={first:'Asha',last:'Rao',email:'asha@inter-test.in'};
-  if(!u)return {page:'login',ob:{...newOb(),dm:{...newDm()}}};
+  /* fix 1 (23 Dec): new visitors open on "Create your account". Someone who signed up or logged in on this browser before opens on Log in */
+  let seen=false;try{seen=!!localStorage.getItem('zane.last.11');}catch(e){}
+  if(!u)return {page:seen?'login':'signup',ob:{...newOb(),dm:{...newDm()}}};
   const name=[u.first,u.last].filter(Boolean).join(' ');return {page:'welcome',ob:{...newOb(),...u,name,biz:guessBiz(u.email||''),dm:{...newDm(),auth:true}}};}
 function fresh(){
   const off=$('#sOff').checked, port=String($('#sPort').value||9000), shut=$('#sCo').checked;
