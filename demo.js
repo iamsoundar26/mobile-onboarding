@@ -144,7 +144,9 @@ function demoTurns(){
   if(m.phase==='end')add('dm-end',phoneEnd(),'turn now');
   return L;
 }
-const valHTML=d=>`${FACE()}<h2 class="obh">${d.value[0]}</h2><ul class="dmdone">${d.value[1].map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul><p class="obt">${d.value[2]}</p>${resCard()}`;
+/* fix 15 (23 Dec): on a phone the result waits for "Next", so it can be read at the reader's own pace */
+const valNext=()=>isPhone()&&dmPre()&&dm().phase==='value';
+const valHTML=d=>`${FACE()}<h2 class="obh">${d.value[0]}</h2><ul class="dmdone">${d.value[1].map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul><p class="obt">${d.value[2]}</p>${resCard()}${valNext()?btns('<button class="btn" data-a="dmNext">Next</button>'):''}`;
 /* the result stays in the chat as one small card; on a computer View opens the panel again, over the page */
 const resCard=()=>{const d=DMX();return `<div class="dmres">${ck('done',18)}<div><b>${d.res[0]}</b><small>${d.res[1]}</small></div>${cardMode()?'':`<button class="btn o" data-a="dmView">View</button>`}</div>`;};
 /* security, in plain words, where the worry comes up.
@@ -190,6 +192,7 @@ async function dmRun(goal){
   for(let i=0;i<d.steps.length;i++){if(!ok())return;m.at=i;render();toEndSoft();await wait(i===0?1100:i===d.steps.length-1?900:1250);}
   if(!ok())return;m.at=d.steps.length;m.end=true;Pal.react('happy',1800);track('Watched the demo');render();
   await wait(1100);if(!ok())return;m.phase='value';render();toEnd();
+  if(isPhone())return track('Showed the result, waiting for Next');   // fix 15: the phone moves on only when the user taps Next
   await wait(3600);if(!ok())return;m.phase='tally';track('Asked where Tally is');render();toEnd();
 }
 function toEndSoft(){requestAnimationFrame(()=>{                        // the line that is loading sits in the middle of the chat
@@ -211,6 +214,7 @@ Object.assign(A,{
     m.where=v;m.mac=v==='here'&&!isPhone()&&!!$('#sMac')?.checked;track('Tally is: '+v+(m.mac?' (not Windows)':''));if(isPhone()){m.phase='end';track('Sent the setup to the computer');return toEnd();}   // phone: Tally can't be set up here, so the link goes to the computer
     return carryOn();},                                    // the account already exists: the journey for that answer starts at once
   dmEmail:()=>A.obAuth('signup'),
+  dmNext:()=>{const m=dm();if(m.phase!=='value')return;m.phase='tally';track('Tapped Next after the result');track('Asked where Tally is');toEnd();},
   dmSkip:()=>{const m=dm(),d=DMX();m.tok++;Object.assign(m,{at:d.steps.length,end:true,phase:'tally'});track('Skipped the demo');toEnd();},
   dmView:()=>{dm().view=true;track('Opened the sample result again');},
   dmClose:()=>{dm().view=false;},
