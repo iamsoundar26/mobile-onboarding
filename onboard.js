@@ -60,16 +60,16 @@ function authHTML(){
   return `<div class="au" data-n="${tst}">${left}<div class="aur"><section class="auf">${o.step===0&&(o.vf||(o.dm&&o.dm.goal))?'<button type="button" class="lk" data-a="vfBack" style="margin-bottom:16px">Back to chat</button>':''}<h1>${up?'Create your account':'Welcome Back'}</h1><p>${up?(vChecked().length?'Your supplier check will be saved. ':'')+'Next, connect TallyPrime. It needs Windows 10 or newer.':'Continue where you left off'
 }</p>
   ${isPhone()?`<div class="sso wa1"><button type="button" class="btn o wa" data-a="obSso" data-v="WhatsApp"><span class="waic">${ic('message-circle',18)}</span><span>Continue with WhatsApp</span></button></div><div class="or">or use email</div>`:''}<form data-f="${up?'obSignup':'obLogin'}" novalidate>${up?`<div class="au2">${f('first','First Name','text','user-round','E.g. Devesh','given-name')}${f('last','Last Name','text','user-round','E.g. Ranjan','family-name',0)}</div>`:''}${f('email','Email','email','mail','name@company.com','email')}${f('pw','Password','password','key-round',up?'At least 8 characters':'Your password',up?'new-password':'current-password')}
-  ${up?`<div class="terms"><input type="checkbox" id="su-terms" data-o="terms" ${o.terms?'checked':''} aria-required="true"><label for="su-terms">I agree to the <button type="button" class="lk" data-a="obLink">Terms of Service</button> and <button type="button" class="lk" data-a="obLink">Privacy Policy.</button></label></div>`:'<button type="button" class="lk fp" data-a="obLink">Forgot password?</button>'}
-  <button class="btn" id="auGo" ${canAuth()?'':'disabled'}>${up?'Create Account':'Log in'}</button></form>
+  ${up?`<div class="terms"><input type="checkbox" id="su-terms" data-o="terms" ${o.terms?'checked':''} aria-required="true" aria-invalid="${!!o.err.terms}" aria-describedby="sue-terms"><label for="su-terms">I agree to the <button type="button" class="lk" data-a="obLink">Terms of Service</button> and <button type="button" class="lk" data-a="obLink">Privacy Policy.</button></label></div><p class="obe" id="sue-terms">${o.err.terms||''}</p>`:'<button type="button" class="lk fp" data-a="obLink">Forgot password?</button>'}
+  <button class="btn" id="auGo" ${up||canAuth()?'':'disabled'}>${up?'Create Account':'Log in'}</button></form>
   <div class="or">or</div><div class="sso">${['Google','Microsoft'].map(p=>`<button type="button" class="btn o" data-a="obSso" data-v="${p}" title="Continue with ${p}"><img src="assets/${p.toLowerCase()}.webp" width="20" height="20" alt=""><span>Continue with ${p}</span></button>`).join('')}</div>
   <p class="alt">${up?'Already have an account?':'New to AI Accountant?'} <button type="button" class="lk" data-a="obAuth" data-v="${up?'login':'signup'}"><b>${up?'Log in':'Create Account'}</b></button></p>
   <p class="proto">Prototype: the reviews and numbers are samples. Don’t use a real password. <button type="button" class="lk" data-a="obFill">Fill in sample details</button></p></section></div></div>`;
 }
 /* while typing, only the parts that change are touched, so the caret stays where it is */
 function authLive(){
-  const b=$('#auGo');if(!b)return;b.disabled=!canAuth();const o=S.ob;
-  for(const k of ['first','last','email','pw']){const i=$('#su-'+k);if(i){i.setAttribute('aria-invalid',!!o.err[k]);$('#sue-'+k).textContent=o.err[k]||'';}}
+  const b=$('#auGo');if(!b)return;b.disabled=S.page!=='signup'&&!canAuth();const o=S.ob;   // fix 4: Create Account is never greyed out
+  for(const k of ['first','last','email','pw','terms']){const i=$('#su-'+k);if(i){i.setAttribute('aria-invalid',!!o.err[k]);$('#sue-'+k).textContent=o.err[k]||'';}}
   if(S.page==='signup'){const x=strength(o.pw),w=$('#afPw');w.className='af '+sCls(x);w.querySelector('.strl').textContent=x?x[1]:'';w.querySelector('.str').innerHTML=strHTML(x);}
 }
 const welcomeHTML=()=>'<div style="flex:1"></div>';      // the chat lies over this page
@@ -100,7 +100,15 @@ Object.assign(A,{
   obEye:()=>{S.ob.show=!S.ob.show;},
   obLink:()=>toast('This opens the real page in the product'),
   obSso:p=>{const o=S.ob,id=S.run;o.sso=p;track('Continue with '+p);wait(1600).then(()=>{if(id!==S.run||S.ob!==o)return;o.sso='';Object.assign(o,{first:'Asha',last:'Rao',email:'asha@inter-test.in'});A.obEnter();render();});},
-  obSignup:()=>{if(canAuth())A.obEnter();},
+  /* fix 4 (23 Dec): Create Account stays active. On tap, each field says what is missing, and the first one gets the focus */
+  obSignup:()=>{if(canAuth())return A.obEnter();const o=S.ob,e=o.err={},x=strength(o.pw),m=o.email.trim();
+    if(!o.first.trim())e.first='Enter your first name.';
+    if(!m)e.email='Enter your email.';else if(!isMail(m))e.email='Enter a full email, like name@company.com.';
+    if(!o.pw)e.pw='Enter a password.';else if(x[0]!==3)e.pw='Use 8 or more characters, with a capital letter and a symbol.';
+    if(!o.terms)e.terms='Tick the box to agree to the terms.';
+    track('Tried to create an account: '+Object.keys(e).join(', ')+' missing');
+    const k=['first','email','pw','terms'].find(k=>e[k]);setTimeout(()=>$('#su-'+k)?.focus(),0);},
+
   obLogin:()=>{const o=S.ob,e=o.err={};o.email=o.email.trim();if(!isMail(o.email)){e.email='Please enter a valid email';setTimeout(()=>$('#su-email')?.focus(),0);return;}
     let s=null;try{s=JSON.parse(localStorage.getItem(SAVE));}catch(x){}
     if(s&&s.step&&s.email===o.email)bringBack(s);else A.obEnter();},
@@ -121,7 +129,8 @@ Object.assign(A,{
     reply(q,hit?hit[1]:'I didn’t catch that. Pick one of the options, or ask me a question.');},
 });
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.o;if(!k)return;S.ob[k]=e.target.type==='checkbox'?e.target.checked:k==='pw'?e.target.value.replace(/\s/g,''):e.target.value;if(e.target.closest('.au')){delete S.ob.err[k];authLive();}});
-document.addEventListener('focusout',e=>{if(e.target.id!=='su-email'||!e.target.value||!e.target.isConnected)return;S.ob.err.email=isMail(e.target.value.trim())?'':'Please enter a valid email';authLive();});
+document.addEventListener('focusout',e=>{if(e.target.id!=='su-email'||!e.target.value||!e.target.isConnected)return;S.ob.err.email=isMail(e.target.value.trim())?'':'Enter a full email, like name@company.com.';authLive();
+});
 document.addEventListener('submit',e=>{const f=e.target.dataset.f;if(!f)return;e.preventDefault();A[f]();render();});
 
 /* the same assistant remembers the chat later, in the panel beside Tally */

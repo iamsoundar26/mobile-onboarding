@@ -53,3 +53,6 @@
 
 /* fix 3 (23 Dec): one line under "Install the Tally helper app" saying what it does */
 .pv li>span small{display:block;font-size:12px;line-height:16px;color:#545454;margin-top:2px}
+
+/* fix 4 (23 Dec): the message under the terms box */
+#sue-terms{margin-top:-8px}#sue-terms:empty{display:none}
