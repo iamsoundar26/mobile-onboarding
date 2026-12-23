@@ -60,3 +60,6 @@
 /* fix 5 (23 Dec): WhatsApp asks first */
 .wask{display:grid;gap:16px;justify-items:start}.wask h1+p{margin-top:0}.wask p{line-height:22px}
 .waq{display:grid;gap:12px;width:100%;margin-top:8px}
+
+/* fix 6 (23 Dec): the email asked for before the setup link */
+.obf .obe:empty{display:none}

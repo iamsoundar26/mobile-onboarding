@@ -169,6 +169,8 @@ function acctHTML(){
 }
 function phoneEnd(){                                       // phone: the setup goes to the computer, by WhatsApp
   const w=dm().where;
+  /* fix 6 (23 Dec): no email yet (WhatsApp), so ask for one before saying the link was sent */
+  if(!S.ob.email&&(w==='here'||w==='other'))return `${FACE()}<h2 class="obh">Where should I send the setup link?</h2><p class="obt">Open the link on the computer that has Tally. It needs Windows 10 or newer.</p><form class="obf" data-f="dmMail" novalidate><input id="dmMail" type="email" data-o="me" value="${esc(S.ob.me||'')}" placeholder="name@company.com" autocomplete="email" aria-label="Your email" aria-invalid="${!!dm().err}" aria-describedby="dmMailE"><p class="obe" id="dmMailE" role="alert">${dm().err||''}</p><div class="obq"><button class="btn">Send the link</button><button type="button" class="btn o" data-a="dmWhere" data-v="">Choose again</button></div></form>`;
   const to=esc(S.ob.email||'your email'),go='Open it on the computer that has Tally. It needs Windows 10 or newer, with Tally open. We’ll carry on from there.';
   const T={here:['I’ve sent the setup link to '+to,'You’re on a phone, and Tally works on a Windows computer. '+go],
     other:['I’ve sent the setup link to '+to,go],
@@ -213,6 +215,11 @@ Object.assign(A,{
   dmWa:()=>{const m=dm(),id=S.run;m.wa='1';m.phase='busy';track('Continue with WhatsApp');render();toEnd();
     wait(1600).then(()=>{if(id!==S.run||dm()!==m)return;m.phase='end';m.auth=true;track('Signed in with WhatsApp (simulated)');render();toEnd();});},
   dmShare:()=>toast('In the real product, WhatsApp opens with this invite'),
+  dmMail:()=>{const m=dm(),v=(S.ob.me||'').trim();
+
+    if(!isMail(v)){m.err=v?'Enter a full email, like name@company.com.':'Enter your email.';setTimeout(()=>$('#dmMail')?.focus(),0);return;}
+    m.err='';S.ob.email=v;S.ob.biz=S.ob.biz||guessBiz(v);track('Gave an email for the setup link');track('Sent the setup to the computer');toEnd();},
+
 });
 /* sign-up finished: before, it went to the questions; now it goes on from the Tally answer */
 const obEnter0=A.obEnter;
