@@ -157,7 +157,7 @@ function secHTML(){
 }
 
 /* 22 Dec: the account now exists before this chat starts, so WHY and acctHTML are no longer shown. Kept for the record. */
-const WHY={here:['Next, I’ll connect Tally on this computer. It takes a small app called the connector, and I’ll guide you through it. First, create your free account so the connection is saved to you.'],
+const WHY={here:['Next, I’ll connect Tally on this computer. It takes a small app called the Tally helper app, and I’ll guide you through it. First, create your free account so the connection is saved to you.'],
   other:['We’ll set it up on the computer that has Tally. Create your free account, and I’ll send you a link to open there.'],
   cloud:['Cloud Tally can take a little help to set up. Create your free account, and I’ll guide you or ask our team to help.'],
   ca:['Your accountant can connect Tally for you. Create your free account, and I’ll help you invite them. You choose what they can see.'],

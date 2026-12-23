@@ -23,10 +23,10 @@ function syncCard(){
 function live(st){                                        // [key, small line, heading, body]
   const q=asking(),c=S.con,auto=S.mode==='auto';
   if(st.id==='suppliers')return supLive();
-  if(st.id==='download')return['download','',STEPS[0][0],`<p class="obt">The connector is a small, free app that links Tally to AI Accountant. ${S.ob.dm?'It isn’t on this computer yet. ':''}Download it, then open the file to install it. I’ll check each step with you.</p><p class="obs">${ic('lock-keyhole',14)}<span>We only read your Tally. We never change or delete anything.</span></p>${btns(`<button class="btn xl" data-a="download" data-g="download">${ic('download',16)}Download the connector</button>`)}`];
+  if(st.id==='download')return['download','',STEPS[0][0],`<p class="obt">The Tally helper app is a small, free app that lets AI Accountant read your Tally. ${S.ob.dm?'It isn’t on this computer yet. ':''}Download it, then open the file to install it. I’ll check each step with you.</p><p class="obs">${ic('lock-keyhole',14)}<span>We only read your Tally. We never change or delete anything.</span></p>${btns(`<button class="btn xl" data-a="download" data-g="download">${ic('download',16)}Get Tally helper app</button>`)}`];
   if(c.signing)return['login','',STEPS[1][0],`<p class="obt">I’m signing you in with this browser’s account, ${esc(myEmail())}.</p><p class="say think">Signing in…</p>`];
   if(st.plan===0&&S.downloaded){const i=S.install;
-    return['install','',i>=0?'Installing the connector':'Open the file you just downloaded',
+    return['install','',i>=0?'Installing the Tally helper app':'Open the file you just downloaded',
       rowsHTML([['done','Downloaded','AI_Accountant_Connector.exe'],[i>=0?'done':'doing',i>=0?'Opened':'Waiting for you to open it',i>=0?'':'It’s at the top right of your browser. I’ll notice when you open it.'],[i>=0?'doing':'later','Install','',i>=0?bar(i):'']])+(i<0?btns('<button class="btn o" data-a="dlAgain">Download again</button>'):'')];
   }
   if(q)return['ask'+(q.key||q.id),'',esc(st.ask),btns(`<button class="btn" data-a="grant" data-v="${st.key||st.id}">${st.yes}</button>`,'<button class="btn o" data-a="mode" data-v="manual">I’ll do it</button>')];
@@ -42,9 +42,9 @@ function live(st){                                        // [key, small line, h
 
 /* ---------- the thread ---------- */
 /* a finished step stays one short line, and opens to say what happened (22 Dec: nothing in the chat should feel hidden) */
-const DONE={'Download and install the connector':'You downloaded the connector and installed it on this computer.',
-  'Log in to the connector':'The connector is signed in to your account, so it knows whose books these are.',
-  'Connect TallyPrime':'The connector found Tally on this computer and linked to it. It only reads your Tally.',
+const DONE={'Install the Tally helper app':'You downloaded the Tally helper app and installed it on this computer.',
+  'Log in to the Tally helper app':'The Tally helper app is signed in to your account, so it knows whose books these are.',
+  'Connect TallyPrime':'The Tally helper app found Tally on this computer and linked to it. It only reads your Tally.',
   'Choose your company':'This is the Tally company whose books I’ll work with.',
   'Sync your data':'I copied your accounts, suppliers, customers and entries so I can work with them. Nothing in Tally changed.',
   'I read your bill':'I read the bill and filled in each field for you to check.',

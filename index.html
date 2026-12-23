@@ -101,8 +101,8 @@ function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';cl
 /* ---------- next step: one definition drives both "guide me" and "do it for me" ---------- */
 function nextStep(){
   const t=S.tally,c=S.con;
-  if(!S.downloaded) return {id:'download',plan:0,chat:true,user:true,target:'download',say:'Download the connector'};
-  if(!S.installed) return S.install<0?{id:'openfile',plan:0,user:true,chat:true,target:'open-file',say:'Open the downloaded file',win:'web'}:{wait:true,plan:0,say:'Installing the connector…'};
+  if(!S.downloaded) return {id:'download',plan:0,chat:true,user:true,target:'download',say:'Download the Tally helper app'};
+  if(!S.installed) return S.install<0?{id:'openfile',plan:0,user:true,chat:true,target:'open-file',say:'Open the downloaded file',win:'web'}:{wait:true,plan:0,say:'Installing the Tally helper app…'};
   if(c.signing) return {wait:true,plan:0,say:'Signing you in…'};
   if(S.sync){
     if(S.sync.phase<4){
@@ -167,7 +167,7 @@ function render(){
   $('#conIcon').innerHTML=S.installed?`<button class="dicon" data-a="open" data-v="connector"><i style="background:#fff">${LOGO_B}</i>AIA Connector</button>`:'';
   drawAI();
 }
-const CHIPS=[['Is my data safe?','What is the connector?'],['Is my data safe?'],['What is a port?','What does Both mean?'],['What is a port?'],['My company is missing'],['How many vouchers?','Is my data safe?'],['How long will it take?','Pause sync'],['Is my data safe?'],['Where does my bill go?'],['Where does my bill go?'],['What did you check?','Where does my bill go?'],['What changes in Tally?'],['What next?']];
+const CHIPS=[['Is my data safe?','What is the helper app?'],['Is my data safe?'],['What is a port?','What does Both mean?'],['What is a port?'],['My company is missing'],['How many vouchers?','Is my data safe?'],['How long will it take?','Pause sync'],['Is my data safe?'],['Where does my bill go?'],['Where does my bill go?'],['What did you check?','Where does my bill go?'],['What changes in Tally?'],['What next?']];
 const setHTML=(el,h)=>{if(el._h===h)return false;el.innerHTML=el._h=h;return true;};  // unchanged parts keep focus and do not replay motion
 /* screens are redrawn as a whole, so carry the old bar width over and let it move */
 function slide(bar,from){if(!bar||!from||FAST)return;const to=bar.style.width;bar.style.width=from;void bar.offsetWidth;bar.style.width=to;}
@@ -179,7 +179,7 @@ function show(k){const w=S.wins[k];w.open=true;if(k==='tally'&&!S.tally.running)
 const A={
   open:v=>show(v),
   close:v=>{S.wins[v].open=false;if(S.focus===v){const n=topWin()||'web';if(S.wins[n].open)focusWin(S.wins.web.open&&!beside()?'web':n);}if(v==='tally'){Object.assign(S.tally,{running:false,menu:null,cfg:false,company:null});delete S.grants.reopen;delete S.grants.opentally;track('Tally closed');}},
-  nextSt:()=>toast(S.downloaded?'Open the downloaded file to continue':'Download the connector first'),
+  nextSt:()=>toast(S.downloaded?'Open the downloaded file to continue':'Download the Tally helper app first'),
   invite:()=>toast('Invite sent to your accountant (simulated)'),
   download:async()=>{if(S.downloaded)return;S.downloaded=true;track('Connector downloaded');},
   openFile:async()=>{const id=S.run;S.install=0;show('installer');track('Installer opened');
@@ -267,7 +267,7 @@ function baseMood(st){
   return nudged===stepKey(st)?'care':'point';
 }
 function drawFace(){
-  const st=nextStep(),t=Voice.listening?'Listening…':S.thinking?'Thinking…':S.confirm||asking()?'Waiting for your yes':st.done?'First bill done':st.reading?'Reading your bill':st.sending?'Sending it to Tally':S.mode==='auto'&&st.user?'Your turn':st.id==='reopen'?'Sync paused':st.wait&&S.sync&&S.sync.phase>=4?'Adding your file':st.wait&&!S.installed?'Waiting for the connector':st.wait?'Watching the sync':S.mode==='auto'&&!st.user?'Working on it':'Showing you the way';
+  const st=nextStep(),t=Voice.listening?'Listening…':S.thinking?'Thinking…':S.confirm||asking()?'Waiting for your yes':st.done?'First bill done':st.reading?'Reading your bill':st.sending?'Sending it to Tally':S.mode==='auto'&&st.user?'Your turn':st.id==='reopen'?'Sync paused':st.wait&&S.sync&&S.sync.phase>=4?'Adding your file':st.wait&&!S.installed?'Waiting for the Tally helper app':st.wait?'Watching the sync':S.mode==='auto'&&!st.user?'Working on it':'Showing you the way';
   if($('#aiState').textContent!==t)$('#aiState').textContent=t;
   const b=$('#mute'),m=Voice.on?'Turn Zane’s voice off':'Turn Zane’s voice on';if(setHTML(b,ic(Voice.on?'volume-2':'volume-x',18))){b.title=m;b.setAttribute('aria-label',m);}
   const li=Voice.listening;$('#hint').textContent=li?'Listening. I’ll stop when you pause.':Human.hears?'Click the mic to talk. It stays on this computer.':'Click the mic to talk. Speech is turned into text online.';$('#askIn').placeholder=li?'Listening…':vfHint()||(asksNow()?'Answer, or ask me anything':'Ask Zane');$('.askrow').classList.toggle('typing',!li&&!!$('#askIn').value);
@@ -286,7 +286,7 @@ function frame(){
   if(S.doing||(S.mode==='auto'&&!st.user))return; // a step is being done, or autopilot drives the buddy
   const el=!st.chat&&!S.bye&&targetEl(st);if(!el)return Buddy.hide();   // nothing to point at: Zane is in the chat
   const g=el.dataset.g,swap=g.startsWith('task-')&&st.target!==g;
-  const text=swap?`First, switch to ${{web:'the browser',tally:'TallyPrime',connector:'the connector'}[st.win]} here.`:line(st);
+  const text=swap?`First, switch to ${{web:'the browser',tally:'TallyPrime',connector:'the Tally helper app'}[st.win]} here.`:line(st);
   Buddy.point(S.run+g+text,()=>$(`[data-g="${g}"]`),text,FAST);
   if(!FAST&&!st.user&&!S.confirm&&nudged!==k&&Date.now()-since>14000&&!Voice.listening){nudged=k;track('Offered help at: '+st.say); // offer help once per step
     Buddy.say('Take your time. Want a hand?','<button data-a="one">Do this one for me</button><button data-a="sayAgain">Say it again</button>');S.offered=k;Voice.say('Take your time. Want a hand?',true,'care');}

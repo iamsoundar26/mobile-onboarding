@@ -1,9 +1,9 @@
 /* One brain for voice and chat. Each rule: what people say, what Zane does or answers, how she feels.
    Replies are written by hand. A live model can replace talk() later, see VERSIONS.md. */
-const LINES={download:'Let’s install the connector.',openfile:'Open the file you just downloaded. I’ll notice when you do.',
+const LINES={download:'Let’s install the Tally helper app.',openfile:'Open the file you just downloaded. I’ll notice when you do.',
    // spoken and shown beside the cursor
   opentally:'Let’s open TallyPrime. It’s in the taskbar.',help:'Now let’s find your port. Click F1: Help.',set:'Good. Now choose Settings.',conn:'Now Connectivity, at the bottom.',
-  cs:'Open Client/Server configuration.',both:'Tally can’t share its data yet. Set this to Both.',tab:'Now tell the connector. Open Tally Configuration.',
+  cs:'Open Client/Server configuration.',both:'Tally can’t share its data yet. Set this to Both.',tab:'Now tell the Tally helper app. Open Tally Configuration.',
   test:'Let’s check it works. Click Test Connection.',save:'It works! Save it so you never do this again.',
   comp:'Last thing in Tally. Click K: Company.',sel:'Choose Select.',pick:'There it is. Pick Inter Test.',back:'Back to the setup page.',
   connect:'Found your company! Click Connect.',start:'Your choice: pick how many vouchers per request, then start.',enter:'All done! Come on in.',reopen:'Tally closed, so the sync paused. Open it again here.',
@@ -34,8 +34,8 @@ const BRAIN=[
   [/(vouchers? per|how many vouchers?|batch|per request)/,()=>'It is how many vouchers Tally sends at a time. 1,000 is the default. Choose fewer if Tally feels slow. It’s your call.','think'],
   [/(safe|secur|privacy|private|read only|change my|delete)/,()=>'During setup we only read your books. After that, entries are added to Tally only when you choose to sync them.','calm'],
   [/(listen|record|microphone|mic\b)/,()=>Human.hears?'I listen only after you click the mic. Your voice is read on this computer, and nothing is saved or sent out.':'I listen only after you click the mic. This page doesn’t save your voice, but your browser may send it to its own speech service.','listen'],
-  [/(what|why).*(connector|install|download|file)/,()=>'The connector is a small app for the computer that has Tally. It passes your books to AI Accountant. Without it, a website can’t reach Tally.','think'],
-  [/(client.?server|acts as|\bboth\b|odbc)/,()=>'“Both” lets Tally share its data with the connector on this computer. Without it, the connector can’t reach Tally.','think'],
+  [/(what|why).*(helper|connector|install|download|file)/,()=>'The Tally helper app is a small app for the computer that has Tally. It passes your books to AI Accountant. Without it, a website can’t reach Tally.','think'],
+  [/(client.?server|acts as|\bboth\b|odbc)/,()=>'“Both” lets Tally share its data with the Tally helper app on this computer. Without it, the Tally helper app can’t reach Tally.','think'],
   [/\bport\b/,()=>`It’s the door Tally listens on. Any number is fine, it only has to match. ${S.tally.seen?'Yours is '+S.tally.port+'.':'I’ll show you where Tally keeps it.'}`,'think'],
   [/(close|shut|turn off|quit).*(browser|tab|website|page)|(browser|tab|website|page).*(close|shut)/,()=>'Yes, you can close the browser. The sync carries on as long as Tally stays open.','happy'],
   [/(close|shut|turn off|quit).*(tally|computer|laptop|pc)|tally.*(close|open all)/,()=>'Please keep Tally open with your company loaded. If it closes, the sync pauses and continues when you open it again.','care'],

@@ -13,7 +13,7 @@ function appShell(page,side,on=0,title='Get started'){
 
 /* checklist mark: done = green tick, now = amber dashed ring, later = grey dashed ring */
 const ck=(s,z=24,work)=>`<svg class="ck ${s} ${work?'work':''}" width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true">${s==='done'?'<circle class="f" cx="12" cy="12" r="11"/><path class="t" d="m7.5 12.4 3 3 6-6.4"/>':'<circle class="r" cx="12" cy="12" r="10" pathLength="60"/>'}</svg><span class="vh2">${{done:'Done: ',doing:'Now: ',later:'Later: '}[s]}</span>`;
-const STEPS=[['Download and install the connector','Install the connector on the system where you run Tally.'],['Log in to the connector','Open the connector on the computer where it is installed.'],['Connect TallyPrime','Allow the connector to establish a secure Tally connection.'],['Choose your company','Select the Tally company that should sync with AI Accountant.'],['Sync your data','We will pull your books and prepare the integration.']];
+const STEPS=[['Install the Tally helper app','The Tally helper app is a small app that lets AI Accountant read your Tally. Install it on the computer where you run Tally.'],['Log in to the Tally helper app','Open the Tally helper app on the computer where it is installed.'],['Connect TallyPrime','Allow the Tally helper app to make a secure Tally connection.'],['Choose your company','Select the Tally company that should sync with AI Accountant.'],['Sync your data','We will pull your books and prepare the integration.']];
 
 function coRow(name,connected){
   return `<div class="co-row row"><div class="row" style="justify-content:flex-start;gap:12px"><span class="tile ctile">${ic('building-2')}</span><div><div class="b">${name}</div><div class="sm mut">Available in Gateway of Tally</div></div></div>
@@ -24,11 +24,11 @@ function stepPane(i){
   if(i===0) return `<div class="sect row"><div class="row" style="justify-content:flex-start"><span class="tile">${ic('file-text',20)}</span><div><div class="b">AI_Accountant_Connector.exe</div><div class="sm mut">12 MB</div></div></div><button class="btn" data-a="download" data-g="download">${ic('download')}Download</button></div>
     <div class="row" style="justify-content:flex-start;flex-wrap:wrap"><span class="badge">Windows 10+</span><span class="badge">Works over remote desktop</span><span class="badge">Cloud Tally Users (<span style="color:var(--p)">Contact Us</span>)</span></div>
     <div class="foot" style="text-align:right"><button class="btn g" data-a="nextSt">Next step ${ic('arrow-right')}</button></div>`;
-  if(i===1) return `<div class="sect row" style="justify-content:flex-start"><span class="tile">${ic('monitor',20)}</span><div><div class="b">Open AI Accountant Connector</div><div class="sm mut">Find it in your Start Menu or on your Desktop, then sign in with your AI Accountant email</div></div></div>
-    <div class="row mut" style="justify-content:flex-start">${ic('circle')}<span class="b">Connector offline</span></div>`;
+  if(i===1) return `<div class="sect row" style="justify-content:flex-start"><span class="tile">${ic('monitor',20)}</span><div><div class="b">Open the Tally helper app</div><div class="sm mut">Find “AI Accountant Connector” in your Start Menu or on your Desktop, then sign in with your AI Accountant email</div></div></div>
+    <div class="row mut" style="justify-content:flex-start">${ic('circle')}<span class="b">Tally helper app offline</span></div>`;
   if(i===2) return S.con.saved&&t.running
     ?`<div class="okbox"><i>${ic('check')}</i><div><div class="b">Tally Prime Detected on this machine</div><div class="sm">Gateway Server is running and accepting connections</div></div></div>`
-    :`<div class="sect row" style="justify-content:flex-start"><span class="tile">${ic('refresh-cw',20)}</span><div><div class="b">${t.running?'Waiting for the connector to reach Tally':'Waiting for Tally Prime to open'}</div><div class="sm mut">This updates by itself.</div></div></div>`;
+    :`<div class="sect row" style="justify-content:flex-start"><span class="tile">${ic('refresh-cw',20)}</span><div><div class="b">${t.running?'Waiting for the Tally helper app to reach Tally':'Waiting for Tally Prime to open'}</div><div class="sm mut">This updates by itself.</div></div></div>`;
   if(i===3) return `<div style="display:flex;flex-direction:column;gap:12px">${coRow('Sample Traders',true)}${coRow('Sample Foods',true)}${coRow('Demo Retail',true)}${t.company?coRow('Inter Test',S.connected):''}</div>
     <div class="foot mut">Don't see your company? Open it in Gateway of Tally, and add to startup companies</div>`;
   return syncHTML();
@@ -37,7 +37,7 @@ function syncHTML(){
   const y=S.sync;if(!y)return'';
   const t=S.tally, lost=y.phase<4&&(!t.running||!t.company), pct=y.phase<0?0:y.pct, done=y.phase>=4;
   const m=done?100:Math.min(100,Math.max(0,Math.round((pct-10)/45*100))), v=done?100:Math.max(0,Math.round((pct-55)/45*100));
-  return `<div class="cstrip">${[['Connector',0],['Tally',!t.running],['Inter Test',!t.company]].map(x=>`<div class="${x[1]&&!done?'off':''}"><i></i>${x[0]}</div>`).join('')}</div>
+  return `<div class="cstrip">${[['Tally helper app',0],['Tally',!t.running],['Inter Test',!t.company]].map(x=>`<div class="${x[1]&&!done?'off':''}"><i></i>${x[0]}</div>`).join('')}</div>
   <div class="sect" style="padding:18px 16px;display:flex;flex-direction:column;gap:14px">
   <div class="stages">${['Preparing','Masters','Vouchers','Done'].map((n,i)=>{const d=done||i<y.phase||(i===0&&y.phase>=0);return `<div class="${d?'d':i===Math.max(1,y.phase)?'c':''}">${n}<span>${d?ic('check',12):''}</span></div>`;}).join('')}</div>
   <div class="prog"><i style="width:${pct}%"></i></div>
@@ -57,7 +57,7 @@ function setupHTML(){
   const flags=setupFlags(),cur=Math.min(4,setupAt());
   const pill=(n,on)=>`<div class="${on?'':'off'}"><i></i>${n} <span>${on?'Online':'Offline'}</span></div>`;
   return `<div class="setup"><div class="card"><h1>Set up Tally</h1><p class="mut">We'll walk you through it.</p>
-    <div class="strip">${pill('Connector',online)}${pill('Tally',detected)}${pill('Company',S.connected&&!!t.company)}</div>
+    <div class="strip">${pill('Tally helper app',online)}${pill('Tally',detected)}${pill('Company',S.connected&&!!t.company)}</div>
     <div class="pillstep">Step ${cur+1} of 5</div>
     ${STEPS.map((s,i)=>`<div class="st ${i===cur?'open':i>cur?'locked':S.sync?'dim':''}"><div class="sth">${ck(flags[i]?'done':i===cur?'doing':'later')}<div><h3>${s[0]}</h3><div class="mut">${s[1]}</div></div>${i<4&&!flags[i]?`<span class="dur">${ic('clock-3')}2 min</span>`:''}</div>${i===cur?`<div class="pane">${stepPane(i)}</div>`:''}</div>`).join('')}
   </div></div>`;

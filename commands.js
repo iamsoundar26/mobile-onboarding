@@ -11,7 +11,7 @@ const THINGS=[ // what people say, the control, what it is called, question to a
   [/^select( company)?$/,'tally-select','Select'],
   [/^(tally )?config\w*$/,'con-config','Tally Configuration'],
   [/^test( the)?( connection)?$/,'con-test','Test Connection'],
-  [/^save( the)?( config\w*| port| it)?$/,'con-save','Save Configuration',()=>`Save port ${S.con.field} in the connector?`],
+  [/^save( the)?( config\w*| port| it)?$/,'con-save','Save Configuration',()=>`Save port ${S.con.field} in the Tally helper app?`],
   [/^inter ?test$/,'tally-co|web-connect','Inter Test'],
   [/^connect( inter ?test| (my |the )?company)?$/,'web-connect','Connect'],
   [/^(start|begin)( the)? sync$|^sync( now)?$/,'web-start','Connect and start sync',()=>`Start the sync with ${S.vouchers} vouchers per request?`],
@@ -21,8 +21,8 @@ const THINGS=[ // what people say, the control, what it is called, question to a
   [/^add( the)?( vendor)?$/,'bill-vendor','Add',()=>`Add ${cur()?cur().vendor:'this vendor'} as a vendor?`],
   [/^approve( it| the bill| bill| and next)?$/,'bill-approve','Approve & Next',()=>{const d=cur(),b=d?checks(d).filter(c=>!c.ok).length:0;return b?`There ${b===1?'is 1 thing':'are '+b+' things'} to look at. Approve this bill anyway?`:'Approve this bill?';}],
   [/^(send( it)?|sync( it)?|push( it)?) to tally$/,'a2t-go|desk-sync','Sync',()=>'Send the approved bills to Tally?']];
-const APPS=[[/^(tally|tally ?prime)$/,'tally','TallyPrime'],[/^(the )?(connector|ai ?a connector|connector app)$/,'connector','the connector'],[/^(the )?(browser|web ?site|web ?app|chrome|setup( page)?|ai accountant)$/,'web','the browser']];
-const SAYLIST=[['Move around','“Open Tally”, “Open the connector”, “Go to the browser”'],['Click','“Click Settings”, “Choose Both”, “Test connection”, “Click Accept”'],['Fill in','“Type port 9090”, “Set vouchers to 500”'],['Sync','“Start sync”, “Pause sync”, “Resume sync”, “Cancel sync”'],['First bill','“Voucher Desk”, “Upload”, “Use a sample bill”, “Approve”, “Send it to Tally”'],['Let Zane do it','“Do this step”, “Do it for me”, “I’ll do it”, “Stop”'],['Ask','“What next?”, “What is a port?”, “Say that again”']];
+const APPS=[[/^(tally|tally ?prime)$/,'tally','TallyPrime'],[/^(the )?(tally helper( app)?|helper( app)?|connector|ai ?a connector|connector app)$/,'connector','the Tally helper app'],[/^(the )?(browser|web ?site|web ?app|chrome|setup( page)?|ai accountant)$/,'web','the browser']];
+const SAYLIST=[['Move around','“Open Tally”, “Open the Tally helper app”, “Go to the browser”'],['Click','“Click Settings”, “Choose Both”, “Test connection”, “Click Accept”'],['Fill in','“Type port 9090”, “Set vouchers to 500”'],['Sync','“Start sync”, “Pause sync”, “Resume sync”, “Cancel sync”'],['First bill','“Voucher Desk”, “Upload”, “Use a sample bill”, “Approve”, “Send it to Tally”'],['Let Zane do it','“Do this step”, “Do it for me”, “I’ll do it”, “Stop”'],['Ask','“What next?”, “What is a port?”, “Say that again”']];
 
 const visible=g=>g.split('|').map(x=>$(`[data-g="${x}"]`)).find(Boolean);
 const confirmThen=(text,fn)=>{S.confirm={text,fn};return text;};
@@ -48,7 +48,7 @@ const COMMANDS=[
   [/(?:vouchers?\D*(\d[\d,\s]*)|^(?:set\D*)?(\d[\d,\s]*) vouchers?)/,m=>{const n=+(m[1]||m[2]).replace(/\D/g,'');if(!(n>=100&&n<=5000))return'It has to be between 100 and 5,000.';
     if(!S.voucherModal)return'I can set that when you connect your company.';S.vouchers=String(n);return`Set to ${n} per request. Say “start sync” when you’re ready.`;},'happy'],
   [/(?:\bport\b|^(?:type|enter|set))\D*((?:\d[\s,]*){2,5})$/,m=>{const p=m[1].replace(/\D/g,'');if(!(+p>0&&+p<65536))return'A port is a number up to 65535. Please say it again.';
-    if(S.focus!=='connector'||S.con.tab!=='config')return`I’ve got ${p}, but the port box isn’t open. Say “open the connector”, then “Tally configuration”.`;
+    if(S.focus!=='connector'||S.con.tab!=='config')return`I’ve got ${p}, but the port box isn’t open. Say “open the Tally helper app”, then “Tally configuration”.`;
     byHand();S.con.field=p;S.con.tested=null;track('Port '+p+' filled in by voice or chat');return`Typed ${p}. Say “test connection” next.`;},'happy'],
   [/^(?:(click|press|tap|open|choose|select|pick|go to|switch to|go back to|set it to|set to|turn on)(?: on)?(?: the)? ?(.*)|(.+))$/,m=>{
     const what=(m[2]||m[3]||m[1]||'').replace(/ (button|option|menu|tab|window|app)$/,'').trim();

@@ -13,9 +13,9 @@ function besideBox(k,W,H){
   return{w:wide?W-cw-28:W-16,h:wide?H-16:H-ch-18};
 }
 /* Connect Tally Prime has three parts */
-const partsHTML=()=>{const t=S.tally,both=t.acts==='Both'&&t.seen&&!t.cfg;return rowsHTML([[t.running?'done':'doing','Open TallyPrime'],[t.running&&both?'done':t.running?'doing':'later','Turn on connectivity'],[t.running&&both?'doing':'later','Enter the port in the connector']]);};
+const partsHTML=()=>{const t=S.tally,both=t.acts==='Both'&&t.seen&&!t.cfg;return rowsHTML([[t.running?'done':'doing','Open TallyPrime'],[t.running&&both?'done':t.running?'doing':'later','Turn on connectivity'],[t.running&&both?'doing':'later','Enter the port in the Tally helper app']]);};
 const stepLab=h=>{const n=setupAt();return n<5?`<p class="obstep">Step ${n+1} of 5${h===STEPS[n][0]?'':' · '+STEPS[n][0]}</p>`:'';};
-const portsHTML=()=>`${FACE()}${stepLab('')}<h2 class="obh">The ports don’t match</h2><p class="obt">Tally uses port ${esc(S.tally.port)}. The connector has ${esc(S.con.field)||'none'}.</p>${btns('<button class="btn" data-a="one">Fix it for me</button>')}${partsHTML()}`;
+const portsHTML=()=>`${FACE()}${stepLab('')}<h2 class="obh">The ports don’t match</h2><p class="obt">Tally uses port ${esc(S.tally.port)}. The Tally helper app has ${esc(S.con.field)||'none'}.</p>${btns('<button class="btn" data-a="one">Fix it for me</button>')}${partsHTML()}`;
 const shutHTML=()=>`<h2 class="obh">Tally is closed</h2><p class="obt">New bills can’t reach it until it’s open again.</p>${btns('<button class="btn" data-a="goTally">Open Tally</button>','<button class="btn o" data-a="hNo">Not now</button>')}`;
 /* the part in Tally is finished: the next step is already in the chat, so the browser simply grows back */
 function afterTally(st){
