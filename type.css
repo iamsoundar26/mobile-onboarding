@@ -86,3 +86,13 @@
 .dmdone{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .dmdone li{display:flex;gap:8px;align-items:flex-start;font-size:var(--t-body);line-height:20px;color:var(--fg)}.dmdone .ic{flex:none;margin-top:2px;color:var(--ok)}
 
+
+/* fix 14 (23 Dec): body text at least 14px, small labels at least 12px, in every screen of the sign-up flow.
+   Before: the sample bill, statement and invoice used 10 to 11.5px, tags and pills 10 to 11px, and the security points 13px. */
+#ai .dmdoc,#ai .dmprev .dmdoc{font-size:12px;line-height:18px}
+#ai .dmdoc small,#ai .dmchips small,#ai .dmreq small,#ai .dmt td small,#ai .dmprev .dmbank td small{font-size:12px;line-height:16px}
+#ai .dmt th,#ai .dmkv dt,#ai .dmtag,#ai .dmpill,#ai .dmprev .dmbank .dmpill,#ai .dmsec dt i,#ai .obsteps li::before,#ai .jprev>small{font-size:12px}
+#ai .dmbank td:nth-child(2),#ai .dmprev .dmbank,#ai .dmprev .dmbank td:nth-child(2){font-size:12px}
+#ai .dmtile b{font-size:var(--t-body);line-height:20px}
+/* full sentences are body text, so 14px: the "only an example" note, the note under the sample result, and the line under the sign-up preview */
+#ai .dmsafe,#ai .dmnote,#w-web .pvn,.pvn{font-size:var(--t-body);line-height:20px}
