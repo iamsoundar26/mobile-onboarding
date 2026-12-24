@@ -34,7 +34,7 @@ const HK=()=>['price','safe','app'];   // the order people need them in, after t
 function helpRow(){
   const m=dmPre()&&dm(),early=m&&['pick','run'].includes(m.phase);
   if(!S||!S.chatSetup||S.page==='signup'||S.page==='login'||early){const r=$('#helprow');if(r)r.hidden=true;return;}
-  let r=$('#helprow');const ph=isPhone();
+  let r=$('#helprow');const ph=isPhone()||!!$('#ai.dmside');   // narrow: on a phone, or beside the side panel
   if(!r||r.dataset.ph!==String(ph)){if(r)r.remove();r=document.createElement('nav');r.id='helprow';r.dataset.ph=ph;r.setAttribute('aria-label','Questions and examples');$('#ask').append(r);
     const ex=`<button type="button" class="hx" data-a="helpOpen" data-v="ex">${ic('layers',18)}<span>${ph?'Other example':'Another example'}</span></button>`;
     r.innerHTML=ph?ex+`<button type="button" class="hq" data-a="helpOpen" data-v="menu">${ic('circle-help',18)}<span>Questions</span></button>`
@@ -43,17 +43,17 @@ function helpRow(){
 }
 /* move the row right only if it would sit under the Desktop / Mobile switch */
 function helpClear(){const r=$('#helprow'),t=$('#vtog');if(!r||r.hidden)return;r.classList.remove('clear');
-  if(!t||isPhone()||r.dataset.ph==='true'||getComputedStyle(t).display==='none')return;const b=t.getBoundingClientRect();
+  if(!t||isPhone()||getComputedStyle(t).display==='none')return;const b=t.getBoundingClientRect();
   const hit=()=>[...r.children].some(x=>{const a=x.getBoundingClientRect();return a.left<b.right+12&&a.bottom>b.top-8&&a.top<b.bottom;});
   for(let p=0;p<=400&&hit();p+=24){r.style.setProperty('--clear',p+24+'px');r.classList.add('clear');}}
 addEventListener('resize',()=>requestAnimationFrame(helpClear));
-let helpFrom=null;
+let helpFrom=null,helpBack=false,helpCur='';
 /* the button that opened the card gets the focus back when it closes, also after a tap (which doesn't always focus it) */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#helprow [data-a=helpOpen]');if(b)helpFrom=b;},true);
 function helpShow(k){const f=HELP[k];let d=$('#helpd');
   if(!d){d=document.createElement('div');d.id='helpd';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d)A.helpClose();});}
   d.innerHTML=`<section role="dialog" aria-modal="true" aria-labelledby="helph"><header><span class="dmshield">${ic(f.icon,18)}</span><h2 id="helph">${f.t}</h2><button type="button" class="iconb" data-a="helpClose" aria-label="Close">${ic('x',18)}</button></header><div class="fqb">${f.body()}</div>
-    <footer>${k==='menu'?'':Object.entries(HELP).filter(([x])=>x!==k&&x!=='ex'&&x!=='menu').map(([x,g])=>`<button type="button" class="btn o" data-a="helpOpen" data-v="${x}">${g.q}</button>`).join('')}<button type="button" class="btn" data-a="helpClose">Got it</button></footer></section>`;
+    ${k==='menu'||k==='ex'?'':`<footer>${helpBack?'<button type="button" class="btn o" data-a="helpOpen" data-v="menu">Back</button>':''}<button type="button" class="btn" data-a="helpClose">Got it</button></footer>`}</section>`;   // 24 Dec: no cross-links; a list has no footer, its choices are the action
   d.hidden=false;d.classList.toggle('sheet',isPhone());setTimeout(()=>d.querySelector('#helph')?.closest('section').querySelector('[data-a=helpClose]')?.focus(),0);}
 /* a new example from the start: in place while the example is on screen, otherwise from the first screen */
 function helpEx(g){
@@ -63,7 +63,7 @@ function helpEx(g){
   render();A.dmGoal(g);render();
 }
 Object.assign(A,{
-  helpOpen:k=>{if((!$('#helpd')||$('#helpd').hidden)&&!(helpFrom&&helpFrom.dataset.v===k))helpFrom=document.activeElement;track('Opened: '+HELP[k].t);helpShow(k);},
+  helpOpen:k=>{const d0=$('#helpd');helpBack=k!=='menu'&&!!d0&&!d0.hidden&&helpCur==='menu';helpCur=k;if((!$('#helpd')||$('#helpd').hidden)&&!(helpFrom&&helpFrom.dataset.v===k))helpFrom=document.activeElement;track('Opened: '+HELP[k].t);helpShow(k);},
   helpClose:()=>{const d=$('#helpd');if(d&&!d.hidden){d.hidden=true;if(helpFrom&&helpFrom.isConnected)helpFrom.focus();}},
   helpEx:g=>helpEx(g),
 });

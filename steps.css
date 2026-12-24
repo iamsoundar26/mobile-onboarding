@@ -44,6 +44,7 @@ body:has(#vtog) #ai #dmbar{padding-left:184px}
 #helprow .hx:hover{background:var(--acc)}#helprow .hq:hover{background:#E1E5FF;border-color:var(--p)}
 #helprow button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
 #helprow.clear{margin-left:var(--clear,0)}   /* set by help.js only when the bar would run under the Desktop / Mobile switch */
+#helprow[data-ph=true]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:600px){#helprow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}#helprow button{min-height:48px;font-size:15px}#helprow.clear{margin-left:0}}
 #dmbar .dmbarb{display:flex;gap:16px}
 @media(max-width:600px){#dmbar>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#dmbar .dmbarb{width:100%;justify-content:space-between}#dmbar .dmbarb .link{min-height:44px}}   /* phone: the open step already shows progress; the two choices get the room */
