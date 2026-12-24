@@ -123,7 +123,8 @@ dmRun=async goal=>{if(!isPhone())return dmRunP1(goal);
   await pWait(900);
   for(let i=0;i<d.steps.length;i++){if(!ok())return;const b=pRunTop();m.at=i;render();pKeep(b);await pWait(i===0?1100:i===d.steps.length-1?900:1250);}
   if(!ok())return;m.at=d.steps.length;m.end=true;Pal.react('happy',1800);track('Watched the demo');pev('example_finished',{example:goal});render();
-  await wait(600);if(!ok())return;m.phase='value';render();toEnd();   // 5: it stops here; "Connect my Tally" moves on
+  await wait(600);if(!ok())return;m.phase='value';render();toEnd();
+  await pWait(2200);if(!ok())return;m.phase='tally';track('Asked where Tally is');render();toEnd();   // 24 Dec (later): the question follows by itself again
 };
 
 /* ---------- 9. Skip: a short message, then the question ---------- */
@@ -143,10 +144,9 @@ const demoTurnsP2=demoTurns;
 demoTurns=()=>{const L=demoTurnsP2();if(!isPhone()||!dm())return L;const m=dm();
   let out=L.map(([k,h,c])=>{
     if(k==='dm0'&&m.phase==='pick')h=h.replace('</h1>',`</h1><p class="pben">${PBEN}</p>`);
-    if(k==='dm-ack')h=h.replace(/Just watch, you don’t need to do anything\./,'It plays by itself. Tap <b>Next step</b> to go faster.');
+    if(k==='dm-ack')h=h.replace(/Just watch, you don’t need to do anything\./,'It plays by itself. Tap the open step to go faster.');
+    if(k==='dm-val')h=h.replace(pResCard(),'').replace(resCard(),'');   // 24 Dec (later): no result card, the steps above already show the work
     if(k==='dm-q')h=h.replace(TRANSITION,m.skipped?'No problem. Let’s connect your Tally.':PTRANS);
-    if(k==='dm-val'&&m.phase==='value')h+=pPractice()+btns(`<button type="button" class="btn ${m.pok?'':'o'}" data-a="pConnect">${ic('plug',18)}Connect my Tally</button>`);
-    if(k==='dm-val'&&m.phase!=='value'&&m.pok)h+=pPractice();
     return [k,h,c];});
   if(m.skipped)out=out.filter(([k])=>k!=='dm-val');                                            // 9: no "here's what you saw" after a skip
   if(m.back&&out.length){const i=out.findIndex(x=>/\bnow\b/.test(x[2]));const j=i<0?out.length-1:i;
@@ -219,8 +219,6 @@ function pRestore(){if(pRestored||!isPhone()||FAST||Q.has('test'))return;const m
 const drawAIP2=drawAI;
 drawAI=()=>{drawAIP2();if(!isPhone())return;const m=dm();
   document.body.classList.toggle('pread',!!m&&!['pick','run'].includes(m.phase));   // 14: the mascot keeps still while a result is read
-  const bar=$('#dmbar');if(bar&&!bar.hidden&&!bar.querySelector('[data-a=pAhead]')){const g=bar.querySelector('.dmbarb');if(g)g.insertAdjacentHTML('beforeend','<button class="btn o pahead" data-a="pAhead">Next step'+ic('chevron-right',16)+'</button>');}
-  const sk=bar&&bar.querySelector('[data-a=dmSkip]');if(sk&&sk.textContent!=='Skip')sk.textContent='Skip';
   const more=$('#more');if(more&&more.getAttribute('aria-label')!=='Menu')more.setAttribute('aria-label','Menu');
   pTitle();pSave();pRestore();};
 
@@ -241,3 +239,8 @@ const pLinkP2=A.pLink;A.pLink=v=>{pLinkP2(v);const l=dm().ln;if(l.sent)pev('link
 const pMailP2=A.pMail;A.pMail=()=>{pMailP2();const l=dm().ln;if(l.sent)pev('link_shared',{via:'mail'});};
 const pResOpenP2=pResOpen;pResOpen=()=>{pResOpenP2();pev('result_opened',{example:dm().goal});};
 const pSlotP2=A.pSlot;A.pSlot=v=>{pSlotP2(v);if(v)pev('cloud_time_picked',{slot:v});};
+
+/* 24 Dec (later): no strip under the example on a phone. A tap on the open step moves ahead; the bottom bar offers another example */
+const dmOpenP3=A.dmOpen;
+A.dmOpen=v=>{if(isPhone()&&dm()&&dm().phase==='run'&&accState(+v)==='run')return A.pAhead();return dmOpenP3(v);};
+document.addEventListener('click',e=>{if(!isPhone()||!dm()||dm().phase!=='run')return;const b=e.target.closest&&e.target.closest('.dmacc .acc.run .accb');if(b){A.pAhead();render();}});

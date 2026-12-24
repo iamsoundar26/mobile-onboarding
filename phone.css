@@ -54,3 +54,5 @@
   #ai.dmbusy #tin{padding-bottom:100vh}   /* 12: room below, so the running step can keep its place to the end */
 }
 @media(max-width:600px){#helpd .btn{min-height:44px}#ai .prem .link{min-width:44px;justify-content:center}}
+/* 24 Dec (later): no strip under the example on a phone */
+@media(max-width:600px){#ai #dmbar{display:none!important}.dmacc .acc.run .accb{cursor:pointer}}

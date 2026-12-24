@@ -32,7 +32,7 @@ const HK=()=>['price','safe','app'];   // the order people need them in, after t
    Computer: "Try another example" on the left, the three questions as tinted buttons on the right.
    Phone: two even buttons, "Other example" and "Questions" (which opens the list). */
 function helpRow(){
-  const m=dmPre()&&dm(),early=m&&['pick','run'].includes(m.phase);
+  const m=dmPre()&&dm(),early=m&&(m.phase==='pick'||(m.phase==='run'&&!isPhone()));   // a phone has no strip under the example, so the bar shows while it plays
   if(!S||!S.chatSetup||S.page==='signup'||S.page==='login'||early){const r=$('#helprow');if(r)r.hidden=true;return;}
   let r=$('#helprow');const ph=isPhone()||!!$('#ai.dmside');   // narrow: on a phone, or beside the side panel
   if(!r||r.dataset.ph!==String(ph)){if(r)r.remove();r=document.createElement('nav');r.id='helprow';r.dataset.ph=ph;r.setAttribute('aria-label','Questions and examples');$('#ask').append(r);
