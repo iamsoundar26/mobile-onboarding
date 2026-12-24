@@ -1,81 +1,12 @@
-/* 24 Dec 2026: the flow as numbered step cards (like ../v12-show-a-bill/steps.html), where each step happens,
-   the safety picture, the "Latest" button, and the Desktop / Mobile switch with a phone frame. Same tokens as chat.css and demo.css. */
+/* 24 Dec 2026: no chat box, the "Latest" button, and the Desktop / Mobile switch with a phone frame. Same tokens as chat.css and demo.css. */
 
 /* no chat box for now; the example's "Skip" bar and the Latest button stay */
 #ai .askrow,#ai #hint,#ai #chips{display:none!important}
-
-/* ---------- step cards ---------- */
-.obturn.sv{gap:0}
-.svc{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;transition:border-color .2s}
-.svc.now,.svc.open{border-color:var(--inp)}
-.svh{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:12px;padding:14px 16px;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.svh:disabled{cursor:default}
-.svh:not(:disabled):hover{background:var(--acc)}
-.svh:focus-visible{outline:2px solid var(--p);outline-offset:-2px;border-radius:12px}
-.svt{display:grid;gap:2px;min-width:0}
-.svt b{font-size:16px;line-height:24px;font-weight:600;color:var(--fg)}
-.svt small{font-size:14px;line-height:20px;color:var(--mut)}
-.svc.wait .svt b{color:#6B6F7B}
-.svn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid #C9CCD6;color:#6B6F7B;font-size:12px;font-weight:600;line-height:1}
-.svn.now{border-color:var(--p);background:var(--p);color:#fff}
-.svtag{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;background:#F3F4F8;color:#4A4F63;font-size:12px;font-weight:600;white-space:nowrap}
-.svtag .ic{width:13px;height:13px}
-.svc[data-sv=pc] .svtag{background:#EEF1FF;color:var(--p)}
-.svch{color:var(--mut);transition:transform .2s}.svc.open .svch{transform:rotate(180deg)}
-.svb{display:grid;gap:14px;padding:2px 16px 16px 50px;animation:dmup .25s ease}
-.svb .obh{font-size:18px;line-height:26px}
-.svq{margin:4px 0 0;font-size:16px;line-height:24px;font-weight:600}
-.svlead{margin:0}
-.obturn.sv+.obturn.sv{margin-top:-12px}            /* the cards sit close together, as one list */
-.svsec{margin-top:8px}
-
-/* where each part happens */
-.svdev{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:8px}
-.svd{display:grid;align-content:start;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#FAFAFC}
-.svd.tpc{border-color:var(--inp);background:#F5F6FF}
-.svd b{font-size:14px;line-height:20px;font-weight:600}
-.svd ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.svd li{display:flex;gap:6px;align-items:flex-start;font-size:13px;line-height:19px;color:#3A3A3A}
-.svd li .ic{flex:none;margin-top:2px;color:#0A8A2E}.svd.tpc li .ic{color:var(--p)}
-.svd small{font-size:12px;line-height:16px;color:var(--mut)}
-.svdi{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#fff;border:1px solid var(--line);color:#4A4F63}.svd.tpc .svdi{color:var(--p);border-color:var(--inp)}
-.svar{align-self:center;color:var(--p)}
-.svsteps{margin:0;padding:0 0 0 22px;display:grid;gap:6px;font-size:14px;line-height:20px;color:#3A3A3A}
-
-/* "Is my data safe?" as a picture */
-.svflow{display:grid;grid-template-columns:1fr minmax(120px,1.4fr) 1fr;align-items:center;gap:10px;padding:4px 16px 14px;animation:dmup .25s ease}
-.svbox{display:grid;justify-items:center;gap:4px;padding:12px 8px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:center}
-.svbox>span{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:9px;background:#F3F4F8;color:#4A4F63}
-.svbox .svlogo{background:#EEF1FF}.svbox .svlogo img{width:20px;height:20px}
-.svbox b{font-size:14px;line-height:20px;font-weight:600}.svbox small{font-size:12px;line-height:16px;color:var(--mut)}
-.svlinks{display:grid;gap:14px}
-.svl{display:grid;gap:4px}
-.svl small{font-size:12px;line-height:16px;color:#3A3A3A;text-align:center}
-.svl i{position:relative;display:block;height:2px;border-radius:1px}
-.svl i::after{content:"";position:absolute;top:-4px;border:5px solid transparent}
-.svl.rd i{background:#7C8599}.svl.rd i::after{right:-2px;border-left:7px solid #7C8599;border-right:0}
-.svl.ok i{background:#0A8A2E}.svl.ok i::after{left:-2px;border-right:7px solid #0A8A2E;border-left:0}
-.svl.ok small{color:#076B23;font-weight:600}
 
 /* the newest line is below and you scrolled up to read: one tap brings you back */
 #svjump{position:absolute;left:50%;top:-44px;transform:translateX(-50%);z-index:5;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--inp);background:#fff;color:var(--p);font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(20,22,40,.12)}
 #svjump[hidden]{display:none}
 #ask{position:relative}
-
-@media(max-width:600px){
-  .svh{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px;padding:14px}
-  .svh .svtag{grid-column:2;grid-row:2;justify-self:start}
-  .svh .svch{grid-column:3;grid-row:1}
-  .svb{padding:2px 14px 16px}
-  .svdev{grid-template-columns:1fr}
-  .svar{justify-self:center;transform:rotate(90deg)}
-  .svflow{grid-template-columns:1fr;justify-items:stretch;padding:4px 14px 14px}
-  .svlinks{grid-template-columns:1fr 1fr;gap:10px}
-  .svl i{display:none}
-  .svl{padding:8px;border-radius:8px;background:#F5F6F8}.svl.ok{background:#EAF7EE}
-  .svl small::before{display:block;font-size:16px;line-height:20px;font-weight:700}
-  .svl.rd small::before{content:"↓";color:#7C8599}.svl.ok small::before{content:"↑";color:#0A8A2E}
-}
 
 /* ---------- Desktop / Mobile switch, from v11-value-first (22 Dec) ---------- */
 #vtog{position:fixed;left:16px;bottom:16px;z-index:6000;display:flex;gap:2px;padding:3px;border-radius:10px;background:#1F2433;box-shadow:0 6px 20px #0003;font-family:"Open Sans",system-ui,sans-serif}
@@ -99,7 +30,6 @@
 .dhome{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#000;z-index:3;pointer-events:none}
 .inphone *{scrollbar-width:none}.inphone ::-webkit-scrollbar{display:none}
 html.inphone #ai #ask{padding-bottom:30px!important}
-@media(prefers-reduced-motion:reduce){.svb,.svflow{animation:none}}
 /* the switch sits bottom left: the "showing you an example" bar starts after it */
 body:has(#vtog) #ai #dmbar{padding-left:184px}
 @media(max-width:600px){body:has(#vtog) #ai #dmbar{padding-left:0}}
