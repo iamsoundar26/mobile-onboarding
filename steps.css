@@ -67,3 +67,6 @@ body:has(#vtog) #ai #dmbar{padding-left:184px}
 #helpd.sheet section{width:100%;max-height:88%;border-radius:16px 16px 0 0;padding-bottom:12px}
 #helpd.sheet footer .btn{flex:1 1 auto}
 @media(prefers-reduced-motion:reduce){#helpd section{animation:none}}
+/* computer with the side panel: the panel already says what's happening, so the strip keeps just the two choices on one line */
+#ai.dmside #dmbar>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#ai.dmside #dmbar .dmbarb{width:100%;justify-content:flex-end;gap:24px}#dmbar .link{white-space:nowrap}
