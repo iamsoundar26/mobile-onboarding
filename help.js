@@ -25,16 +25,20 @@ const HELP={
     li('eye','Setup only reads your Tally','Nothing goes into Tally without your OK.'),
     li('circle-check','I guide you through it',STEPS.map(s=>s[0]).join(', ')+'.')].join('')}</ul>`}};
 
-const HK=()=>['price','safe','app','ex'];   // the order people need them in, after the example
+const HK=()=>['price','safe','app'];   // the order people need them in, after the example
 /* not on the first screen and not while the example plays: only once there's a result to ask about */
+/* not on the first screen and not while the example plays: only once there's a result to ask about.
+   24 Dec: a white bar docked at the bottom, so it doesn't melt into the background.
+   Computer: "Try another example" on the left, the three questions as tinted buttons on the right.
+   Phone: two even buttons, "Other example" and "Questions" (which opens the list). */
 function helpRow(){
   const m=dmPre()&&dm(),early=m&&['pick','run'].includes(m.phase);
   if(!S||!S.chatSetup||S.page==='signup'||S.page==='login'||early){const r=$('#helprow');if(r)r.hidden=true;return;}
   let r=$('#helprow');const ph=isPhone();
-  if(!r||r.dataset.ph!==String(ph)){if(r)r.remove();r=document.createElement('nav');r.id='helprow';r.dataset.ph=ph;r.setAttribute('aria-label','Questions');$('#ask').append(r);
-    r.innerHTML=ph?`<button type="button" class="hq" data-a="helpOpen" data-v="menu">${ic('circle-help',18)}<span><b>Questions?</b><small>Pricing, safety, the Tally helper app</small></span>${ic('chevron-up',16)}</button>`
-      :`<span class="hql">Questions?</span>`+HK().map(k=>`<button type="button" data-a="helpOpen" data-v="${k}">${ic(HELP[k].icon,16)}<span>${HELP[k].q}</span></button>`).join('');}
-  const sb=r.querySelector('[data-v=safe]');if(sb)sb.hidden=!!document.querySelector('#thread .turn.now .dmsec');   // the safety panel is already right above
+  if(!r||r.dataset.ph!==String(ph)){if(r)r.remove();r=document.createElement('nav');r.id='helprow';r.dataset.ph=ph;r.setAttribute('aria-label','Questions and examples');$('#ask').append(r);
+    const ex=`<button type="button" class="hx" data-a="helpOpen" data-v="ex">${ic('layers',18)}<span>${ph?'Other example':'Another example'}</span></button>`;
+    r.innerHTML=ph?ex+`<button type="button" class="hq" data-a="helpOpen" data-v="menu">${ic('circle-help',18)}<span>Questions</span></button>`
+      :ex+`<span class="hsep" aria-hidden="true"></span>`+['price','safe','app'].map(k=>`<button type="button" class="hq" data-a="helpOpen" data-v="${k}">${ic(HELP[k].icon,16)}<span>${HELP[k].q}</span></button>`).join('');}
   r.hidden=false;helpClear();
 }
 /* move the row right only if it would sit under the Desktop / Mobile switch */

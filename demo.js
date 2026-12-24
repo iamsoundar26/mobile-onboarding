@@ -145,7 +145,7 @@ function demoTurns(){
   add('dm-me',`<div class="say me">${d.me}</div>`);
   add('dm-ack',`${FACE()}<p class="obt">${d.ack}</p><div class="dmsteps">${stageCards()}</div>`,m.phase==='run'?'turn now':'turn');
   if(['value','tally','acct','busy','end'].includes(m.phase))add('dm-val',`${valHTML(d)}`,m.phase==='value'?'turn now':'turn');
-  if(['tally','acct','busy','end'].includes(m.phase))add('dm-q',m.phase==='tally'?`${FACE()}<p class="obt oblead">${TRANSITION}</p><h2 class="obh">${TQ}</h2><div class="obo">${WHERE.map(g=>`<button data-a="dmWhere" data-v="${g[0]}">${ic(g[2],18)}<b>${g[1]}</b></button>`).join('')}</div>${secHTML()}`
+  if(['tally','acct','busy','end'].includes(m.phase))add('dm-q',m.phase==='tally'?`${FACE()}<p class="obt oblead">${TRANSITION}</p><h2 class="obh">${TQ}</h2><div class="obo">${WHERE.map(g=>`<button data-a="dmWhere" data-v="${g[0]}">${ic(g[2],18)}<b>${g[1]}</b></button>`).join('')}</div>`
     :`<p class="obt">${TRANSITION} ${TQ}</p><div class="obsaid"><button class="link" data-a="dmWhere" data-v="" aria-label="Change answer">Change</button><div class="say me">${label(WHERE,m.where)}</div></div>`,m.phase==='tally'?'turn now':'turn');
   if(m.phase==='acct')add('dm-acct',acctHTML(),'turn now');
   if(m.phase==='busy')add('dm-busy',`${FACE()}<div class="say think">${m.wa?'Opening WhatsApp…':'Opening '+esc(o.sso||'')+'…'}</div>`,'turn now');
@@ -177,8 +177,8 @@ const WHY={here:['Next, I’ll connect Tally on this computer. It takes a small 
   mac:['This computer is a Mac, and Tally only works on Windows. Create your free account, and I’ll send you a link to open on your Windows computer.']};
 function acctHTML(){
   const m=dm();
-  if(isPhone())return `${FACE()}<p class="obt">${{here:'You’re on a phone, and Tally works on a Windows computer. Continue with WhatsApp, and I’ll send you a link to open on that computer.',other:'Continue with WhatsApp, and I’ll send you a link to open on the computer that has Tally.',cloud:'Cloud Tally can take a little help to set up. Continue with WhatsApp, and our team will message you there.',ca:'Your accountant can connect Tally for you. Continue with WhatsApp, and I’ll give you an invite to forward to them. You choose what they can see.'}[m.where]}</p>${btns(`<button class="btn" data-a="dmWa">${ic('message-circle',18)}Continue with WhatsApp</button>`)}<p class="dmsafe">${ic('lock-keyhole',14)}<span>This signs you in. No password. No card.</span></p>${secHTML()}`;
-  return `${FACE()}<p class="obt">${WHY[m.mac&&m.where==='here'?'mac':m.where][0]}</p>${btns(SSO(),'<button class="btn o" data-a="dmEmail">Use email</button>')}<p class="dmsafe">${ic('lock-keyhole',14)}<span>Free to start. No card. We never see your Google or Microsoft password.</span></p>${secHTML()}`;
+  if(isPhone())return `${FACE()}<p class="obt">${{here:'You’re on a phone, and Tally works on a Windows computer. Continue with WhatsApp, and I’ll send you a link to open on that computer.',other:'Continue with WhatsApp, and I’ll send you a link to open on the computer that has Tally.',cloud:'Cloud Tally can take a little help to set up. Continue with WhatsApp, and our team will message you there.',ca:'Your accountant can connect Tally for you. Continue with WhatsApp, and I’ll give you an invite to forward to them. You choose what they can see.'}[m.where]}</p>${btns(`<button class="btn" data-a="dmWa">${ic('message-circle',18)}Continue with WhatsApp</button>`)}<p class="dmsafe">${ic('lock-keyhole',14)}<span>This signs you in. No password. No card.</span></p>`;
+  return `${FACE()}<p class="obt">${WHY[m.mac&&m.where==='here'?'mac':m.where][0]}</p>${btns(SSO(),'<button class="btn o" data-a="dmEmail">Use email</button>')}<p class="dmsafe">${ic('lock-keyhole',14)}<span>Free to start. No card. We never see your Google or Microsoft password.</span></p>`;
 }
 function phoneEnd(){                                       // phone: the setup goes to the computer, by WhatsApp
   const w=dm().where;

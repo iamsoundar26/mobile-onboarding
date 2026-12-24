@@ -33,16 +33,18 @@ body:has(#vtog) #ai #dmbar{padding-left:184px}
 @media(max-width:600px){body:has(#vtog) #ai #dmbar{padding-left:0}}
 
 /* 24 Dec: help at the bottom, where the chat box was: Other examples, Pricing, Is my data safe?, Tally helper app */
-#helprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;padding:4px 0 2px}
+#helprow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px;margin:4px 0 2px;padding:6px;background:#fff;border:1px solid var(--inp);border-radius:16px;box-shadow:0 4px 18px #1F24331A}
 #helprow[hidden],#helprow button[hidden]{display:none}
-#helprow .hql{font-size:13px;line-height:20px;color:var(--mut);margin-right:2px}
-#helprow button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 10px;border:0;border-radius:20px;background:none;color:var(--p);font-family:inherit;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
+#helprow .hql{font-size:13px;line-height:20px;font-weight:600;color:var(--fg)}
+#helprow .hsep{width:1px;align-self:stretch;margin:6px 4px;background:var(--inp)}
+#helprow button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 10px;border-radius:12px;font-family:inherit;font-size:14px;line-height:20px;font-weight:600;cursor:pointer}
 #helprow button .ic{flex:none}
-#helprow button:hover{background:var(--acc)}
+#helprow .hx{border:1px solid var(--inp);background:#fff;color:var(--fg)}#helprow .hx .ic{color:var(--p)}
+#helprow .hq{border:1px solid #C9D0F5;background:#EEF0FF;color:var(--p)}
+#helprow .hx:hover{background:var(--acc)}#helprow .hq:hover{background:#E1E5FF;border-color:var(--p)}
 #helprow button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
-#helprow.clear{padding-left:var(--clear,0)}   /* set by help.js only when the row would run under the Desktop / Mobile switch */
-#helprow .hq{width:100%;justify-content:flex-start;gap:12px;min-height:52px;padding:6px 16px;border:0;border-radius:12px;background:#EEF0F8;color:var(--fg);text-align:left}   /* filled, not outlined: it isn't one of the answers above */
-#helprow .hq .ic{color:var(--p)}#helprow .hq span{flex:1;display:flex;flex-direction:column}#helprow .hq b{font-size:15px;font-weight:600}#helprow .hq small{font-size:13px;line-height:18px;font-weight:400;color:var(--mut)}
+#helprow.clear{margin-left:var(--clear,0)}   /* set by help.js only when the bar would run under the Desktop / Mobile switch */
+@media(max-width:600px){#helprow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}#helprow button{min-height:48px;font-size:15px}#helprow.clear{margin-left:0}}
 #dmbar .dmbarb{display:flex;gap:16px}
 @media(max-width:600px){#dmbar>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#dmbar .dmbarb{width:100%;justify-content:space-between}#dmbar .dmbarb .link{min-height:44px}}   /* phone: the open step already shows progress; the two choices get the room */
 
