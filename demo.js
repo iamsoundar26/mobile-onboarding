@@ -153,7 +153,7 @@ function demoTurns(){
   return L;
 }
 /* fix 15 (23 Dec): on a phone the result waits for "Next", so it can be read at the reader's own pace */
-const valNext=()=>isPhone()&&dmPre()&&dm().phase==='value';
+const valNext=()=>false;   // 24 Dec: no Next button, the result stays above and the Tally question follows
 const valHTML=d=>`${FACE()}<h2 class="obh">${d.value[0]}</h2><ul class="dmdone">${d.value[1].map(t=>`<li>${ic('check',16)}<span>${t}</span></li>`).join('')}</ul><p class="obt">${d.value[2]}</p>${resCard()}${valNext()?btns('<button class="btn" data-a="dmNext">Next</button>'):''}`;
 /* the result stays in the chat as one small card; on a computer View opens the panel again, over the page */
 const resCard=()=>{const d=DMX();return `<div class="dmres">${ck('done',18)}<div><b>${d.res[0]}</b><small>${d.res[1]}</small></div>${cardMode()?'':`<button class="btn o" data-a="dmView">View</button>`}</div>`;};
@@ -200,7 +200,6 @@ async function dmRun(goal){
   for(let i=0;i<d.steps.length;i++){if(!ok())return;m.at=i;render();toEndSoft();await wait(i===0?1100:i===d.steps.length-1?900:1250);}
   if(!ok())return;m.at=d.steps.length;m.end=true;Pal.react('happy',1800);track('Watched the demo');render();
   await wait(1100);if(!ok())return;m.phase='value';render();toEnd();
-  if(isPhone())return track('Showed the result, waiting for Next');   // fix 15: the phone moves on only when the user taps Next
   await wait(3600);if(!ok())return;m.phase='tally';track('Asked where Tally is');render();toEnd();
 }
 function toEndSoft(){requestAnimationFrame(()=>{                        // the line that is loading sits in the middle of the chat
@@ -300,7 +299,7 @@ AI.classList.toggle('dmside',!!mode);AI.classList.toggle('dmover',mode==='over')
     if(first||!p.firstChild)p.replaceChildren(...t.childNodes);else morph(p,t);      // change only what changed: the scroll stays, highlights fade instead of jumping
     const b=p.querySelector('.dmbody');if(b&&!m.end)panelFocus(b);}}
   let bar=$('#dmbar');if(!bar){bar=document.createElement('div');bar.id='dmbar';$('#ask').prepend(bar);}
-  bar.hidden=!(busy&&m.phase==='run');if(!bar.hidden&&!bar.firstChild)bar.innerHTML=`<span>${ck('doing',16,true)}Zane is showing you an example</span><button class="link" data-a="dmSkip">Skip the example</button>`;
+  bar.hidden=!(busy&&m.phase==='run');if(!bar.hidden&&!bar.firstChild)bar.innerHTML=`<span>${ck('doing',16,true)}Zane is showing you an example</span><span class="dmbarb"><button class="link" data-a="helpOpen" data-v="ex">Change example</button><button class="link" data-a="dmSkip">Skip the example</button></span>`;
   if(pre&&m&&m.phase==='pick')$('#askIn').placeholder='Or type what you need help with';
   if(mode==='side'){const hint=$('#hint');if(hint)hint.textContent='';}
 }

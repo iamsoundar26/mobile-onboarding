@@ -30,9 +30,7 @@ addEventListener('touchmove',e=>{if(!(e.target.closest&&e.target.closest('#threa
 addEventListener('keydown',e=>{if(['PageUp','ArrowUp','Home'].includes(e.key))svUp();else if(['PageDown','ArrowDown','End'].includes(e.key))svDn();});
 addEventListener('scroll',e=>{const t=e.target;if(t&&t.id==='thread'&&svHold&&svDown&&svNear(t)){svHold=false;svJump();}},true);   // let go only when the reader scrolls back down to the end
 addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-a]')&&!e.target.closest('[data-a=svOpen],[data-a=dmSec],[data-a=dmOpen]'))svHold=false;},true);   // a choice moves on, as before
-function svJump(){let b=$('#svjump');const t=svThread();if(!t)return;
-  if(!b){b=document.createElement('button');b.id='svjump';b.type='button';b.innerHTML=`${ic('arrow-down',14)}Latest`;b.onclick=()=>{svHold=false;t.scrollTo({top:t.scrollHeight,behavior:'smooth'});svJump();};$('#ask').prepend(b);}
-  b.hidden=!svHold||svNear(t);}
+function svJump(){}   // 24 Dec: no "Latest" button; the page still never pulls the reader down
 const toEnd1=toEnd;toEnd=j=>{if(svHold){svJump();return;}toEnd1(j);};
 const toEndSoft1=toEndSoft;toEndSoft=()=>{if(svHold){svJump();return;}toEndSoft1();};
 const secInView1=secInView;secInView=()=>{svHold=true;secInView1();};   // the user opened it to read: stay there
