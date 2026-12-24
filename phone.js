@@ -244,3 +244,26 @@ const pSlotP2=A.pSlot;A.pSlot=v=>{pSlotP2(v);if(v)pev('cloud_time_picked',{slot:
 const dmOpenP3=A.dmOpen;
 A.dmOpen=v=>{if(isPhone()&&dm()&&dm().phase==='run'&&accState(+v)==='run')return A.pAhead();return dmOpenP3(v);};
 document.addEventListener('click',e=>{if(!isPhone()||!dm()||dm().phase!=='run')return;const b=e.target.closest&&e.target.closest('.dmacc .acc.run .accb');if(b){A.pAhead();render();}});
+
+/* 24 Dec (later): a small animation on "Send the setup link to your computer":
+   the link goes from this phone to the computer with Tally, and the Tally helper app installs there, not on the phone.
+   Plays twice, then rests on the last frame. Reduced motion: the last frame only. */
+function pInstallArt(){
+  return `<figure class="pinst" role="img" aria-label="The link goes from this phone to the computer that has Tally. The Tally helper app installs on that computer, not on the phone.">
+  <svg viewBox="0 0 320 118" aria-hidden="true">
+    <rect class="pa-dev" x="22" y="10" width="54" height="96" rx="10"/><rect class="pa-scr" x="28" y="20" width="42" height="72" rx="4"/>
+    <g class="pa-link0"><rect x="32" y="48" width="34" height="16" rx="8"/><path d="M41 56h16" /></g>
+    <g class="pa-no"><circle cx="72" cy="16" r="10"/><path d="M65 23l14-14"/></g>
+    <path class="pa-line" d="M84 56 H186"/>
+    <g class="pa-fly"><rect x="84" y="48" width="34" height="16" rx="8"/><path d="M93 56h16"/></g>
+    <rect class="pa-dev" x="188" y="10" width="116" height="76" rx="8"/><rect class="pa-scr" x="196" y="18" width="100" height="60" rx="3"/>
+    <path class="pa-stand" d="M236 86v12M222 102h44"/>
+    <text class="pa-tally" x="203" y="32">TallyPrime</text>
+    <g class="pa-dl"><path d="M246 40v16M239 50l7 7 7-7"/></g>
+    <rect class="pa-track" x="214" y="64" width="64" height="5" rx="2.5"/><rect class="pa-bar" x="214" y="64" width="64" height="5" rx="2.5"/>
+    <g class="pa-ok"><circle cx="246" cy="47" r="11"/><path d="M240 47l4 4 8-8"/></g>
+  </svg>
+  <figcaption><span><b>This phone</b>Sends the link</span><span><b>Computer with Tally</b>Install here</span></figcaption></figure>`;}
+const pLinkP3=pLinkHTML;
+pLinkHTML=()=>{const h=pLinkP3(),l=dm().ln;if(l&&l.sent)return h;
+  return h.replace('<div class="obo">',pInstallArt()+'<div class="obo">');};

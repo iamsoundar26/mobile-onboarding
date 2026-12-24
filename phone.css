@@ -56,3 +56,31 @@
 @media(max-width:600px){#helpd .btn{min-height:44px}#ai .prem .link{min-width:44px;justify-content:center}}
 /* 24 Dec (later): no strip under the example on a phone */
 @media(max-width:600px){#ai #dmbar{display:none!important}.dmacc .acc.run .accb{cursor:pointer}}
+
+/* the install animation on "Send the setup link to your computer" */
+.pinst{margin:12px 0 14px;padding:12px 12px 10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.pinst svg{display:block;width:100%;height:auto;max-height:132px}
+.pinst .pa-dev{fill:#fff;stroke:#1F2433;stroke-width:2}.pinst .pa-scr{fill:#F3F4F8}
+.pinst .pa-stand{fill:none;stroke:#1F2433;stroke-width:2;stroke-linecap:round}
+.pinst .pa-link0 rect,.pinst .pa-fly rect{fill:var(--p)}.pinst .pa-link0 path,.pinst .pa-fly path{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.pinst .pa-no circle{fill:#fff;stroke:#B86E00;stroke-width:2}.pinst .pa-no path{stroke:#B86E00;stroke-width:2;stroke-linecap:round}
+.pinst .pa-line{fill:none;stroke:#C9D0F5;stroke-width:2;stroke-dasharray:4 5}
+.pinst .pa-tally{font:600 9px/1 "Open Sans",system-ui,sans-serif;fill:#5B6070}
+.pinst .pa-dl path{fill:none;stroke:var(--p);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pinst .pa-track{fill:#E3E6F0}.pinst .pa-bar{fill:var(--p);transform-origin:214px 66px}
+.pinst .pa-ok circle{fill:#1E8E3E}.pinst .pa-ok path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.pinst figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:13px;line-height:18px;color:var(--mut)}
+.pinst figcaption span{display:grid}.pinst figcaption span:last-child{text-align:right}.pinst figcaption b{color:var(--fg);font-size:14px;line-height:20px;font-weight:600}
+/* one main thing moves at a time: the link travels, then the install fills, then the tick */
+.pinst .pa-fly{animation:pafly 4.2s ease-in-out 2 both}
+.pinst .pa-link0{animation:palink 4.2s ease-in-out 2 both}
+.pinst .pa-dl{animation:padl 4.2s ease-in-out 2 both}
+.pinst .pa-bar{animation:pabar 4.2s ease-in-out 2 both}
+.pinst .pa-ok{animation:paok 4.2s ease-in-out 2 both;transform-origin:246px 47px}
+@keyframes palink{0%,8%{opacity:1}14%,100%{opacity:0}}
+@keyframes pafly{0%,8%{opacity:0;transform:translateX(-50px)}12%{opacity:1;transform:translateX(-50px)}34%{opacity:1;transform:translateX(104px)}40%,100%{opacity:0;transform:translateX(104px)}}
+@keyframes padl{0%,38%{opacity:0}44%,70%{opacity:1}76%,100%{opacity:0}}
+@keyframes pabar{0%,42%{transform:scaleX(0)}72%,100%{transform:scaleX(1)}}
+@keyframes paok{0%,72%{opacity:0;transform:scale(.6)}80%,100%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.pinst .pa-fly,.pinst .pa-link0,.pinst .pa-dl,.pinst .pa-bar,.pinst .pa-ok{animation:none}
+  .pinst .pa-fly,.pinst .pa-dl,.pinst .pa-link0{opacity:0}.pinst .pa-bar{transform:none}.pinst .pa-ok{opacity:1}}
