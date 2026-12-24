@@ -127,7 +127,7 @@ function stageCards(){
     const sum=st==='done'?SUMS[m.goal][si]:st==='run'?now[0]+'…':'';
     const body=open?B.filter(b=>b[0]===si).map(b=>b[1]).join(''):'';
     return `<li class="acc ${st} ${mood} ${open?'open':''}"><button class="acch" ${st==='wait'?'disabled':`data-a="dmOpen" data-v="${si}"`} aria-expanded="${open}">
-      <span class="accbox">${st==='done'?ic(mood==='warn'?'minus':'check',14):''}</span><span class="acct"><b>${si+1}. ${esc(s)}<span class="sr">, ${st==='done'?(mood==='warn'?'done, needs a look':'done'):st==='run'?'in progress':'not started'}</span></b>${sum&&!(open&&st==='done')?`<small>${esc(sum)}</small>`:''}</span>${st!=='wait'?ic('chevron-down',16,'accchev'):''}</button>
+      <span class="accbox">${st==='done'?ic(mood==='warn'?'minus':'check',14):''}</span><span class="acct"><b>${esc(s)}<span class="sr">, ${st==='done'?(mood==='warn'?'done, needs a look':'done'):st==='run'?'in progress':'not started'}</span></b>${sum&&!(open&&st==='done')?`<small>${esc(sum)}</small>`:''}</span>${st!=='wait'?ic('chevron-down',16,'accchev'):''}</button>
       ${open?`<div class="accb dmprev">${body||`<p class="dmwork">${ck('doing',16,true)}${esc(now[0])}…</p>`}</div>`:''}</li>`;}).join('')}</ol>`;
 }
 function demoTurns(){
