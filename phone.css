@@ -1,0 +1,14 @@
+/* 24 Dec 2026, mobile brief, Priority 1. Only used on a phone (the classes only appear there). */
+.dmres.pres{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:64px;align-items:flex-start}
+.dmres.pres:hover{border-color:var(--p)}
+.dmres.pres:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+.dmres.pres .presgo{display:inline-flex;align-items:center;gap:2px;margin-top:6px;font-size:14px;line-height:20px;font-weight:600;color:var(--p)}
+.pwait{display:flex;align-items:flex-start;gap:12px;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pwait b{display:block;font-size:15px;line-height:22px;font-weight:600}.pwait small{display:block;font-size:13px;line-height:18px;color:var(--mut);word-break:break-all}
+.plf{margin-top:12px}.plf label{display:block;margin-bottom:6px;color:var(--mut)}
+.obo button[aria-pressed=true]{border-color:var(--p);background:var(--acc)}
+.pq{margin:16px 0 8px}
+#helpd .pressheet{padding:0;gap:12px}
+#helpd .hlp .dmsample{margin-right:6px}
+#helpd .pressheet *{position:static!important}   /* in the sheet nothing sticks: the bill scrolls with the rest */
+@media(max-width:374px){#helprow button{font-size:14px;gap:6px;padding:0 8px}#helprow button .ic{width:16px;height:16px}}
