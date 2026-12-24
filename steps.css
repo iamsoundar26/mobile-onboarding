@@ -33,3 +33,33 @@ html.inphone #ai #ask{padding-bottom:30px!important}
 /* the switch sits bottom left: the "showing you an example" bar starts after it */
 body:has(#vtog) #ai #dmbar{padding-left:184px}
 @media(max-width:600px){body:has(#vtog) #ai #dmbar{padding-left:0}}
+
+/* 24 Dec: help at the bottom, where the chat box was: Other examples, Pricing, Is my data safe?, Tally helper app */
+#helprow{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:6px 0 4px}
+#helprow[hidden]{display:none}
+#helprow button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--inp);border-radius:20px;background:#fff;color:var(--fg);font-family:inherit;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;box-shadow:0 1px 2px rgba(20,22,40,.06)}
+#helprow button .ic{color:var(--p);flex:none}
+#helprow button:hover{background:var(--acc);border-color:var(--p)}
+#helprow button:focus-visible{outline:2px solid var(--p);outline-offset:2px}
+#helprow.clear{padding-left:var(--clear,0)}   /* set by help.js only when the row would run under the Desktop / Mobile switch */
+@media(max-width:600px){#helprow{display:grid;grid-template-columns:1fr 1fr;gap:8px}#helprow{grid-auto-rows:1fr}#helprow button{justify-content:center;min-height:44px;padding:0 10px;font-size:14px}#helprow.clear{padding-left:0}}
+
+#helpd{position:fixed;inset:0;z-index:5200;background:rgba(20,22,33,.40);display:flex;align-items:center;justify-content:center;padding:24px}
+#helpd[hidden]{display:none}
+#helpd section{width:min(520px,100%);max-height:calc(100% - 48px);display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 24px 60px rgba(20,22,40,.25);font-size:14px;line-height:22px;animation:hlpin .2s ease}
+#helpd header{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 20px;border-bottom:1px solid var(--line)}
+#helpd header h2{flex:1;font-size:18px;line-height:26px;font-weight:600;margin:0}
+#helpd .fqb{overflow:auto;padding:16px 20px;display:grid;gap:14px}
+#helpd footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
+.fql{list-style:none;display:grid;gap:14px;margin:0;padding:0}
+.fql li{display:flex;gap:12px;align-items:flex-start}.fql .dmti{flex:none;margin:0}
+.fql b{display:block;font-weight:600;font-size:15px;line-height:22px}.fql small{display:block;color:#5E6170;font-size:14px;line-height:20px}
+.hlp{margin:0;color:#3A3A3A}
+.hlo button>span{display:grid;gap:2px;min-width:0;text-align:left}.hlo button small{color:#5E6170;font-size:13px;line-height:18px;font-weight:400}
+.hlo button[aria-current=true]{border-color:var(--p);background:var(--acc)}
+.hgap{display:grid;gap:4px;padding:12px 14px;border:1px dashed #D9A441;border-radius:8px;background:#FFF8EA}.hgap b{font-weight:600}.hgap small{color:#6B4B00;font-size:13px;line-height:19px}
+@keyframes hlpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#helpd.sheet{align-items:flex-end;padding:0}
+#helpd.sheet section{width:100%;max-height:88%;border-radius:16px 16px 0 0;padding-bottom:12px}
+#helpd.sheet footer .btn{flex:1 1 auto}
+@media(prefers-reduced-motion:reduce){#helpd section{animation:none}}
