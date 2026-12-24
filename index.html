@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="value.css">
 <link rel="stylesheet" href="demo.css">
 <link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="steps.css">
 </head>
 <body>
 <div id="bar" hidden>
@@ -375,6 +376,7 @@ if(FAST)document.head.insertAdjacentHTML('beforeend','<style>*{animation:none!im
 <script src="beside.js"></script>
 <script src="value.js"></script>
 <script src="demo.js"></script>
+<script src="steps.js"></script>
 <script>
 voiceActions();billActions();forget();boot();   // no resume: a refresh always starts again at sign-up
 Human.check().then(()=>{if(Human.connected&&!FAST)Human.prepare(voiceLines());});
@@ -383,7 +385,8 @@ autopilot();
 
 /* the toggle at the top: the same prototype on a computer, or at phone width in a frame (?view=phone opens it there) */
 if(Q.has('controls')&&!PHONE){$('#bar').hidden=false;render();}   // 22 Dec: no prototype bar; add ?controls to get it back for testing
-(()=>{if(PHONE||FAST||!Q.has('controls'))return;const K='zane.view.11',bar=$('#bar');
+(()=>{return;   // 24 Dec: replaced by the Desktop / Mobile switch in steps.js
+  if(PHONE||FAST||!Q.has('controls'))return;const K='zane.view.11',bar=$('#bar');
   const set=v=>{bar.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));let p=$('#pview');
     if(v==='phone'){if(!p){p=document.createElement('div');p.id='pview';
       p.innerHTML='<div class="pfr"><div class="pst"><span>9:41</span><span>5G</span></div><iframe title="AI Accountant on a phone" src="index.html?phone"></iframe></div><div class="pside"><h2>On a phone</h2><p>The same three choices and the same demo on sample data. The work shows as cards in the chat: open one to see the bill, the statement or the invoice.</p><p>After the demo, Zane asks where TallyPrime is installed. Tally runs on a computer, so the phone signs in with WhatsApp and sends the setup to that computer.</p><button type="button" class="btn o">Start the phone again</button></div>';
