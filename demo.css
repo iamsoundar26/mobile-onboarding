@@ -226,3 +226,26 @@
 @keyframes btfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){#boot .btface{animation:none}}
 .sso.wa1{margin-top:20px}.sso.wa1 .btn{width:100%}
+
+/* 24 Dec: the example's stages as a simple accordion, as in v12 steps.html */
+.dmacc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.acc{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .2s}
+.acc.open,.acc.run{border-color:var(--inp)}
+.acch{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.acch:disabled{cursor:default}.acch:not(:disabled):hover{background:var(--acc)}
+.acch:focus-visible{outline:2px solid var(--p);outline-offset:-2px;border-radius:10px}
+.accbox{width:22px;height:22px;flex:none;border-radius:5px;display:grid;place-items:center;border:1.5px solid var(--inp);color:#fff}
+.accbox .ic{stroke-width:3}
+.acc.done .accbox{background:var(--ok);border-color:var(--ok)}
+.acc.warn .accbox{background:#E08A00;border-color:#E08A00}
+.acc.run .accbox{border-color:var(--p);border-right-color:transparent;border-radius:50%;animation:accspin .8s linear infinite}
+@keyframes accspin{to{transform:rotate(360deg)}}
+.acc.wait{opacity:.5}
+.acct{flex:1;min-width:0;display:grid;gap:1px}
+#ai .acct b{font-size:15px;line-height:22px;font-weight:600;color:var(--fg)}
+#ai .acct small{font-size:13px;line-height:18px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc.run .acct small{color:var(--p)}.acc.warn .acct small{color:#9A5B00}
+.accchev{flex:none;color:var(--mut);transition:transform .2s}.acc.open .accchev{transform:rotate(180deg)}
+.accb{padding:0 14px 14px!important;animation:accin .3s ease}
+@keyframes accin{from{opacity:0;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.acc.run .accbox{animation:none;border-right-color:var(--p)}.accb{animation:none}}

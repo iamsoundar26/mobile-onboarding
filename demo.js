@@ -109,18 +109,26 @@ function panelHTML(over){                                     // computer: the w
 }
 
 /* ---------- the chat ---------- */
-function stageCards(){                                     // one card per stage; on a phone the card holds the work and opens and closes
-  const m=dm(),d=DMX(),n=m.end?d.steps.length:m.at,run=m.end?-1:m.at,cur=stageAt(),phone=cardMode(),B=phone?blocks(m.goal,n,run):[];
-  if(!phone)return `<ol class="dmline">${d.stages.map((s,si)=>{const st=d.steps.map((x,i)=>[x,i]).filter(([x])=>x[2]===si),first=st[0][1],last=st[st.length-1];if(first>n&&!m.end)return '';
-    const done=m.end||si<cur,now=st.find(([,i])=>i===n),open=!!m.open[si];
-    return `<li class="${done?'y':'w'}${open?' open':''}"><button class="dmlh" data-a="dmOpen" data-v="${si}" aria-expanded="${open}">${ck(done?'done':'doing',18,!done)}<span><b>${s}</b><small>${done?esc(last[0][1]):esc((now||last)[0][0])+'…'}</small></span>${ic('chevron-down',14)}</button>
-     ${open?`<ul class="dmsub">${st.filter(([,i])=>i<=n||m.end).map(([x,i])=>`<li class="${i<n||m.end?'y':'w'}">${i<n||m.end?ic('check',14):ck('doing',14,true)}<span>${esc(x[0])}${i<n||m.end?`<small>${esc(x[1])}</small>`:''}</span></li>`).join('')}</ul>`:''}</li>`;}).join('')}</ol>`;
-  return d.stages.map((s,si)=>{
-    const steps=d.steps.map((x,i)=>[x,i]).filter(([x])=>x[2]===si),first=steps[0][1];if(first>n&&!m.end)return '';
-    const done=m.end||si<cur,open=phone&&(m.open[si]??(si===cur&&!m.end)),body=B.filter(b=>b[0]===si).map(b=>b[1]).join('');
-    const fresh=!m.seen['c'+si]&&(m.seen['c'+si]=1);
-    return `<div class="dmst ${done?'done':'now'}${fresh?' nw':''}">${phone?`<button class="dmsh" data-a="dmOpen" data-v="${si}" aria-expanded="${!!open}">`:'<div class="dmsh">'}${ck(done?'done':'doing',18,!done)}<b>${s}</b>${phone?`<span>${open?'Hide':'Show'}</span>${ic('chevron-down',14)}</button>`:'</div>'}
-     <ul>${steps.filter(([,i])=>i<=n).map(([x,i])=>`<li class="${i<n||m.end?'y':'w nw'}">${i<n||m.end?`${esc(x[0])}<small>${esc(x[1])}</small>`:esc(x[0])+'…'}</li>`).join('')}</ul>${open&&body?`<div class="dmprev">${body}</div>`:''}</div>`;}).join('');
+/* 24 Dec: the stages as a simple accordion, as in ../v12-show-a-bill/steps.html. One line each: a square box (tick when done,
+   spinner while it runs), "1. The bill" and one short summary. Only the running stage is open, and it shows the work itself
+   (the bill, the checks, the entry), not a list of sub-steps. When it is done it folds and the next one opens.
+   On a computer the work shows in the panel beside the chat while it runs, so there the rows stay folded. Any done row opens again. */
+const SUMS={bills:['PDF from an email, 1 page','Model Traders, MT/2026/1187, 2 items','Right GST, total adds up to ₹18,880','Purchase entry, ₹18,880 on each side'],
+  bank:['Sample Bank, 1 to 15 Nov 2026','8 transactions','4 sure and 2 likely matches','2 not in the books','4 matched, 2 to confirm, 2 to look at'],
+  sales:['Customer, item, quantity, price and place','Sample Retail, 50 steel racks','IGST 18%, ₹21,600','SI/2026/0042, ₹1,41,600','Saved, not sent']};
+const ACCMOOD={bank:{3:'warn'}};                            // a stage that found something to look at gets an amber box
+const accSide=()=>!cardMode()&&dmPre()&&['run','value'].includes(dm().phase);   // the panel beside the chat shows the work
+function accState(si){const m=dm(),cur=stageAt();return m.end||si<cur?'done':si===cur?'run':'wait';}
+function accOpen(si){const m=dm(),st=accState(si);if(st==='wait')return false;return m.open[si]??(st==='run'&&!accSide());}
+function stageCards(){
+  const m=dm(),d=DMX(),n=m.end?d.steps.length:m.at,run=m.end?-1:m.at,B=blocks(m.goal,n,run);
+  return `<ol class="dmacc">${d.stages.map((s,si)=>{
+    const st=accState(si),open=accOpen(si),mood=st==='done'&&(ACCMOOD[m.goal]||{})[si]||'',now=d.steps[Math.min(n,d.steps.length-1)];
+    const sum=st==='done'?SUMS[m.goal][si]:st==='run'?now[0]+'…':'';
+    const body=open?B.filter(b=>b[0]===si).map(b=>b[1]).join(''):'';
+    return `<li class="acc ${st} ${mood} ${open?'open':''}"><button class="acch" ${st==='wait'?'disabled':`data-a="dmOpen" data-v="${si}"`} aria-expanded="${open}">
+      <span class="accbox">${st==='done'?ic(mood==='warn'?'minus':'check',14):''}</span><span class="acct"><b>${si+1}. ${esc(s)}</b>${sum&&!(open&&st==='done')?`<small>${esc(sum)}</small>`:''}</span>${st!=='wait'?ic('chevron-down',16,'accchev'):''}</button>
+      ${open?`<div class="accb dmprev">${body||`<p class="dmwork">${ck('doing',16,true)}${esc(now[0])}…</p>`}</div>`:''}</li>`;}).join('')}</ol>`;
 }
 function demoTurns(){
   const m=dm(),o=S.ob;if(!m||!S.chatSetup)return[];
@@ -196,10 +204,10 @@ async function dmRun(goal){
   await wait(3600);if(!ok())return;m.phase='tally';track('Asked where Tally is');render();toEnd();
 }
 function toEndSoft(){requestAnimationFrame(()=>{                        // the line that is loading sits in the middle of the chat
-  const t=$('#thread'),c=t&&(t.querySelector('.dmline li.w')||t.querySelector('.dmst.now li.w')||t.querySelector('.dmst:last-child'));if(!c)return;
+  const t=$('#thread'),c=t&&(t.querySelector('.dmacc .acc.run')||t.querySelector('.dmacc .acc:last-child'));if(!c)return;
   const tr=t.getBoundingClientRect(),cr=c.getBoundingClientRect(),hd=AI.querySelector('header').offsetHeight,mid=tr.top+hd+(tr.height-hd-80)/2;
-  const card=c.closest('.dmst'),pr=card&&card.querySelector('.dmprev');                         // on a phone, the open preview should be seen too
-  const want=pr?Math.min(cr.top-mid,pr.getBoundingClientRect().bottom-(tr.bottom-90)):cr.top-mid;
+  const card=c,pr=card&&card.querySelector('.accb');                         // on a phone, the open preview should be seen too
+  const want=pr?Math.min(cr.top-tr.top-hd-12,pr.getBoundingClientRect().bottom-(tr.bottom-90)):cr.top-mid;   // an open stage: its top stays below the header
   if(Math.abs(want)>8)t.scrollBy({top:Math.max(want,-t.scrollTop),behavior:calm()?'auto':'smooth'});});}
 function carryOn(){                                        // an account exists: the chosen Tally journey starts in the normal chat
   const m=dm(),o=S.ob;o.goal=m.goal;o.where=m.where;o.sent=false;o.err={};o.rd='';o.mac=false;track('Tally is: '+m.where);
@@ -209,7 +217,7 @@ function carryOn(){                                        // an account exists:
 }
 Object.assign(A,{
   dmGoal:g=>{if(dm().phase==='pick')dmRun(g);},
-  dmOpen:v=>{const m=dm(),cur=stageAt(),now=m.open[v]??(cardMode()&&+v===cur&&!m.end);m.open[v]=!now;},
+  dmOpen:v=>{const m=dm();m.open[v]=!accOpen(+v);},
   dmWhere:v=>{const m=dm();if(!v){Object.assign(m,{phase:'tally',where:''});return toEnd();}
     m.where=v;m.mac=v==='here'&&!isPhone()&&!!$('#sMac')?.checked;track('Tally is: '+v+(m.mac?' (not Windows)':''));if(isPhone()){m.phase='end';track('Sent the setup to the computer');return toEnd();}   // phone: Tally can't be set up here, so the link goes to the computer
     return carryOn();},                                    // the account already exists: the journey for that answer starts at once
