@@ -18,7 +18,7 @@ bills:{st:['The bill','Details','Checks','Tally entry'],end:'Ready for your OK',
  <div class="sum num"><div><span>Taxable value</span><span>16,000.00</span></div><div><span>CGST 9%</span><span>1,440.00</span></div><div><span>SGST 9%</span><span>1,440.00</span></div><div><span>Total</span><span>18,880.00</span></div></div></div>
  <div class="card num" style="top:140px" ${on(5,7)}><div class="ck"><div>CGST 9% + SGST 9%<small>Karnataka to Karnataka</small></div><span class="pop" ${on(5)} style="--d:.6s">${ic('check')}</span></div><div class="ck"><div>16,000 + 2,880 = 18,880<small>Total</small></div><span class="pop" ${on(6)} style="--d:.15s">${ic('check')}</span></div><div class="ck"><div>29AAAAA0000A1ZY<small>GST number is valid</small></div><span class="pop" ${on(6)} style="--d:.5s">${ic('check')}</span></div><div class="ck"><div>MT/2026/1187<small>Not entered before</small></div><span class="pop" ${on(6)} style="--d:.85s">${ic('check')}</span></div></div>
  <div class="card num" style="top:140px" ${on(7)}><h2>Purchase entry <span class="mut" style="font-weight:400;font-size:13px">12 Oct 2026</span></h2><table><tr><th>Account</th><th>Debit</th><th>Credit</th></tr>${[['Packing Materials','16,000',''],['Input CGST 9%','1,440',''],['Input SGST 9%','1,440',''],['Model Traders','','18,880']].map((r,i)=>`<tr ${on(7)} style="--d:${.2+i*.22}s"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}<tr class="tot" ${on(8)}><td>Total</td><td>18,880</td><td>18,880</td></tr></table></div>`},
-bank:{st:['Statement','Transactions','Matching','Needs a look','Summary'],warn:3,fin:6,end:'4 need your look',
+bank:{fy:at=>{const t={3:'y',4:'p',5:'n'}[at];if(!t)return null;const ys=BK.map((r,i)=>r[4]===t?46+i*51+25:null).filter(x=>x!=null);return (Math.min(...ys)+Math.max(...ys))/2;},st:['Statement','Transactions','Matching','Needs a look','Summary'],warn:3,fin:6,end:'4 need your look',
  s:[[1350,'Reading the statement',0],[900,'8 transactions',1],[1000,'Comparing with books',2],[1700,'4 sure matches',2],[1200,'2 likely matches',2],[1300,'2 not in books',3],[1100,'4 need your look',4]],
  h:()=>{const y1={3:0,5:1,6:2,7:3},c={y:0,p:0,n:0};return `<div class="card num" id="rec"><i class="scan" data-scan="0"></i><div class="rh">Sample Bank <small>1 to 15 Nov 2026</small></div>${BK.map((r,i)=>{const s={y:3,p:4,n:5}[r[4]],d=(c[r[4]]++*.28).toFixed(2);return `<div class="row ${r[4]}" style="--y:${46+i*51}px;--y1:${94+(y1[i]||0)*91}px"><div class="m"><small class="mut">${r[0]}</small><div class="w"><span class="raw" ${on(0,s)}>${r[1]}</span><span ${on(s)} style="--d:${d}s">${r[2]}</span></div><b>${r[3]}</b><div class="st"><i class="sk" style="width:60px" ${on(2,s)}></i><span class="pill pop ${PL[r[4]][0]}" ${on(s)} style="--d:${d}s">${PL[r[4]][1]}</span></div></div>${r[5]?fix(r):''}</div>`}).join('')}
  <div class="tri" ${on(6)}><div class="ok"><b>4</b>Matched</div><div class="am"><b>2</b>Confirm</div><div class="bad"><b>2</b>Missing</div></div></div>`}},
@@ -47,7 +47,10 @@ const CSS=`:host{display:block;--p:#3146B0;--fg:#1F1F1F;--mut:#63656F;--line:#E6
 .rail .now i{border-color:var(--p);border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .rail .view i{box-shadow:0 0 0 3px #C9D0F5}
 .box{position:relative;height:calc(470px*var(--k,1));cursor:pointer;-webkit-tap-highlight-color:transparent}
-.sf{position:absolute;left:0;top:0;width:350px;height:470px;transform-origin:0 0;transform:scale(var(--k,1))}
+.sf{position:absolute;left:0;top:0;width:350px;height:470px;transform-origin:0 0;transform:translateY(var(--py,0px)) scale(var(--k,1))}
+.cap{margin:10px 0 0;font-size:18px;min-height:22px}
+.again{min-height:44px;padding:0 4px;margin:-12px 0;font:inherit;font-weight:600;color:var(--p);background:none;border:0;cursor:pointer;flex:none}.again:focus-visible{outline:2px solid var(--p);outline-offset:2px;border-radius:6px}
+.rail li.now::after{transform:scaleX(var(--f,0))}
 .ft{margin-top:8px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}.ft b{color:var(--fg);font-weight:600}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 [data-on]{transition:opacity .3s var(--d,0s),transform .5s var(--e) var(--d,0s)}
@@ -91,7 +94,7 @@ table{width:100%;border-collapse:collapse}.doc th{background:#F2F3F7;font-weight
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.scan{display:none}.say u{opacity:1}}`;
 
 /* draw one frame: every piece appears, lights up or leaves on its own step */
-function show(root,g,at,fin,view){
+function show(root,g,at,fin,view){root.host._at=at;
   const w=W[g],sf=root.querySelector('.sf'),s=w.s[at];
   for(const e of sf.querySelectorAll('[data-on]')){const a=e.dataset.on==='F'?w.fin:+e.dataset.on;e.classList.toggle('h',!(at>=a&&(!e.dataset.off||at<+e.dataset.off)));}
   for(const e of sf.querySelectorAll('[data-lit]')){const[a,b]=e.dataset.lit.split(',');e.classList.toggle('on',at>=+a&&at<+b);}
@@ -102,8 +105,25 @@ function show(root,g,at,fin,view){
   if(!T)return;if(T.textContent!==ti)T.innerHTML=`<span>${ti}</span>`;root.querySelector('.ey').textContent=ey;
   [...root.querySelectorAll('.rail li')].forEach((li,i)=>{const done=fin||i<s[2];li.className=(done?'done'+(i===w.warn?' warn':''):i===s[2]?'now':'')+(view===i?' view':'');
     const b=li.firstElementChild;b.setAttribute('aria-label',`${w.st[i]}, ${done?'done':i===s[2]?'in progress':'not started'}`);if(i===s[2]&&!fin)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
-  root.querySelector('.ft span').innerHTML=fin?'Tap a box to see it again':'Tap the screen to go faster';
+  const rp=!!root.host._rp,ss=w.s.filter(x=>x[2]===s[2]).length,pos=w.s.slice(0,at+1).filter(x=>x[2]===s[2]).length;
+  const nowLi=root.querySelectorAll('.rail li')[s[2]];if(nowLi&&!fin)nowLi.style.setProperty('--f',(pos/(ss+1)).toFixed(2));
+  root.querySelector('.ft span').innerHTML=rp?'Playing it again':fin?'Tap a box to see it again':'Tap the screen to go faster';
+  const ag=root.querySelector('.again');if(ag)ag.hidden=!(fin&&view==null&&!rp);
 }
+/* V1 rows: a short window on the screen that moves to the part that changes */
+function pan(host){const r=host.shadowRoot;if(host.dataset.crop==null||!r)return;const sf=r.querySelector('.sf'),w=W[host._g];if(!sf||!w)return;
+  const k=parseFloat(host.style.getPropertyValue('--k'))||1,H=CROP,fy=w.fy&&w.fy(host._at);let el=fy!=null?null:[...sf.querySelectorAll('[data-lit].on')].pop(),best=-1;
+  if(!el&&fy==null)for(const e of sf.querySelectorAll('[data-on]:not(.h)')){const a=e.dataset.on==='F'?w.fin:+e.dataset.on;if(a>=best){best=a;el=e;}}
+  const ofs=x=>{let t=0,e=x;while(e&&e!==sf){t+=e.offsetTop;e=e.offsetParent;}return [t,t+x.offsetHeight];};
+  let y=fy!=null?fy-H/2:0;if(el){const[t,b]=ofs(el);y=b-t>H-16?t-8:(t+b)/2-H/2;
+    const all=[...sf.querySelectorAll('[data-lit].on')].map(ofs);if(all.length>1){const t0=Math.min(...all.map(x=>x[0])),b0=Math.max(...all.map(x=>x[1]));if(b0-t0<=H-16)y=(t0+b0)/2-H/2;}}
+  y=Math.max(0,Math.min(470-H,y));const v=(-y*k).toFixed(1)+'px';if(sf.style.getPropertyValue('--py')!==v)sf.style.setProperty('--py',v);}
+const CROP=236;
+/* V2: play the screen again after the end, without touching the chat */
+async function replay(host){const m=dm();if(!m)return;const g=m.goal,w=W[g],tok=host._rp=(host._rp||0)+1,r=host.shadowRoot;
+  track('Watched the example again');if(typeof pev==='function')pev('example_replayed',{example:g});
+  for(let i=0;i<w.s.length;i++){if(host._rp!==tok)return;show(r,g,i,false,null);await new Promise(z=>setTimeout(z,FAST?40:w.s[i][0]));}
+  if(host._rp!==tok)return;host._rp=0;show(r,g,w.s.length-1,true,null);}
 /* the frame to show: the step playing, or the last step of a stage picked after the end */
 function frame(m,v){const w=W[m.goal];
   if(v!=null){const cur=m.end?-1:w.s[Math.min(m.wat||0,w.s.length-1)][2];if(v===cur)return [Math.min(m.wat||0,w.s.length-1),false,null];
@@ -115,21 +135,24 @@ function mount(host,m){
   const g=m.goal,w=W[g],r=host.shadowRoot||host.attachShadow({mode:'open'});
   const bare=host.dataset.bare!=null;
   if(host._g!==g){host._g=g;
-    r.innerHTML=bare?`<style>${CSS}:host{margin:0}.box{width:calc(350px*var(--k,1));margin:0 auto}</style><div class="box" role="img" aria-label="Example screen"><div class="sf">${w.h()}</div></div>`:`<style>${CSS}</style><div class="top"><div><p class="ey"></p><h3 class="ti" aria-live="polite"></h3></div></div>
+    r.innerHTML=bare?`<style>${CSS}:host{margin:0}.box{width:calc(350px*var(--k,1));margin:0 auto}:host([data-crop]) .box{height:calc(${CROP}px*var(--k,1));overflow:hidden;border-radius:12px}:host([data-crop]) .sf{transition:transform .45s cubic-bezier(.2,.8,.2,1)}</style><div class="box" role="img" aria-label="Example screen"><div class="sf">${w.h()}</div></div>`:`<style>${CSS}</style><div class="top"><div><p class="ey"></p></div></div>
     <ol class="rail" aria-label="Steps">${w.st.map((x,i)=>`<li><button type="button" data-i="${i}" title="${x}"><i>${ic('check')}</i></button></li>`).join('')}</ol>
     <div class="box" role="button" tabindex="0" aria-label="Example screen. Tap to go faster."><div class="sf">${w.h()}</div></div>
-    <p class="ft"><span></span></p>`;
+    <p class="ti cap" aria-live="polite"></p>
+    <p class="ft"><span></span><button type="button" class="again" hidden>Watch again</button></p>`;
     const sf=r.querySelector('.sf');sf.classList.add('snap');sf.querySelectorAll('[data-on]').forEach(e=>e.classList.add('h'));
-    const fit=()=>{const top=host.getBoundingClientRect().top,room=innerHeight-Math.max(0,top)-24,k=bare?Math.min(host.closest('.dmacc')?1:1.3,host.clientWidth/350,Math.max(.6,room/470)):Math.min(1.15,host.clientWidth/350);const v=k.toFixed(3);if(k>0&&host.style.getPropertyValue('--k')!==v)host.style.setProperty('--k',v);};new ResizeObserver(()=>requestAnimationFrame(fit)).observe(host);fit();
+    const fit=()=>{const top=host.getBoundingClientRect().top,room=innerHeight-Math.max(0,top)-24,k=bare?Math.min(host.closest('.dmacc')?1:1.3,host.clientWidth/350,Math.max(.6,room/(host.dataset.crop!=null?CROP:470))):Math.min(1.15,host.clientWidth/350);const v=k.toFixed(3);if(k>0&&host.style.getPropertyValue('--k')!==v){host.style.setProperty('--k',v);pan(host);}};new ResizeObserver(()=>requestAnimationFrame(fit)).observe(host);fit();
     r.addEventListener('click',e=>{const t=e.target,a=t.closest('.act'),b=t.closest('.rail button'),m=dm();if(!m)return;
+      if(t.closest('.again')){replay(host);return;}
+      if(b&&host._rp){host._rp=0;}
       if(a){if(!a.classList.contains('did')){a.classList.add('did');a.textContent=a.dataset.did;}return;}
       if(b){const i=+b.dataset.i;if(!m.end){if(W[m.goal].s[m.wat][2]===i)return;m.wj=W[m.goal].s.findIndex(s=>s[2]===i);track('Jumped to step: '+W[m.goal].st[i]);if(pGo)pGo();}
         else{m.wv=m.wv===i?null:i;update(host,m);}return;}
       if(t.closest('.box')&&!m.end&&pGo){pGo();track('Tapped the screen to go faster');}});
     r.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('box')){e.preventDefault();if(!dm().end&&pGo)pGo();}});
-    update(host,m);requestAnimationFrame(()=>requestAnimationFrame(()=>sf.classList.remove('snap')));return;}
+    update(host,m);requestAnimationFrame(()=>requestAnimationFrame(()=>{sf.classList.remove('snap');pan(host);}));return;}
   update(host,m);}
-function update(host,m){const v=host.dataset.v!=null?+host.dataset.v:null,[at,fin,view]=frame(m,v);show(host.shadowRoot,m.goal,at,fin,view);}
+function update(host,m){if(host._rp)return;const v=host.dataset.v!=null?+host.dataset.v:null,[at,fin,view]=frame(m,v);show(host.shadowRoot,m.goal,at,fin,view);pan(host);}
 return {W,mount,update,frame};
 })();
 
@@ -171,6 +194,9 @@ const wfOn=()=>{const m=dm();return !!m&&!!WFX.W[m.goal]&&m.wat!=null;};
 const wfStage=()=>{const m=dm();if(!wfOn()||m.end)return stageAt();const w=WFX.W[m.goal];return w.s[Math.min(m.wat,w.s.length-1)][2];};
 const accStateWF=accState;
 accState=si=>{if(!wfOn())return accStateWF(si);const m=dm(),cur=wfStage();return m.end||si<cur?'done':si===cur?'run':'wait';};
+const NX={bills:['Reads the bill from the email','Finds the supplier, bill number and items','Checks GST and the total','Writes the purchase entry'],
+  bank:['Reads the statement','Lists each transaction','Matches them with your books','Shows what needs your look','Sums it up'],
+  sales:['Reads what you asked for','Finds the customer and items','Works out GST','Makes the invoice','Saves it for you to check']};
 const stageCardsWF=stageCards;
 stageCards=()=>{if(!wfOn())return stageCardsWF();
   const m=dm(),d=DMX();
@@ -178,8 +204,8 @@ stageCards=()=>{if(!wfOn())return stageCardsWF();
     const st=accState(si),open=accOpen(si),mood=st==='done'&&(ACCMOOD[m.goal]||{})[si]||'';
     const sum=st==='done'?SUMS[m.goal][si]:'';
     return `<li class="acc ${st} ${mood} ${open?'open':''}"><button class="acch" ${st==='wait'?'disabled':`data-a="dmOpen" data-v="${si}"`} aria-expanded="${open}">
-      <span class="accbox">${st==='done'?ic(mood==='warn'?'minus':'check',14):''}</span><span class="acct"><b>${esc(s)}<span class="sr">, ${st==='done'?(mood==='warn'?'done, needs a look':'done'):st==='run'?'in progress':'not started'}</span></b>${st==='run'?'<small class="wfnow"></small>':sum&&!open?`<small>${esc(sum)}</small>`:''}</span>${st!=='wait'?ic('chevron-down',16,'accchev'):''}</button>
-      ${open?`<div class="accb dmprev"><div class="wfp" data-g="${m.goal}" data-bare data-v="${si}"></div></div>`:''}</li>`;}).join('')}</ol>`;};
+      <span class="accbox">${st==='done'?ic(mood==='warn'?'minus':'check',14):''}</span><span class="acct"><b>${esc(s)}<span class="sr">, ${st==='done'?(mood==='warn'?'done, needs a look':'done'):st==='run'?'in progress':'not started'}</span></b>${st==='run'?'<small class="wfnow"></small>':sum&&!open?`<small>${esc(sum)}</small>`:st==='wait'&&isPhone()&&NX[m.goal]?`<small class="nx">${esc(NX[m.goal][si]||'')}</small>`:''}</span>${st!=='wait'?ic('chevron-down',16,'accchev'):''}</button>
+      ${open?`<div class="accb dmprev"><div class="wfp" data-g="${m.goal}" data-bare${isPhone()&&WFV1?' data-crop':''} data-v="${si}"></div></div>`:''}</li>`;}).join('')}</ol>`;};
 const panelHTMLWF=panelHTML;
 panelHTML=over=>{if(!wfOn())return panelHTMLWF(over);const m=dm(),d=DMX();
   return `<div class="dmhead"><div><b>${d.label}</b><span class="dmsample">Example only</span>${over?`<button class="dmx" data-a="dmClose" aria-label="Close">${ic('x',18)}</button>`:''}</div></div>

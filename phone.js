@@ -101,7 +101,7 @@ Object.assign(A,{
 
 /* ---------- 26. tracking: one named event list, also written to the session log ---------- */
 window.aiaEvents=window.aiaEvents||[];
-function pev(name,props){if(!isPhone())return;window.aiaEvents.push({event:name,...(props||{}),at:new Date().toISOString()});track('[event] '+name+(props?' '+JSON.stringify(props):''));}
+function pev(name,props){if(!isPhone())return;props={...(props||{}),version:new URLSearchParams(location.search).get('v')==='1'?'V1':'V2'};window.aiaEvents.push({event:name,...props,at:new Date().toISOString()});track('[event] '+name+(props?' '+JSON.stringify(props):''));}
 
 /* ---------- 5 + 6 + 12: the example on a phone: tap ahead, no jump to the question, the current step stays put ---------- */
 let pGo=null;                                              // resolves the current pause early when "Next step" is tapped
