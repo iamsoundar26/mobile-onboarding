@@ -20,7 +20,7 @@ bills:{st:['The bill','Details','Checks','Tally entry'],end:'Ready for your OK',
  <div class="card num" style="top:140px" ${on(7)}><h2>Purchase entry <span class="mut" style="font-weight:400;font-size:13px">12 Oct 2026</span></h2><table><tr><th>Account</th><th>Debit</th><th>Credit</th></tr>${[['Packing Materials','16,000',''],['Input CGST 9%','1,440',''],['Input SGST 9%','1,440',''],['Model Traders','','18,880']].map((r,i)=>`<tr ${on(7)} style="--d:${.2+i*.22}s"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}<tr class="tot" ${on(8)}><td>Total</td><td>18,880</td><td>18,880</td></tr></table></div>`},
 bank:{fy:at=>{const t={3:'y',4:'p',5:'n'}[at];if(!t)return null;const ys=BK.map((r,i)=>r[4]===t?46+i*51+25:null).filter(x=>x!=null);return (Math.min(...ys)+Math.max(...ys))/2;},st:['Statement','Transactions','Matching','Needs a look','Summary'],warn:3,fin:6,end:'4 need your look',
  s:[[1350,'Reading the statement',0],[900,'8 transactions',1],[1000,'Comparing with books',2],[1700,'4 sure matches',2],[1200,'2 likely matches',2],[1300,'2 not in books',3],[1100,'4 need your look',4]],
- h:()=>{const y1={3:0,5:1,6:2,7:3},c={y:0,p:0,n:0};return `<div class="card num" id="rec"><i class="scan" data-scan="0"></i><div class="rh">Sample Bank <small>1 to 15 Nov 2026</small></div>${BK.map((r,i)=>{const s={y:3,p:4,n:5}[r[4]],d=(c[r[4]]++*.28).toFixed(2);return `<div class="row ${r[4]}" style="--y:${46+i*51}px;--y1:${94+(y1[i]||0)*91}px"><div class="m"><small class="mut">${r[0]}</small><div class="w"><span class="raw" ${on(0,s)}>${r[1]}</span><span ${on(s)} style="--d:${d}s">${r[2]}</span></div><b>${r[3]}</b><div class="st"><i class="sk" style="width:60px" ${on(2,s)}></i><span class="pill pop ${PL[r[4]][0]}" ${on(s)} style="--d:${d}s">${PL[r[4]][1]}</span></div></div>${r[5]?fix(r):''}</div>`}).join('')}
+ h:()=>{const y1={3:0,5:1,6:2,7:3},c={y:0,p:0,n:0};return `<div class="card num" id="rec"><i class="scan" data-scan="0"></i><div class="rh"><div class="bt">Sample Bank <small>1 to 15 Nov 2026</small></div><div class="bc" aria-hidden="true"><span>Date</span><span>Details</span><span>Amount</span><span>Status</span></div></div>${BK.map((r,i)=>{const s={y:3,p:4,n:5}[r[4]],d=(c[r[4]]++*.28).toFixed(2);return `<div class="row ${r[4]}" style="--y:${46+i*51}px;--y1:${94+(y1[i]||0)*91}px"><div class="m"><small class="mut">${r[0]}</small><div class="w"><span class="raw" ${on(0,s)}>${r[1]}</span><span ${on(s)} style="--d:${d}s">${r[2]}</span></div><b>${r[3]}</b><div class="st"><i class="sk" style="width:60px" ${on(2,s)}></i><span class="pill pop ${PL[r[4]][0]}" ${on(s)} style="--d:${d}s">${PL[r[4]][1]}</span></div></div>${r[5]?fix(r):''}</div>`}).join('')}
  <div class="tri" ${on(6)}><div class="ok"><b>4</b>Matched</div><div class="am"><b>2</b>Confirm</div><div class="bad"><b>2</b>Missing</div></div></div>`}},
 sales:{st:['The request','Customer and items','GST','Invoice','Ready to check'],end:'Saved, not sent',
  s:[[2300,'Reading the request',0],[1000,'Customer found',1],[1100,'Items added',1],[1900,'Working out GST',2],[1700,'Making the invoice',3],[900,'Saved, not sent',4]],
@@ -34,7 +34,7 @@ const CSS=`:host{display:block;--p:#3146B0;--fg:#1F1F1F;--mut:#63656F;--line:#E6
 *{box-sizing:border-box;min-width:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}h2,h3,p{margin:0}
 :focus-visible{outline:3px solid #7C8FF0;outline-offset:2px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:2px}
-.ey{font-size:13px;font-weight:600;color:var(--mut)}
+.ey{font-size:17px;line-height:24px;font-weight:700;color:var(--fg);margin:0}
 .ti{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;min-height:24px}.ti span{display:block;animation:up .3s var(--e)}@keyframes up{from{opacity:0;transform:translateY(8px)}}
 .rail{display:flex;padding:4px 0 8px;list-style:none;margin:0 0 0 -11px}
 .rail li{flex:1;position:relative}.rail li:last-child{flex:none}
@@ -75,10 +75,10 @@ table{width:100%;border-collapse:collapse}.doc th{background:#F2F3F7;font-weight
 .pill{font-size:13px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap;display:inline-flex;gap:4px;align-items:center}.pill.ok{background:var(--okb);color:var(--ok)}.pill.am{background:var(--amb);color:var(--am)}.pill.bad{background:var(--badb);color:var(--bad)}
 .stamp{position:absolute;right:14px;bottom:14px}
 #rec{top:0;height:462px;overflow:hidden;transition:opacity .3s}
-.rh{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:700;font-size:15px}.rh small{margin-left:auto;font-weight:400;color:var(--mut)}
+.rh{position:absolute;left:0;right:0;top:0;height:46px}.bt{display:flex;align-items:center;gap:8px;height:27px;padding:4px 12px 0 14px;font-weight:700;font-size:15px}.bt small{margin-left:auto;font-weight:400;color:var(--mut)}.bc{display:grid;grid-template-columns:44px 1fr 72px 76px;gap:6px;height:19px;align-items:end;padding:0 12px 3px 14px;font-size:12px;line-height:14px;font-weight:600;color:var(--mut)}.bc span:nth-child(3){text-align:right}.bc span:nth-child(4){text-align:right}
 .row{position:absolute;left:0;right:0;top:0;height:51px;border-top:1px solid var(--line);transform:translateY(var(--y));transition:transform .55s var(--e),opacity .25s;background:#fff}
-.row .m{display:grid;grid-template-columns:52px 1fr auto 82px;gap:6px;align-items:center;height:51px;padding:0 12px 0 14px}
-.row .w{position:relative;height:20px;font-weight:600}.row .w span{position:absolute;inset:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w .raw{font:12px/20px ui-monospace,Menlo,monospace;color:var(--mut)}
+.row .m>b{text-align:right}.row .m{display:grid;grid-template-columns:44px 1fr 72px 76px;gap:6px;align-items:center;height:51px;padding:0 12px 0 14px}
+.row .w{position:relative;height:20px;font-weight:600;font-size:14px}.row .w span{position:absolute;inset:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w .raw{font:12px/20px ui-monospace,Menlo,monospace;color:var(--mut)}
 .row .st{justify-self:end;position:relative;display:flex;align-items:center;height:26px}.sk{position:absolute;right:0;top:3px;display:block;height:8px;border-radius:4px;background:#E4E7F6;margin:6px 0}
 .fin .row{transform:translateY(var(--y1))}.fin .row.y{opacity:0;visibility:hidden}
 .fx{position:absolute;left:14px;right:12px;top:46px;display:flex;align-items:center;gap:8px;font-size:13px}.fx .why{flex:1;color:var(--mut)}.fx b{color:var(--fg)}
@@ -117,7 +117,7 @@ function pan(host){const r=host.shadowRoot;if(host.dataset.crop==null||!r)return
   const ofs=x=>{let t=0,e=x;while(e&&e!==sf){t+=e.offsetTop;e=e.offsetParent;}return [t,t+x.offsetHeight];};
   let y=fy!=null?fy-H/2:0;if(el){const[t,b]=ofs(el);y=b-t>H-16?t-8:(t+b)/2-H/2;
     const all=[...sf.querySelectorAll('[data-lit].on')].map(ofs);if(all.length>1){const t0=Math.min(...all.map(x=>x[0])),b0=Math.max(...all.map(x=>x[1]));if(b0-t0<=H-16)y=(t0+b0)/2-H/2;}}
-  y=Math.max(0,Math.min(470-H,y));const v=(-y*k).toFixed(1)+'px';if(sf.style.getPropertyValue('--py')!==v)sf.style.setProperty('--py',v);}
+  y=Math.max(0,Math.min(470-H,y));const bx=r.querySelector('.box');if(bx){bx.style.setProperty('--mt',y>2?'22px':'0px');bx.style.setProperty('--mb',y<470-H-2?'28px':'0px');}const v=(-y*k).toFixed(1)+'px';if(sf.style.getPropertyValue('--py')!==v)sf.style.setProperty('--py',v);}
 const CROP=236;
 /* V2: play the screen again after the end, without touching the chat */
 async function replay(host){const m=dm();if(!m)return;const g=m.goal,w=W[g],tok=host._rp=(host._rp||0)+1,r=host.shadowRoot;
@@ -135,7 +135,7 @@ function mount(host,m){
   const g=m.goal,w=W[g],r=host.shadowRoot||host.attachShadow({mode:'open'});
   const bare=host.dataset.bare!=null;
   if(host._g!==g){host._g=g;
-    r.innerHTML=bare?`<style>${CSS}:host{margin:0}.box{width:calc(350px*var(--k,1));margin:0 auto}:host([data-crop]) .box{height:calc(${CROP}px*var(--k,1));overflow:hidden;border-radius:12px}:host([data-crop]) .sf{transition:transform .45s cubic-bezier(.2,.8,.2,1)}</style><div class="box" role="img" aria-label="Example screen"><div class="sf">${w.h()}</div></div>`:`<style>${CSS}</style><div class="top"><div><p class="ey"></p></div></div>
+    r.innerHTML=bare?`<style>${CSS}:host{margin:0}.box{width:calc(350px*var(--k,1));margin:0 auto}:host([data-crop]) .box{height:calc(${CROP}px*var(--k,1));overflow:hidden;border-radius:12px;-webkit-mask-image:linear-gradient(#0000,#000 var(--mt,0px),#000 calc(100% - var(--mb,0px)),#0000);mask-image:linear-gradient(#0000,#000 var(--mt,0px),#000 calc(100% - var(--mb,0px)),#0000)}:host([data-crop]) .sf{transition:transform .45s cubic-bezier(.2,.8,.2,1)}</style><div class="box" role="img" aria-label="Example screen"><div class="sf">${w.h()}</div></div>`:`<style>${CSS}</style><div class="top"><div><p class="ey"></p></div></div>
     <ol class="rail" aria-label="Steps">${w.st.map((x,i)=>`<li><button type="button" data-i="${i}" title="${x}"><i>${ic('check')}</i></button></li>`).join('')}</ol>
     <div class="box" role="button" tabindex="0" aria-label="Example screen. Tap to go faster."><div class="sf">${w.h()}</div></div>
     <p class="ti cap" aria-live="polite"></p>
