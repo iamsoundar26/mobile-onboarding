@@ -35,19 +35,25 @@ const toEnd1=toEnd;toEnd=j=>{if(svHold){svJump();return;}toEnd1(j);};
 const toEndSoft1=toEndSoft;toEndSoft=()=>{if(svHold){svJump();return;}toEndSoft1();};
 const secInView1=secInView;secInView=()=>{svHold=true;secInView1();};   // the user opened it to read: stay there
 
-/* ---------- 3. Desktop / Mobile switch, with a phone frame ---------- */
-(()=>{if(PHONE||FAST)return;const K='zane.view.11s';
-  const tg=document.createElement('div');tg.id='vtog';tg.setAttribute('role','group');tg.setAttribute('aria-label','Show the design for');
-  tg.innerHTML=`<button type="button" data-view="desk" aria-pressed="true">${ic('monitor',14)}Desktop</button><button type="button" data-view="phone" aria-pressed="false">${ic('smartphone',14)}Mobile</button>`;document.body.append(tg);
-  const src=()=>'index.html?phone'+(SIGNUP&&!FAST?'&signup':'');
-  const set=v=>{tg.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));let p=$('#pview');
-    if(v==='phone'){if(!p){p=document.createElement('div');p.id='pview';
-      p.innerHTML=`<div class="devw"><div class="dev"><i class="db b1"></i><i class="db b2"></i><i class="db b3"></i><i class="db b4"></i><div class="dscr"><div class="dsb"><span class="dt">9:41</span><span class="isl"></span><span class="dic"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="bat"><i></i></span></span></div><iframe title="AI Accountant on a phone" src="${src()}"></iframe><span class="dhome"></span></div></div></div>
-      <div class="pside"><h2>On a phone</h2><p>The same three choices and the same example, as cards in the chat. The result stays until you tap Next.</p><p>Then Zane asks where Tally is, and sends the setup link to the computer that has it.</p><button type="button" class="btn o">Start the phone again</button></div>`;
+/* ---------- 3. V1 / V2 switch: both are the phone, in a phone frame ----------
+   V1: the example as an accordion (one row per stage, the open row shows its screen). V2: the example as one small screen with a row of boxes.
+   ?view=desk shows the desktop page without the frame. */
+(()=>{if(PHONE||FAST||Q.get('view')==='desk')return;const K='zane.view.12';
+  const tg=document.createElement('div');tg.id='vtog';tg.setAttribute('role','group');tg.setAttribute('aria-label','Show the design');
+  tg.innerHTML=`<button type="button" data-view="v1" aria-pressed="false">${ic('smartphone',14)}V1</button><button type="button" data-view="v2" aria-pressed="false">${ic('smartphone',14)}V2</button>`;document.body.append(tg);
+  const NOTE={v1:['V1 · Steps as a list','Each step of the example is one row. The open row shows that step on a small screen. Done rows fold to one line.','Tap the open row to go faster. Tap a done row to see it again.'],
+              v2:['V2 · One small screen','The example plays on one small screen, with a row of boxes for the steps.','Tap the screen to go faster. Tap a box to jump to that step, or to see it again after the end.']};
+  const src=v=>'index.html?phone'+(v==='v1'?'&v=1':'')+(SIGNUP&&!FAST?'&signup':'');
+  let cur='v1';
+  const set=v=>{cur=v;tg.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));let p=$('#pview');
+    if(!p){p=document.createElement('div');p.id='pview';
+      p.innerHTML=`<div class="devw"><div class="dev"><i class="db b1"></i><i class="db b2"></i><i class="db b3"></i><i class="db b4"></i><div class="dscr"><div class="dsb"><span class="dt">9:41</span><span class="isl"></span><span class="dic"><svg viewBox="0 0 18 12" width="18" height="12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><span class="bat"><i></i></span></span></div><iframe title="AI Accountant on a phone"></iframe><span class="dhome"></span></div></div></div>
+      <div class="pside"><h2></h2><p class="pn1"></p><p class="pn2"></p><p>Then Zane asks where your Tally is, and sends the setup link to that computer.</p><button type="button" class="btn o">Start the phone again</button></div>`;
       document.body.append(p);const fit=()=>{const k=Math.min(1,(innerHeight-48)/872,(innerWidth-48)/430);p.style.setProperty('--k',k.toFixed(3));};fit();addEventListener('resize',fit);
-      p.querySelector('.pside .btn').onclick=()=>{p.querySelector('iframe').src=src();};}else p.querySelector('iframe').src=src();p.hidden=false;}
-    else if(p)p.hidden=true;
+      p.querySelector('.pside .btn').onclick=()=>{p.querySelector('iframe').src=src(cur);};}
+    const n=NOTE[v];p.querySelector('.pside h2').textContent=n[0];p.querySelector('.pn1').textContent=n[1];p.querySelector('.pn2').textContent=n[2];
+    p.querySelector('iframe').src=src(v);p.hidden=false;
     try{sessionStorage.setItem(K,v);}catch(e){}};
-  tg.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)set(b.dataset.view);});
-  let v=Q.get('view');if(!v)try{v=sessionStorage.getItem(K);}catch(e){}if(v==='phone')set('phone');})();
+  tg.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!==cur||b&&!$('#pview'))set(b.dataset.view);});
+  let v=Q.get('view');if(v!=='v1'&&v!=='v2')try{v=sessionStorage.getItem(K);}catch(e){}set(v==='v2'?'v2':'v1');})();
 if(PHONE)document.documentElement.classList.add('inphone');

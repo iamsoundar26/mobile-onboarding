@@ -71,3 +71,6 @@ body:has(#vtog) #ai #dmbar{padding-left:184px}
 /* computer with the side panel: the panel already says what's happening, so the strip keeps just the two choices on one line */
 #ai.dmside #dmbar>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #ai.dmside #dmbar .dmbarb{width:100%;justify-content:flex-end;gap:24px}#dmbar .link{white-space:nowrap}
+
+/* the example screen inside a row or the panel: never wider than its row */
+.wfp{min-width:0;max-width:100%}

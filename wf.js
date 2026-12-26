@@ -133,9 +133,11 @@ function update(host,m){const v=host.dataset.v!=null?+host.dataset.v:null,[at,fi
 return {W,mount,update,frame};
 })();
 
-/* the turn: the accordion is swapped for the screen, on a phone only */
+/* V1 (?v=1): the phone keeps the accordion, with the new names, short lines and screens. V2 (default): the phone plays the screen. */
+const WFV1=new URLSearchParams(location.search).get('v')==='1';
+/* the turn: the accordion is swapped for the screen, on a phone only (V2) */
 const demoTurnsWF=demoTurns;
-demoTurns=()=>{const L=demoTurnsWF();const m=dm();if(!isPhone()||!m||!m.goal||!WFX.W[m.goal])return L;
+demoTurns=()=>{const L=demoTurnsWF();const m=dm();if(!isPhone()||WFV1||!m||!m.goal||!WFX.W[m.goal])return L;
   return L.map(([k,h,c])=>{if(k!=='dm-ack')return [k,h,c];
     h=h.replace(/<div class="dmsteps">[\s\S]*<\/ol><\/div>/,`<div class="wfp" data-g="${m.goal}"></div>`)
        .replace(/It plays by itself\. Tap the open step to go faster\./,'It plays by itself.');
@@ -152,9 +154,11 @@ dmRun=async goal=>{if(!isPhone()||!WFX.W[goal])return dmRunWF(goal);
   Object.assign(m,{goal,at:0,end:false,phase:'run',open:{},seen:{},view:false,skipped:false,pok:false,back:false,rem:'',cas:'',wat:0,wj:null,wv:null});delete m.ln;delete m.cl;
   track('Chose: '+d.label);pev('example_chosen',{example:goal});render();wfTop();
   await pWait(700);
-  while(m.wat<w.s.length){if(!ok())return;document.querySelectorAll('.wfp').forEach(h=>WFX.update(h,m));
+  while(m.wat<w.s.length){if(!ok())return;const stg=wfStage();
+    if(WFV1)wfTick();else document.querySelectorAll('.wfp').forEach(h=>WFX.update(h,m));
     await pWait(FAST?40:w.s[m.wat][0]);if(!ok())return;
-    if(m.wj!=null){m.wat=m.wj;m.wj=null;continue;}m.wat++;}
+    if(m.wj!=null){m.wat=m.wj;m.wj=null;}else m.wat++;
+    if(WFV1&&m.wat<w.s.length&&wfStage()!==stg)render();}
   if(!ok())return;m.at=d.steps.length;m.end=true;Pal.react('happy',1800);track('Watched the demo');pev('example_finished',{example:goal});render();
   await wait(600);if(!ok())return;m.phase='value';render();toEnd();
   await pWait(2200);if(!ok())return;m.phase='tally';track('Asked where Tally is');render();toEnd();
