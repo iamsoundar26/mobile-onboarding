@@ -48,7 +48,7 @@ const CSS=`:host{display:block;--p:#3146B0;--fg:#1F1F1F;--mut:#63656F;--line:#E6
 .rail .view i{box-shadow:0 0 0 3px #C9D0F5}
 .box{position:relative;height:calc(470px*var(--k,1));cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sf{position:absolute;left:0;top:0;width:350px;height:470px;transform-origin:0 0;transform:translateY(var(--py,0px)) scale(var(--k,1))}
-.cap{margin:10px 0 0;font-size:18px;min-height:22px}
+.cap{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 .again{min-height:44px;padding:0 4px;margin:-12px 0;font:inherit;font-weight:600;color:var(--p);background:none;border:0;cursor:pointer;flex:none}.again:focus-visible{outline:2px solid var(--p);outline-offset:2px;border-radius:6px}
 .rail li.now::after{transform:scaleX(var(--f,0))}
 .ft{margin-top:8px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:10px}.ft b{color:var(--fg);font-weight:600}
@@ -107,7 +107,7 @@ function show(root,g,at,fin,view){root.host._at=at;
     const b=li.firstElementChild;b.setAttribute('aria-label',`${w.st[i]}, ${done?'done':i===s[2]?'in progress':'not started'}`);if(i===s[2]&&!fin)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
   const rp=!!root.host._rp,ss=w.s.filter(x=>x[2]===s[2]).length,pos=w.s.slice(0,at+1).filter(x=>x[2]===s[2]).length;
   const nowLi=root.querySelectorAll('.rail li')[s[2]];if(nowLi&&!fin)nowLi.style.setProperty('--f',(pos/(ss+1)).toFixed(2));
-  root.querySelector('.ft span').innerHTML=rp?'Playing it again':fin?'Tap a box to see it again':'Tap the screen to go faster';
+  const ft=root.querySelector('.ft span');if(ft)ft.innerHTML=rp?'Playing it again':fin?'Tap a box to see it again':'Tap the screen to go faster';
   const ag=root.querySelector('.again');if(ag)ag.hidden=!(fin&&view==null&&!rp);
 }
 /* V1 rows: a short window on the screen that moves to the part that changes */
@@ -138,8 +138,7 @@ function mount(host,m){
     r.innerHTML=bare?`<style>${CSS}:host{margin:0}.box{width:calc(350px*var(--k,1));margin:0 auto}:host([data-crop]) .box{height:calc(${CROP}px*var(--k,1));overflow:hidden;border-radius:12px;-webkit-mask-image:linear-gradient(#0000,#000 var(--mt,0px),#000 calc(100% - var(--mb,0px)),#0000);mask-image:linear-gradient(#0000,#000 var(--mt,0px),#000 calc(100% - var(--mb,0px)),#0000)}:host([data-crop]) .sf{transition:transform .45s cubic-bezier(.2,.8,.2,1)}</style><div class="box" role="img" aria-label="Example screen"><div class="sf">${w.h()}</div></div>`:`<style>${CSS}</style><div class="top"><div><p class="ey"></p></div></div>
     <ol class="rail" aria-label="Steps">${w.st.map((x,i)=>`<li><button type="button" data-i="${i}" title="${x}"><i>${ic('check')}</i></button></li>`).join('')}</ol>
     <div class="box" role="button" tabindex="0" aria-label="Example screen. Tap to go faster."><div class="sf">${w.h()}</div></div>
-    <p class="ti cap" aria-live="polite"></p>
-    <p class="ft"><span></span><button type="button" class="again" hidden>Watch again</button></p>`;
+    <p class="ti cap" aria-live="polite"></p>`;
     const sf=r.querySelector('.sf');sf.classList.add('snap');sf.querySelectorAll('[data-on]').forEach(e=>e.classList.add('h'));
     const fit=()=>{const top=host.getBoundingClientRect().top,room=innerHeight-Math.max(0,top)-24,acc=host.closest('.dmacc'),k=bare?Math.min(acc?1:1.3,host.clientWidth/350,acc&&host.dataset.crop==null?9:Math.max(.6,room/(host.dataset.crop!=null?CROP:470))):Math.min(1.15,host.clientWidth/350);const v=k.toFixed(3);if(k>0&&host.style.getPropertyValue('--k')!==v){host.style.setProperty('--k',v);pan(host);}};new ResizeObserver(()=>requestAnimationFrame(fit)).observe(host);fit();
     r.addEventListener('click',e=>{const t=e.target,a=t.closest('.act'),b=t.closest('.rail button'),m=dm();if(!m)return;
