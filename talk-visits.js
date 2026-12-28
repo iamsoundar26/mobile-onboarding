@@ -1,10 +1,10 @@
 /* 28 Dec 2026: what each visitor did, one row per step in the Visits tab of the Google Sheet.
-   Only when talk-config.js has a link and a team code, so only on this computer. Never sends what someone typed: only the step and the choice. */
+   On this computer with the team code (talk-config.js), on the public page without one (talk-public.js). Never sends what someone typed: only the step and the choice. */
 const Visits=(()=>{
   const id='V'+[...crypto.getRandomValues(new Uint8Array(6))].map(x=>x.toString(16).padStart(2,'0')).join(''),t0=Date.now();let q=[],timer=0,prev='',prevT=0;
-  const on=()=>window.ZLIVE&&ZLIVE.url&&ZLIVE.code&&isPhone();
+  const on=()=>window.ZLIVE&&ZLIVE.url&&(ZLIVE.code||ZLIVE.pub)&&isPhone();
   const send=()=>{clearTimeout(timer);timer=0;if(!q.length||!on())return;const steps=q.splice(0,30);
-    fetch(ZLIVE.url,{method:'POST',keepalive:true,body:JSON.stringify({action:'visit',code:ZLIVE.code,visitId:id,screen:innerWidth+' x '+innerHeight,steps})}).then(r=>r.json()).then(r=>{if(!r.ok)track('Visit not saved: '+r.error);}).catch(()=>track('Visit not saved'));
+    fetch(ZLIVE.url,{method:'POST',keepalive:true,body:JSON.stringify({action:'visit',code:ZLIVE.code||undefined,visitId:id,screen:innerWidth+' x '+innerHeight,steps})}).then(r=>r.json()).then(r=>{if(!r.ok)track('Visit not saved: '+r.error);}).catch(()=>track('Visit not saved'));
     if(q.length)timer=setTimeout(send,2000);};
   const add=(step,detail='')=>{if(!on())return;const k=step+'|'+detail,n=Date.now();if(k===prev&&n-prevT<1500)return;prev=k;prevT=n;   // the same step reported twice is one step
     const m=dm();q.push({step,detail,example:m&&m.goal&&DEMOS[m.goal]?DEMOS[m.goal].label:'',sec:Math.round((n-t0)/1000)});if(!timer)timer=setTimeout(send,2000);};

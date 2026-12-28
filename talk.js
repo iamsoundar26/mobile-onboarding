@@ -70,7 +70,7 @@ Object.assign(A,{
     A.dmWhere('other');m.ln={via:'',sent:false,err:'',only:true};A.pLink(v);},
   pTalk:()=>Talk.open(),tkMute:()=>Talk.mute(),
   tkEnd:()=>{pev('talk_ended');Talk.close();},
-  tkType:()=>{pev('talk_read');Talk.close();setTimeout(()=>A.helpOpen('menu'),60);},
+  tkType:()=>{pev('talk_read');afterBack(()=>A.helpOpen('menu'));Talk.close();},
   tkDemo:()=>{pev('talk_person');Talk.close();A.pPick('demo');},
 });
 const pTitleTalk=pTitle;pTitle=()=>{pTitleTalk();const m=dm();if(isPhone()&&m&&m.phase==='end'&&m.where==='demo')document.title='Book a demo call · AI Accountant';};
@@ -85,3 +85,7 @@ const helpRowTalk=helpRow;
 helpRow=()=>{helpRowTalk();const r=$('#helprow');if(!r||!isPhone())return;
   if(!r.querySelector('.htalk')){r.querySelector('.hx span').textContent='Examples';r.insertAdjacentHTML('beforeend',`<button type="button" class="htalk ptalk" data-a="pTalk"><span class="obface" aria-hidden="true">${palSVG()}</span><span>Talk<i> to Zane</i></span></button>`);r.classList.add('h3');}
   const m=dm(),b=r.querySelector('.htalk'),off=!!m&&m.phase==='run';b.hidden=off;r.classList.toggle('h3',!off);};
+
+/* the first screen says what is recorded */
+const demoTurnsNote=demoTurns;
+demoTurns=()=>{const L=demoTurnsNote(),m=dm();if(!isPhone()||!m||m.phase!=='pick')return L;return L.map(([k,h,c])=>[k,k==='dm0'?h+'<p class="mut sm">We record which steps you use, to improve this page. No names or contact details.</p>':h,c]);};

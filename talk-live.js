@@ -1,14 +1,14 @@
-/* 28 Dec 2026: a real call with Zane (Gemini Live), for team testing on this computer only.
-   It turns on when talk-config.js has a link and a team code. Without them, or if anything fails, the recorded call in talk.js is used.
+/* 28 Dec 2026: a real call with Zane (Gemini Live, free plan). On this computer it needs talk-config.js; on the public page talk-public.js turns it on, with limits.
+   Without them, or if anything fails, the recorded call in talk.js is used.
    The Gemini key is never here: ../zane-live/Code.gs keeps it, gives a pass for one call, and saves the questions to the Google Sheet. */
 if(['127.0.0.1','localhost'].includes(location.hostname))document.write('<script src="talk-config.js"><\/script>');
 const LiveTalk=(()=>{
   const WS='wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token=';
-  const cfg=()=>{const c=window.ZLIVE;return c&&c.url&&c.code?c:null;};
-  const post=b=>fetch(cfg().url,{method:'POST',body:JSON.stringify(b),keepalive:true}).then(r=>r.json());   // plain text, so the browser sends it without a pre-check Google Scripts can't answer
+  const cfg=()=>{const c=window.ZLIVE;return c&&c.url&&(c.code||c.pub&&c.voice)?c:null;};
+  const post=b=>fetch(ZLIVE.url,{method:'POST',body:JSON.stringify(b),keepalive:true}).then(r=>r.json());   // plain text, so the browser sends it without a pre-check Google Scripts can't answer
   let el=null,c=null,last=null,pushed=false;   // c: this call · last: the finished call, to add what they did next
   const q=s=>el.querySelector(s),state=(t,k)=>{if(!el)return;if(q('.tkst').textContent!==t)q('.tkst').textContent=t;el.dataset.st=k;};
-  const WHY={mic:['I can’t hear you','Allow the microphone for this page, then try again.'],limit:['That’s all the test calls for today','You can still play the recorded example.'],code:['The team code doesn’t match','Check it in talk-config.js.'],
+  const WHY={mic:['I can’t hear you','Allow the microphone for this page, then try again.'],limit:['That’s all the live calls for today','You can still play the recorded example.'],code:['The team code doesn’t match','Check it in talk-config.js.'],
     drop:['The call dropped','Check your internet, then try again.'],other:['I can’t start the call right now','You can still play the recorded example.']};
 
   function shell(){
@@ -16,10 +16,10 @@ const LiveTalk=(()=>{
     el=document.createElement('div');el.id='ztalk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Talk to Zane');document.body.append(el);
     history.pushState({talk:1},'');pushed=true;}
   const face=`<div class="tkf"><i></i><i></i><span class="obface">${palSVG()}</span></div>`;
-  function ask(why){const w=WHY[why];el.dataset.st='';
-    el.innerHTML=`<header><span class="dmsample">Team test</span><p>Your mic is off.</p></header><div class="tkask">${face}<h2 class="tkst" tabindex="-1">${w?w[0]:'Talk to Zane'}</h2><p>${w?w[1]:'Ask about setup, safety or how it works.'}</p>
-      <p class="tkok">This call is with an AI. We save your questions to improve our answers. Please don’t share real customer details.</p></div>
-      <footer class="tkgo"><button type="button" class="btn" data-a="lvStart">${ic('mic',18)}${w?'Try again':'Start the call'}</button><button type="button" class="btn o" data-a="lvDemo">Play a recorded example</button><button type="button" class="link" data-a="lvClose">Not now</button></footer>`;
+  function ask(why){const w=WHY[why],pub=ZLIVE.pub,again=!(pub&&why==='limit');el.dataset.st='';
+    el.innerHTML=`<header><span class="dmsample">${pub?'Beta':'Team test'}</span><p>Your mic is off.</p></header><div class="tkask">${face}<h2 class="tkst" tabindex="-1">${w?w[0]:'Talk to Zane'}</h2><p>${w?w[1]:'Ask about setup, safety or how it works.'}</p>
+      <p class="tkok">This call is with an AI. We save your questions to improve our answers. ${pub?'It runs on Google Gemini, and Google may review what you say to improve its products. Please don’t share names, numbers or anything private.':'Please don’t share real customer details.'}</p></div>
+      <footer class="tkgo">${again?`<button type="button" class="btn" data-a="lvStart">${ic('mic',18)}${w?'Try again':'Start the call'}</button>`:''}<button type="button" class="btn o" data-a="lvDemo">Play a recorded example</button><button type="button" class="link" data-a="lvClose">Not now</button></footer>`;
     q('h2').focus({preventScroll:true});}
   function screen(){
     el.innerHTML=`<header><span class="dmsample">AI call</span><p class="tkmic">Your mic is on.</p></header>${face}<p class="tkst" role="status"></p><div class="tkl"></div>
@@ -40,7 +40,7 @@ const LiveTalk=(()=>{
     try{
       try{k.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});}catch(e){throw Error('mic');}
       if(k.done)return drop(k);
-      const r=await post({action:'start',code:cfg().code});if(!r.ok)throw Error(WHY[r.error]?r.error:'other');
+      const r=await post(cfg().pub?{action:'start',visitId:Visits.id}:{action:'start',code:cfg().code});if(!r.ok){if(cfg().pub&&r.error==='limit')ZLIVE.voice=false;throw Error(WHY[r.error]?r.error:'other');}
       if(k.done)return drop(k);
       k.id=r.callId;const u=URL.createObjectURL(new Blob([REC],{type:'text/javascript'}));await k.ac.audioWorklet.addModule(u);URL.revokeObjectURL(u);if(k.done)return drop(k);
       await new Promise((ok,no)=>{const w=k.ws=new WebSocket(WS+encodeURIComponent(r.token));w.binaryType='arraybuffer';const late=setTimeout(()=>no(Error('drop')),12000);
@@ -87,7 +87,9 @@ const LiveTalk=(()=>{
     chose(v){const l=last;if(!l||l.next===v)return;l.next=v;l.p.then(()=>post({action:'next',callId:l.id,next:PSAID[v],callback:v==='demo'})).catch(()=>{});},
     mute(){if(!c)return;c.mute=!c.mute;const b=q('[data-a=lvMute]');b.setAttribute('aria-pressed',c.mute);b.lastChild.textContent=c.mute?'Mic off':'Mic on';q('.tkmic').textContent=c.mute?'Your mic is off.':'Your mic is on.';}};})();
 
+/* closing a call goes one step back in the browser's history, and that finishes a moment later: only then open the next thing, or it would be closed too */
+const afterBack=f=>{let did=false;const go=()=>{if(did)return;did=true;removeEventListener('popstate',go);setTimeout(f,30);};addEventListener('popstate',go);setTimeout(go,900);};
 const pTalkRec=A.pTalk,pPickRec=A.pPick;
 Object.assign(A,{pTalk:()=>LiveTalk.ready?LiveTalk.open():pTalkRec(),pPick:v=>{pPickRec(v);LiveTalk.chose(v);},
   lvStart:()=>{LiveTalk.start();},lvClose:()=>LiveTalk.close(),lvMute:()=>LiveTalk.mute(),lvEnd:()=>LiveTalk.end(null),lvPerson:()=>LiveTalk.end('demo'),
-  lvDemo:()=>{LiveTalk.close();setTimeout(pTalkRec,120);},lvRead:()=>{LiveTalk.end(null);setTimeout(()=>A.helpOpen('menu'),120);}});
+  lvDemo:()=>{afterBack(pTalkRec);LiveTalk.close();},lvRead:()=>{afterBack(()=>A.helpOpen('menu'));LiveTalk.end(null);}});
