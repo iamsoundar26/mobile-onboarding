@@ -3,12 +3,19 @@
    Tap the screen to go faster. Tap a stage box to jump to it. Desktop keeps the accordion.
    The screen sits in its own shadow root, so its styles never touch the chat's. */
 const WFX=(()=>{
-const I={check:'<path d="M20 6 9 17l-5-5"/>',mail:'<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',boxi:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>'};
+const I={check:'<path d="M20 6 9 17l-5-5"/>',mail:'<path d="M3 6h18v13H3zM3 7l9 7 9-7"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>',boxi:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',x:'<path d="M18 6 6 18M6 6l12 12"/>',cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',bnk:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>',clk:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',al:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/>',doc:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7ZM14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const on=(a,b)=>`data-on="${a}"${b!=null?` data-off="${b}"`:''}`,lit=(a,b)=>`class="lit" data-lit="${a},${b}"`;
 const BK=[['03 Nov','CITY ELEC 1041','City Electricals','+48,200','y'],['04 Nov','MODEL TRADERS','Model Traders','−18,880','y'],['06 Nov','METRO COURIERS','Metro Couriers','−4,130','y'],['07 Nov','CHQ 004512','Office Hub','−9,440','p','Bank <b>7 Nov</b> · Books <b>5 Nov</b>','Confirm','Confirmed'],['09 Nov','SMPL RTL 1043','Sample Retail','+1,41,600','y'],['11 Nov','IMPS SPECIMEN','Specimen Tools','−26,300','p','Bank <b>11 Nov</b> · Books <b>13 Nov</b>','Confirm','Confirmed'],['12 Nov','CHGS INCL GST','Bank charges','−590','n','Not in books','Add entry','Added'],['14 Nov','NEFT NORTH STAR','North Star','+12,000','n','Advance?','Ask','Asked']];
 const PL={y:['ok','Matched'],p:['am','Check'],n:['bad','Missing']};
+/* gst: supplier, bill no, tax in books, tax in GSTR-2B, state */
+const GS=[['Metro Couriers','MC/882','630','630','y'],['Model Traders','MT/2026/1187','2,880','','n','Supplier hasn’t filed','Remind','Reminded'],['Office Hub','OH/2291','1,440','1,440','y'],['Specimen Tools','SPT/419','4,320','4,230','p','<b>₹90</b> apart','Fix','Fixed'],['Example Packaging','EP/77','4,140','4,140','y'],['Demo Chemicals','DC/305','','1,800','p','Bill not in books','Add bill','Added']];
+const none=`<b class="pop" data-on="3" style="--d:.1s;display:inline-block;color:var(--bad)">None</b>`;
 const fix=r=>`<div class="fx" ${on('F')}><span class="why">${r[5]}</span><button type="button" class="act" data-did="${r[7]}">${r[6]}</button></div>`;
+/* the summary at the end of bank and GST: the totals on top, then one card for each thing that needs a look */
+const SX=(top,items)=>`<div class="sx" ${on('F')}><div class="tz">${top.map(([c,n,l,i])=>`<div class="${c}"><b>${n}</b><span><i>${ic(i)}</i>${l}</span></div>`).join('')}</div>
+ ${items.map((x,k)=>`<div class="xc" ${on('F')} style="--d:${(.15+k*.12).toFixed(2)}s"><small class="xd">${ic(x.ic)}${x.top}</small><b class="xa">${x.amt}</b><span class="pill ${x.c}">${ic(x.pi)}${x.pill}</span>
+ <b class="xn">${x.name}</b><small class="xw">${x.bk?ic('bnk'):''}<span>${x.why}</span></small><button type="button" class="act" data-did="${x.did}">${x.act}</button></div>`).join('')}</div>`;
 const W={
 bills:{st:['The bill','Details','Checks','Tally entry'],end:'Ready for your OK',
  s:[[1000,'New bill',0],[1350,'Reading it',0],[850,'Supplier found',1],[850,'Bill number found',1],[950,'Items found',1],[1500,'Checking GST',2],[1500,'Checking the total',2],[1500,'Writing the entry',3],[900,'Both sides match',3]],
@@ -20,15 +27,19 @@ bills:{st:['The bill','Details','Checks','Tally entry'],end:'Ready for your OK',
  <div class="card num" style="top:140px" ${on(7)}><h2>Purchase entry <span class="mut" style="font-weight:400;font-size:13px">12 Oct 2026</span></h2><table><tr><th>Account</th><th>Debit</th><th>Credit</th></tr>${[['Packing Materials','16,000',''],['Input CGST 9%','1,440',''],['Input SGST 9%','1,440',''],['Model Traders','','18,880']].map((r,i)=>`<tr ${on(7)} style="--d:${.2+i*.22}s"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}<tr class="tot" ${on(8)}><td>Total</td><td>18,880</td><td>18,880</td></tr></table></div>`},
 bank:{fy:at=>{const t={3:'y',4:'p',5:'n'}[at];if(!t)return null;const ys=BK.map((r,i)=>r[4]===t?46+i*51+25:null).filter(x=>x!=null);return (Math.min(...ys)+Math.max(...ys))/2;},st:['Statement','Transactions','Matching','Needs a look','Summary'],warn:3,fin:6,end:'4 need your look',
  s:[[1350,'Reading the statement',0],[900,'8 transactions',1],[1000,'Comparing with books',2],[1700,'4 sure matches',2],[1200,'2 likely matches',2],[1300,'2 not in books',3],[1100,'4 need your look',4]],
- h:()=>{const y1={3:0,5:1,6:2,7:3},c={y:0,p:0,n:0};return `<div class="card num" id="rec"><i class="scan" data-scan="0"></i><div class="rh"><div class="bt">Sample Bank <small>1 to 15 Nov 2026</small></div><div class="bc" aria-hidden="true"><span>Date</span><span>Details</span><span>Amount</span><span>Status</span></div></div>${BK.map((r,i)=>{const s={y:3,p:4,n:5}[r[4]],d=(c[r[4]]++*.28).toFixed(2);return `<div class="row ${r[4]}" style="--y:${46+i*51}px;--y1:${94+(y1[i]||0)*91}px"><div class="m"><small class="mut">${r[0]}</small><div class="w"><span class="raw" ${on(0,s)}>${r[1]}</span><span ${on(s)} style="--d:${d}s">${r[2]}</span></div><b>${r[3]}</b><div class="st"><i class="sk" style="width:60px" ${on(2,s)}></i><span class="pill pop ${PL[r[4]][0]}" ${on(s)} style="--d:${d}s">${PL[r[4]][1]}</span></div></div>${r[5]?fix(r):''}</div>`}).join('')}
- <div class="tri" ${on(6)}><div class="ok"><b>4</b>Matched</div><div class="am"><b>2</b>Confirm</div><div class="bad"><b>2</b>Missing</div></div></div>`}},
+ h:()=>{const y1={3:0,5:1,6:2,7:3},c={y:0,p:0,n:0};return `<div class="card num" id="rec"><i class="scan" data-scan="0"></i><div class="rh"><div class="bt">Sample Bank <small>1 to 15 Nov 2026</small></div><div class="bc" aria-hidden="true"><span>Date</span><span>Details</span><span>Amount</span><span>Status</span></div></div>${BK.map((r,i)=>{const s={y:3,p:4,n:5}[r[4]],d=(c[r[4]]++*.28).toFixed(2);return `<div class="row ${r[4]}" style="--y:${46+i*51}px;--y1:${94+(y1[i]||0)*91}px"><div class="m"><small class="mut">${r[0]}</small><div class="w"><span class="raw" ${on(0,s)}>${r[1]}</span><span ${on(s)} style="--d:${d}s">${r[2]}</span></div><b>${r[3]}</b><div class="st"><i class="sk" style="width:60px" ${on(2,s)}></i><span class="pill pop ${PL[r[4]][0]}" ${on(s)} style="--d:${d}s">${PL[r[4]][1]}</span></div></div></div>`}).join('')}</div>
+ ${SX([['ok',4,'Matched','check'],['am',2,'Confirm','clk'],['bad',2,'Missing','al']],BK.filter(r=>r[5]).map(r=>({ic:'cal',top:r[0],amt:r[3],c:PL[r[4]][0],pill:PL[r[4]][1],pi:r[4]==='p'?'clk':'al',name:r[2],why:r[5],bk:r[4]==='p',act:r[6],did:r[7]})))}`}},
 sales:{st:['The request','Customer and items','GST','Invoice','Ready to check'],end:'Saved, not sent',
- s:[[2300,'Reading the request',0],[1000,'Customer found',1],[1100,'Items added',1],[1900,'Working out GST',2],[1700,'Making the invoice',3],[900,'Saved, not sent',4]],
+ s:[[2300,'Reading your message',0],[1000,'Customer found',1],[1100,'Items added',1],[1900,'Working out GST',2],[1700,'Making the invoice',3],[900,'Saved, not sent',4]],
  h:()=>{let i=0;const w=t=>t.split(' ').map(x=>`<u style="--w:${(.2+i++*.12).toFixed(2)}s">${x} </u>`).join('');return `<div class="say">${w('Invoice')}<span ${lit(1,4)}>${w('Sample Retail')}</span>${w('for')}<span ${lit(2,4)}>${w('50 steel storage racks at ₹2,400')}</span>${w('each, to')}<span ${lit(3,4)}>${w('Chennai')}</span></div>
  <div class="card fa" style="top:114px" ${on(1,4)}>${ic('user')}<div><b>Sample Retail Pvt Ltd</b><small>33AAACS0000S1ZM</small></div><span class="pill ok">In books</span></div>
  <div class="card fa num" style="top:192px" ${on(2,4)}>${ic('boxi')}<div><b>50 × ₹2,400</b><small>Steel storage rack, HSN 9403</small></div><b>1,20,000</b></div>
  <div class="card rt num" style="top:270px" ${on(3,4)}><div class="ln">Karnataka<i></i>Tamil Nadu</div><p><span>IGST 18%</span><b>₹21,600</b></p></div>
- <div class="doc num" style="top:114px;height:334px" ${on(4)}><i class="scan" data-scan="4"></i><div class="dh"><div><b>Inter Test</b><span>Bengaluru, Karnataka</span></div><div><b>Tax invoice</b><span>SI/2026/0042</span></div></div><p style="padding:0 14px 12px">To: <b>Sample Retail Pvt Ltd</b>, Chennai</p><table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr><tr><td>Steel rack</td><td>50</td><td>2,400.00</td><td>1,20,000.00</td></tr></table><div class="sum"><div><span>Taxable value</span><span>1,20,000.00</span></div><div><span>IGST 18%</span><span>21,600.00</span></div><div><span>Total</span><span>1,41,600.00</span></div></div><span class="pill am stamp pop" ${on(5)}>Draft</span></div>`}}};
+ <div class="doc num" style="top:114px;height:334px" ${on(4)}><i class="scan" data-scan="4"></i><div class="dh"><div><b>Inter Test</b><span>Bengaluru, Karnataka</span></div><div><b>Tax invoice</b><span>SI/2026/0042</span></div></div><p style="padding:0 14px 12px">To: <b>Sample Retail Pvt Ltd</b>, Chennai</p><table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr><tr><td>Steel rack</td><td>50</td><td>2,400.00</td><td>1,20,000.00</td></tr></table><div class="sum"><div><span>Taxable value</span><span>1,20,000.00</span></div><div><span>IGST 18%</span><span>21,600.00</span></div><div><span>Total</span><span>1,41,600.00</span></div></div><span class="pill am stamp pop" ${on(5)}>Draft</span></div>`}},
+gst:{fy:at=>{if(at!==2&&at!==3)return null;const ys=GS.map((r,i)=>(r[4]==='y')===(at===2)?46+i*66+31:null).filter(x=>x!=null),t=Math.min(...ys)-31,e=Math.max(...ys)+31;return e-t>CROP-16?t-8+CROP/2:(t+e)/2;},st:['GSTR-2B','Books','Matching','Mismatches','Summary'],warn:3,fin:4,end:'3 need your look',
+ s:[[1500,'Getting GSTR-2B',0],[1400,'Opening your books',1],[2100,'Matching each bill',2],[1700,'3 don’t match',3],[1100,'3 need your look',4]],
+ h:()=>{const y1={1:0,3:1,5:2},c={y:0,x:0};return `<div class="card num g" id="rec"><div class="rh g"><span>GST credit, Oct 2026</span><span ${on(1)}>Books</span><span ${on(0)}>2B</span><span></span></div>${GS.map((r,i)=>{const y=r[4]==='y',s=y?2:3,d=((y?c.y++:c.x++)*.4+.1).toFixed(2);return `<div class="row ${r[4]}" style="--y:${46+i*66}px;--y1:${94+(y1[i]||0)*118}px"><div class="m"><div><b>${r[0]}</b><small>${r[1]}</small></div><span ${on(1)} style="--d:${i*.08}s">${r[2]||none}</span><span ${on(0)} style="--d:${.3+i*.1}s">${r[3]||none}</span><span class="pop" ${on(s)} style="--d:${d}s;color:var(--${y?'ok':r[4]==='n'?'bad':'am'})">${ic(y?'check':'x')}</span></div></div>`}).join('')}</div>
+ ${SX([['ok','₹6,210','Matched','check'],['bad','₹2,880','Waiting','clk'],['am',2,'To fix','al']],GS.filter(r=>r[5]).map(r=>({ic:'doc',top:r[1],amt:'₹'+(r[2]||r[3]),c:r[4]==='n'?'bad':'am',pill:r[4]==='n'?'Waiting':'To fix',pi:r[4]==='n'?'clk':'al',name:r[0],why:r[5],act:r[6],did:r[7]})))}`}}};
 
 const CSS=`:host{display:block;--p:#3146B0;--fg:#1F1F1F;--mut:#63656F;--line:#E6E8F2;--inp:#BAC3F4;--acc:#EEF0FF;--ok:#067A03;--okb:#E6F8E6;--bad:#CC1418;--badb:#FFE9E9;--am:#8A5200;--amb:#FFF1D6;--e:cubic-bezier(.2,.8,.2,1);color:var(--fg);font:14px/1.4 inherit;font-family:inherit;margin-top:12px}
 *{box-sizing:border-box;min-width:0}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}h2,h3,p{margin:0}
@@ -81,6 +92,28 @@ table{width:100%;border-collapse:collapse}.doc th{background:#F2F3F7;font-weight
 .row .w{position:relative;height:20px;font-weight:600;font-size:14px}.row .w span{position:absolute;inset:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w .raw{font:12px/20px ui-monospace,Menlo,monospace;color:var(--mut)}
 .row .st{justify-self:end;position:relative;display:flex;align-items:center;height:26px}.sk{position:absolute;right:0;top:3px;display:block;height:8px;border-radius:4px;background:#E4E7F6;margin:6px 0}
 .fin .row{transform:translateY(var(--y1))}.fin .row.y{opacity:0;visibility:hidden}
+.rh.g{display:grid;grid-template-columns:1fr 62px 62px 30px;align-items:center;text-align:right;gap:6px;height:46px;padding:0 14px;font-weight:700;font-size:13px}.rh.g>:first-child{text-align:left;white-space:nowrap}
+.g .row{height:62px}.g .row .m{grid-template-columns:1fr 62px 62px 30px;padding:0 14px;text-align:right;height:62px}.g .row .m>:first-child{text-align:left}.g .m small{display:block;color:var(--mut);font-weight:400}
+#rec.fin{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.sx{position:absolute;left:0;right:0;top:0;z-index:3}
+.tz{display:flex;height:84px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 12px #21263c12}
+.tz>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;border-bottom:5px solid}
+.tz>div+div::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line)}
+.tz b{font-size:28px;font-weight:800;line-height:30px;letter-spacing:-.03em}
+.tz span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.tz i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center}.tz i svg{width:14px;height:14px;stroke-width:2.6}
+.tz .ok{color:var(--ok);border-color:#1E9A2E}.tz .ok i{background:var(--okb)}
+.tz .am{color:var(--am);border-color:#D9A21B}.tz .am i{background:var(--amb)}
+.tz .bad{color:var(--bad);border-color:#E0243A}.tz .bad i{background:var(--badb)}
+.xc{position:relative;margin-top:8px;height:84px;padding:10px 12px 10px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 12px #21263c12;display:grid;grid-template-columns:1fr auto 92px;grid-template-rows:20px 24px 20px;column-gap:10px;align-items:center}
+.tz+.xc{margin-top:10px}
+.xd,.xw{display:flex;align-items:center;gap:6px;font-size:12.5px;line-height:18px;font-weight:400;color:var(--mut);white-space:nowrap;overflow:hidden}.xd svg,.xw svg{width:15px;height:15px;stroke-width:2}
+.xw b{color:var(--fg);font-weight:600}.xw span{overflow:hidden;text-overflow:ellipsis}
+.xa{font-size:15px;font-weight:600;color:var(--fg);text-align:right;font-variant-numeric:tabular-nums}
+.xc .pill{font-size:12px;font-weight:600;padding:2px 8px 2px 6px;border-radius:999px}.xc .pill svg{width:13px;height:13px;stroke-width:2.6}
+.xc .pill{justify-self:end}.xn{grid-column:1/3;font-size:17px;line-height:24px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xw{grid-column:1/3;grid-row:3}
+.xc .act{grid-column:3;grid-row:2/4;justify-self:end;align-self:end;min-height:34px;border-radius:10px;background:#F4F6FF}.xc .act.did{background:var(--okb)}
 .fx{position:absolute;left:14px;right:12px;top:46px;display:flex;align-items:center;gap:8px;font-size:13px}.fx .why{flex:1;color:var(--mut)}.fx b{color:var(--fg)}
 .act{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--p);color:var(--p);font-weight:700;font-size:13px;background:#fff;position:relative}.act::after{content:"";position:absolute;inset:-5px}.act.did{background:var(--okb);border-color:var(--okb);color:var(--ok)}
 .tri{position:absolute;left:0;right:0;top:0;height:94px;display:flex;background:#fff;z-index:2}.tri div{flex:1;text-align:center;padding-top:16px;border-bottom:5px solid}.tri b{display:block;font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.03em}
@@ -149,9 +182,14 @@ function mount(host,m){
         else{m.wv=m.wv===i?null:i;update(host,m);}return;}
       if(t.closest('.box')&&!m.end&&pGo){pGo();track('Tapped the screen to go faster');}});
     r.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('box')){e.preventDefault();if(!dm().end&&pGo)pGo();}});
-    update(host,m);requestAnimationFrame(()=>requestAnimationFrame(()=>{sf.classList.remove('snap');pan(host);}));return;}
+    update(host,m);requestAnimationFrame(()=>requestAnimationFrame(()=>{sf.classList.remove('snap');pan(host);trim(host);}));return;}
   update(host,m);}
-function update(host,m){if(host._rp)return;const v=host.dataset.v!=null?+host.dataset.v:null,[at,fin,view]=frame(m,v);show(host.shadowRoot,m.goal,at,fin,view);pan(host);}
+function update(host,m){if(host._rp)return;const v=host.dataset.v!=null?+host.dataset.v:null,[at,fin,view]=frame(m,v);show(host.shadowRoot,m.goal,at,fin,view);pan(host);trim(host);}
+/* an opened finished row in the accordion is only as tall as what it shows, with no empty space below */
+function trim(host){const r=host.shadowRoot,sf=r&&r.querySelector('.sf'),bx=r&&r.querySelector('.box');if(!sf||!bx)return;
+  if(host.dataset.crop!=null||!host.closest('.dmacc')||host.closest('.acc.run')){bx.style.height='';return;}
+  let b=0;for(const e of sf.children){if(e.classList.contains('h')||e.matches('#rec.fin'))continue;b=Math.max(b,e.offsetTop+e.offsetHeight);}
+  bx.style.height=b?`calc(${Math.min(470,b+6)}px*var(--k,1))`:'';}
 return {W,mount,update,frame};
 })();
 
@@ -189,13 +227,14 @@ dmRun=async goal=>{if(!isPhone()||!WFX.W[goal])return dmRunWF(goal);
 /* ---------- desktop: the accordion stays, with the new content ----------
    Rows: the stage boxes and names (no numbers); the running row says the short line of the new screen.
    Beside the chat, the panel shows the new screen instead of the old cards. An opened row shows its stage on the same screen. */
-const wfOn=()=>{const m=dm();return !!m&&!!WFX.W[m.goal]&&m.wat!=null;};
+const wfOn=()=>{const m=dm();return !!m&&!!WFX.W[m.goal]&&(m.wat!=null||m.end);};   // a finished example (also one brought back after a reload) always uses the new screens
 const wfStage=()=>{const m=dm();if(!wfOn()||m.end)return stageAt();const w=WFX.W[m.goal];return w.s[Math.min(m.wat,w.s.length-1)][2];};
 const accStateWF=accState;
 accState=si=>{if(!wfOn())return accStateWF(si);const m=dm(),cur=wfStage();return m.end||si<cur?'done':si===cur?'run':'wait';};
 const NX={bills:['Reads the bill from the email','Finds the supplier, bill number and items','Checks GST and the total','Writes the purchase entry'],
   bank:['Reads the statement','Lists each transaction','Matches them with your books','Shows what needs your look','Sums it up'],
-  sales:['Reads what you asked for','Finds the customer and items','Works out GST','Makes the invoice','Saves it for you to check']};
+  sales:['Reads what you asked for','Finds the customer and items','Works out GST','Makes the invoice','Saves it for you to check'],
+  gst:['Gets GSTR-2B','Opens your books','Matches each bill','Shows what doesn’t match','Sums it up']};
 const stageCardsWF=stageCards;
 stageCards=()=>{if(!wfOn())return stageCardsWF();
   const m=dm(),d=DMX();

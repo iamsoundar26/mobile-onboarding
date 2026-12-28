@@ -9,7 +9,7 @@ if(!ICONS['clock'])ICONS['clock']='<circle cx="12" cy="12" r="10"/><path d="M12 
 const PQ='Where is your Tally?';
 const PWHERE=[['other','Office or home computer','monitor'],['cloud','On the cloud','cloud'],['ca','My accountant has it','user-plus']];
 const PLINK='aiaccountant.com/connect/7KQ-2MD';           // prototype link, like the code shown on a computer
-const PRES={bills:'See the full entry',bank:'See every match',sales:'See the invoice'};
+const PRES={bills:'See the full entry',bank:'See every match',sales:'See the invoice',gst:'See each match'};
 const PSLOT=[['morning','Morning'],['afternoon','Afternoon'],['evening','Evening']];
 
 /* ---------- 1 + 2: the Tally question and the result card, inside the chat turns ---------- */
@@ -212,7 +212,7 @@ let pRestored=false;
 function pRestore(){if(pRestored||!isPhone()||FAST||Q.has('test'))return;const m=dm();if(!m||m.phase!=='pick'||!S.chatSetup)return;pRestored=true;
   let s;try{s=JSON.parse(localStorage.getItem(PKEY)||'null');}catch(e){}if(!s||!DEMOS[s.goal])return;
   const d=DEMOS[s.goal],ph=s.phase==='run'?'value':s.phase;     // an example cut off halfway comes back finished
-  Object.assign(m,{goal:s.goal,phase:['value','tally','end'].includes(ph)?ph:'value',where:s.where||'',at:d.steps.length,end:true,open:{},seen:{},view:false,ln:s.ln,cl:s.cl,pok:!!s.pok,skipped:!!s.skipped,rem:s.rem,cas:s.cas,back:true});
+  Object.assign(m,{goal:s.goal,phase:['value','tally','end'].includes(ph)?ph:'value',where:s.where||'',at:d.steps.length,end:true,open:{},seen:{},view:false,ln:s.ln,cl:s.cl,pok:!!s.pok,skipped:!!s.skipped,rem:s.rem,cas:s.cas,back:true,wat:typeof WFX!=='undefined'&&WFX.W[s.goal]?WFX.W[s.goal].s.length:null,wj:null,wv:null});
   pev('returned',{example:s.goal,phase:m.phase});setTimeout(()=>{render();toEnd();},0);}
 
 /* ---------- 14 + 19 + the rest, on every draw ---------- */
