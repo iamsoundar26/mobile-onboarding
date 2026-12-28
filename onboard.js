@@ -1,7 +1,7 @@
 /* Version 10: log in, sign up, and the two questions that start the chat (chat.js shows them).
    They are answered with one click or in the user's own words, and can be changed later.
    Then the same chat carries on with the connector, Tally, the sync and the first bill. */
-const PHONE=new URLSearchParams(location.search).has('phone');   // inside mobile.html: no prototype bar, always starts new
+const PHONE=new URLSearchParams(location.search).has('phone')||innerWidth<=600;   // a real phone, or the framed page   // inside mobile.html: no prototype bar, always starts new
 const SAVE='zane.onboarding.11'+(PHONE?'.phone':'');if(PHONE){try{localStorage.removeItem(SAVE);}catch(e){}document.getElementById('bar').hidden=true;}
 const newOb=()=>({step:0,name:'',first:'',last:'',email:'',pw:'',terms:false,show:false,sso:'',err:{},biz:'',goal:'',where:'',sent:false,ca:'',mode:'auto',qa:[],busy:false,done:false});
 const bizName=()=>S.connected?'Inter Test':S.ob&&S.ob.biz||'My company';   // a guess from the email until Tally tells us

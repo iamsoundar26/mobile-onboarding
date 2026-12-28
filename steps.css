@@ -27,7 +27,7 @@
 .bat{width:26px;height:12px;border:1.5px solid rgba(0,0,0,.45);border-radius:4px;padding:1.5px;position:relative;display:inline-block}.bat::after{content:"";position:absolute;right:-4px;top:3.5px;width:2px;height:4px;border-radius:0 1px 1px 0;background:rgba(0,0,0,.45)}.bat i{display:block;height:100%;width:80%;background:#000;border-radius:1.5px}
 .dhome{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#000;z-index:3;pointer-events:none}
 .inphone *{scrollbar-width:none}.inphone ::-webkit-scrollbar{display:none}
-html.inphone #ai #ask{padding-bottom:30px!important}
+html.inphone #ai #ask{padding-bottom:max(16px,calc(env(safe-area-inset-bottom) + 8px))!important}   /* clear of the home line on an iPhone */
 /* the switch sits bottom left: the "showing you an example" bar starts after it */
 body:has(#vtog) #ai #dmbar{padding-left:184px}
 @media(max-width:600px){body:has(#vtog) #ai #dmbar{padding-left:0}}

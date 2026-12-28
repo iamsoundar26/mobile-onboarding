@@ -106,7 +106,7 @@ table{width:100%;border-collapse:collapse}.doc th{background:#F2F3F7;font-weight
 #rec.fin{opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
 .sx{position:absolute;left:0;right:0;top:0;z-index:3;background:#fff;border:1px solid var(--inp);border-radius:10px;overflow:hidden}
 .tz{display:flex;height:84px}.tz>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-bottom:5px solid}
-.tz b{font-size:28px;font-weight:800;line-height:32px;letter-spacing:-.03em}.tz span{font-size:13px;line-height:18px;font-weight:600}
+.tz b{font-size:24px;font-weight:800;line-height:30px;letter-spacing:-.02em}.tz span{font-size:13px;line-height:18px;font-weight:600}
 .tz u{text-decoration:none}.tz .ok{color:var(--ok);border-color:#1E9A2E}.tz .am{color:var(--am);border-color:#D9A21B}.tz .bad{color:var(--bad);border-color:#E0243A}
 .xc{display:grid;grid-template-columns:1fr auto 76px;grid-template-rows:26px 34px;column-gap:8px;row-gap:9px;align-items:center;padding:11px 12px 12px 14px}.xc+.xc{border-top:1px solid var(--line)}
 .xc.two,.xh{grid-template-columns:1fr 60px 64px}
@@ -189,10 +189,11 @@ function mount(host,m){
     update(host,m);requestAnimationFrame(()=>requestAnimationFrame(()=>{sf.classList.remove('snap');pan(host);trim(host);}));return;}
   update(host,m);}
 function update(host,m){if(host._rp)return;const v=host.dataset.v!=null?+host.dataset.v:null,[at,fin,view]=frame(m,v);show(host.shadowRoot,m.goal,at,fin,view);pan(host);trim(host);}
-/* an opened finished row in the accordion is only as tall as what it shows, with no empty space below */
+/* on a phone the screen keeps one height while the example plays, then fits what it shows, so there is no gap above the next message.
+   An opened finished row in the accordion is also only as tall as what it shows, with no empty space below */
 function trim(host){const r=host.shadowRoot,sf=r&&r.querySelector('.sf'),bx=r&&r.querySelector('.box');if(!sf||!bx)return;
-  if(host.dataset.crop!=null||!host.closest('.dmacc')||host.closest('.acc.run')){bx.style.height='';return;}
-  let b=0;for(const e of sf.children){if(e.classList.contains('h')||e.matches('#rec.fin'))continue;b=Math.max(b,e.offsetTop+e.offsetHeight);}
+  const m=dm(),player=host.dataset.bare==null;if(host.dataset.crop!=null||(player?!(m&&m.end):!host.closest('.dmacc')||host.closest('.acc.run'))){bx.style.height='';return;}
+  let b=0;for(const e of sf.children){if(e.classList.contains('h')||e.matches('#rec.fin'))continue;b=Math.max(b,e.classList.contains('sm')?e.offsetHeight*.32:e.offsetTop+e.offsetHeight);}   // .sm: the bill, shrunk to the top
   bx.style.height=b?`calc(${Math.min(470,b+6)}px*var(--k,1))`:'';}
 return {W,mount,update,frame};
 })();
@@ -208,8 +209,27 @@ demoTurns=()=>{const L=demoTurnsWF();const m=dm();if(!isPhone()||WFV1||!m||!m.go
     return [k,h,c];});};
 const drawAIWF=drawAI;
 drawAI=()=>{drawAIWF();const m=dm();if(!m||!m.goal)return;document.querySelectorAll('.wfp').forEach(h=>WFX.mount(h,m));};
+const drawAIHold=drawAI;drawAI=()=>{drawAIHold();wfHold();};
 function wfTop(){requestAnimationFrame(()=>{if(svHold)return;const t=$('#thread'),n=t&&t.querySelector('[data-k="dm-ack"]');if(!n)return;
-  const hd=AI.querySelector('header').offsetHeight;t.scrollTo({top:n.offsetTop+$('#tin').offsetTop-hd-8,behavior:calm()?'auto':'smooth'});});}
+  wfHold();const p=n.querySelector('.wfp');if(p&&p._go!=null)return;
+  t.scrollTo({top:wfStart(n),behavior:calm()?'auto':'smooth'});});}
+const wfStart=n=>Math.max(0,n.offsetTop+$('#tin').offsetTop-AI.querySelector('header').offsetHeight-8);
+/* while an example plays, the page can't be scrolled. On a short phone, where the screen doesn't quite fit, the page starts at the
+   screen's heading and moves by itself to the part that is changing. Only a very short window (a phone on its side) may still be scrolled. */
+function wfHold(){const t=$('#thread'),tin=$('#tin');if(!t||!tin)return;const m=dm(),h=t.querySelector('.wfp'),n=h&&h.closest('[data-k="dm-ack"]'),bx=h&&h.shadowRoot&&h.shadowRoot.querySelector('.box');
+  if(WFV1||!isPhone()||!m||m.phase!=='run'||!n||!bx){if(tin.dataset.pad){t.classList.remove('held');tin.style.paddingBottom=tin.style.minHeight='';delete tin.dataset.pad;}return;}
+  const H=t.clientHeight,y0=t.getBoundingClientRect().top-t.scrollTop,of=e=>e.getBoundingClientRect().bottom-y0,top=wfStart(n),end=of(bx)+24-H;   // 24: clear of the fade at the bottom
+  const fits=of(bx)<=top+H,a=fits?top:Math.min(end,h.getBoundingClientRect().top-y0-AI.querySelector('header').offsetHeight-8),b=fits?top:end,free=b-a>200;
+  tin.style.paddingBottom='0px';tin.style.minHeight=Math.ceil(b+H-tin.offsetTop)+'px';tin.dataset.pad='1';   // just enough page to stay at that place
+  t.classList.toggle('held',!free);
+  if(m.end&&fits&&t.scrollTop<top)t.scrollTop=top;               // the screen just got shorter: don't let the page slip
+  if(!fits&&!free){                                              // what is changing now: the lit parts, else the pieces that came last
+    const sf=bx.querySelector('.sf'),w=WFX.W[m.goal];let el=[...sf.querySelectorAll('[data-lit].on')],best=-1;
+    if(!el.length)for(const e of sf.querySelectorAll('[data-on]:not(.h)')){const x=e.dataset.on==='F'?w.fin:+e.dataset.on;if(x>best){best=x;el=[];}if(x===best)el.push(e);}
+    const low=Math.max(0,...el.map(of)),go=Math.round(low>a+H-24?b:a);
+    if(Math.abs(t.scrollTop-go)>1&&(h._go!==go||performance.now()-h._at>500)){h._go=go;h._at=performance.now();t.scrollTo({top:go,behavior:calm()?'auto':'smooth'});setTimeout(wfHold,560);}}   // look again: another scroll may have cut this one short
+  if(!h._hold){h._hold=new ResizeObserver(()=>requestAnimationFrame(wfHold));h._hold.observe(h);}}
+addEventListener('resize',()=>requestAnimationFrame(wfHold));
 
 /* the run on a phone: the steps of the screen, at their own pace; a tap goes faster, a box jumps */
 const dmRunWF=dmRun;
@@ -219,7 +239,7 @@ dmRun=async goal=>{if(!isPhone()||!WFX.W[goal])return dmRunWF(goal);
   track('Chose: '+d.label);pev('example_chosen',{example:goal});render();wfTop();
   await pWait(700);
   while(m.wat<w.s.length){if(!ok())return;const stg=wfStage();
-    if(WFV1)wfTick();else document.querySelectorAll('.wfp').forEach(h=>WFX.update(h,m));
+    if(WFV1)wfTick();else{document.querySelectorAll('.wfp').forEach(h=>WFX.update(h,m));wfHold();setTimeout(wfHold,620);}   // and once the pieces have slid into place
     await pWait(FAST?40:w.s[m.wat][0]);if(!ok())return;
     if(m.wj!=null){m.wat=m.wj;m.wj=null;}else m.wat++;
     if(WFV1&&m.wat<w.s.length&&wfStage()!==stg)render();}

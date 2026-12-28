@@ -22,7 +22,7 @@ let svHold=false;
 const svThread=()=>$('#thread');
 const svNear=t=>t.scrollHeight-t.scrollTop-t.clientHeight<60;
 let svDown=false;
-function svUp(){svHold=true;svDown=false;svJump();}
+function svUp(){const t=svThread();if(t&&t.classList.contains('held'))return;svHold=true;svDown=false;svJump();}
 function svDn(){svDown=true;}
 addEventListener('wheel',e=>{if(!(e.target.closest&&e.target.closest('#thread')))return;if(e.deltaY<0)svUp();else if(e.deltaY>0)svDn();},{passive:true});
 let svY=0;addEventListener('touchstart',e=>{svY=e.touches[0].clientY;},{passive:true});
@@ -37,8 +37,9 @@ const secInView1=secInView;secInView=()=>{svHold=true;secInView1();};   // the u
 
 /* ---------- 3. V1 / V2 switch: both are the phone, in a phone frame ----------
    V1: the example as an accordion (one row per stage, the open row shows its screen). V2: the example as one small screen with a row of boxes.
-   ?view=desk shows the desktop page without the frame. */
-(()=>{if(PHONE||FAST||Q.get('view')==='desk')return;const K='zane.view.13';
+   28 Dec: off. The link opens the prototype itself: the phone version on a phone, the computer version on a computer.
+   ?view=phone still shows the frame on a computer, for a presentation. */
+(()=>{if(PHONE||FAST||Q.get('view')!=='phone')return;const K='zane.view.13';
   const tg=document.createElement('div');tg.id='vtog';tg.setAttribute('role','group');tg.setAttribute('aria-label','Show the design');
   tg.innerHTML=`<button type="button" data-view="v1" aria-pressed="false">${ic('smartphone',14)}V1</button><button type="button" data-view="v2" aria-pressed="false">${ic('smartphone',14)}V2</button>`;   // v13: V2 only, so the switch is not shown
   const NOTE={v1:['V1 · Steps as a list','Each step of the example is one row. The open row shows that step on a small screen. Done rows fold to one line.','Tap the open row to go faster. Tap a done row to see it again.'],

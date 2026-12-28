@@ -84,3 +84,11 @@
 @keyframes paok{0%,72%{opacity:0;transform:scale(.6)}80%,100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.pinst .pa-fly,.pinst .pa-link0,.pinst .pa-dl,.pinst .pa-bar,.pinst .pa-ok{animation:none}
   .pinst .pa-fly,.pinst .pa-dl,.pinst .pa-link0{opacity:0}.pinst .pa-bar{transform:none}.pinst .pa-ok{opacity:1}}
+/* 28 Dec: the page doesn't scroll while an example plays (wfHold in wf.js) */
+@media(max-width:600px){#thread.held{overflow:hidden;touch-action:none}}
+/* 28 Dec: on a real phone */
+@media(max-width:600px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#fff}
+  body{height:100dvh;background:#fff;overscroll-behavior:none}          /* follows the browser's address bar as it comes and goes */
+  #w-web input:not([type=checkbox]):not([type=radio]),#ai input:not([type=checkbox]):not([type=radio]),#ai textarea,#helpd input,select{font-size:16px!important}   /* smaller than 16px makes iPhones zoom in on tap */
+}
