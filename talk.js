@@ -85,7 +85,3 @@ const helpRowTalk=helpRow;
 helpRow=()=>{helpRowTalk();const r=$('#helprow');if(!r||!isPhone())return;
   if(!r.querySelector('.htalk')){r.querySelector('.hx span').textContent='Examples';r.insertAdjacentHTML('beforeend',`<button type="button" class="htalk ptalk" data-a="pTalk"><span class="obface" aria-hidden="true">${palSVG()}</span><span>Talk<i> to Zane</i></span></button>`);r.classList.add('h3');}
   const m=dm(),b=r.querySelector('.htalk'),off=!!m&&m.phase==='run';b.hidden=off;r.classList.toggle('h3',!off);};
-
-/* the first screen says what is recorded */
-const demoTurnsNote=demoTurns;
-demoTurns=()=>{const L=demoTurnsNote(),m=dm();if(!isPhone()||!m||m.phase!=='pick')return L;return L.map(([k,h,c])=>[k,k==='dm0'?h+'<p class="mut sm">We record which steps you use, to improve this page. No names or contact details.</p>':h,c]);};
