@@ -22,7 +22,7 @@ let svHold=false;
 const svThread=()=>$('#thread');
 const svNear=t=>t.scrollHeight-t.scrollTop-t.clientHeight<60;
 let svDown=false;
-function svUp(){const t=svThread();if(t&&t.classList.contains('held'))return;svHold=true;svDown=false;svJump();}
+function svUp(){svHold=true;svDown=false;svJump();}
 function svDn(){svDown=true;}
 addEventListener('wheel',e=>{if(!(e.target.closest&&e.target.closest('#thread')))return;if(e.deltaY<0)svUp();else if(e.deltaY>0)svDn();},{passive:true});
 let svY=0;addEventListener('touchstart',e=>{svY=e.touches[0].clientY;},{passive:true});
@@ -58,3 +58,8 @@ const secInView1=secInView;secInView=()=>{svHold=true;secInView1();};   // the u
   tg.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!==cur||b&&!$('#pview'))set(b.dataset.view);});
   let v=Q.get('view');if(v!=='v1'&&v!=='v2')try{v=sessionStorage.getItem(K);}catch(e){}set('v2');})();
 if(PHONE)document.documentElement.classList.add('inphone');
+/* 28 Dec: on a computer the prototype keeps the phone's width: the same page in a plain column, no drawn phone. ?view=desk opens the computer version. */
+(()=>{if(PHONE||FAST||Q.has('view')||Q.has('controls'))return;
+  const p=document.createElement('div');p.id='pcol';p.innerHTML='<iframe title="AI Accountant" src="index.html?phone"></iframe>';for(const e of document.body.children)e.inert=true;document.body.append(p);   // the page behind is never reached by Tab or a screen reader
+  const f=p.firstChild;p.addEventListener('wheel',e=>{const t=f.contentDocument&&f.contentDocument.getElementById('thread');if(t){t.dispatchEvent(new f.contentWindow.WheelEvent('wheel',{deltaY:e.deltaY,bubbles:true}));t.scrollBy(0,e.deltaY);}},{passive:true});   // the wheel works beside the column too
+  f.addEventListener('load',()=>f.focus());})();

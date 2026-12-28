@@ -124,7 +124,7 @@ dmRun=async goal=>{if(!isPhone())return dmRunP1(goal);
   for(let i=0;i<d.steps.length;i++){if(!ok())return;const b=pRunTop();m.at=i;render();pKeep(b);await pWait(i===0?1100:i===d.steps.length-1?900:1250);}
   if(!ok())return;m.at=d.steps.length;m.end=true;Pal.react('happy',1800);track('Watched the demo');pev('example_finished',{example:goal});render();
   await wait(600);if(!ok())return;m.phase='value';render();toEnd();
-  await pWait(2200);if(!ok())return;m.phase='tally';track('Asked where Tally is');render();toEnd();   // 24 Dec (later): the question follows by itself again
+  await pWait(2200);if(!ok()||m.phase!=='value')return;m.phase='tally';track('Asked where Tally is');render();toEnd();   // 24 Dec (later): the question follows by itself again
 };
 
 /* ---------- 9. Skip: a short message, then the question ---------- */
@@ -204,12 +204,13 @@ function pTitle(){if(!isPhone()||!S.chatSetup)return;const m=dm();if(!m||S.page=
   const want=t+' · AI Accountant';if(document.title!==want)document.title=want;}
 
 /* ---------- 23. keep the place, so a returning person carries on ---------- */
-const PKEY='aia.phone.v13';
+const PKEY='aia.phone.v13',PSTAY=false;   // 28 Dec: off, so every refresh starts at the first screen and "Welcome back" never shows. true = remember the place again
 let pNoSave=false;
 function pSave(){if(pNoSave||!isPhone()||FAST||Q.has('test'))return;const m=dm();if(!m||!m.goal){return;}
-  try{localStorage.setItem(PKEY,JSON.stringify({goal:m.goal,phase:m.phase,where:m.where,ln:m.ln,cl:m.cl,pok:m.pok,skipped:m.skipped,rem:m.rem,cas:m.cas,ts:Date.now()}));}catch(e){}}
+  if(PSTAY)try{localStorage.setItem(PKEY,JSON.stringify({goal:m.goal,phase:m.phase,where:m.where,ln:m.ln,cl:m.cl,pok:m.pok,skipped:m.skipped,rem:m.rem,cas:m.cas,ts:Date.now()}));}catch(e){}}
 let pRestored=false;
 function pRestore(){if(pRestored||!isPhone()||FAST||Q.has('test'))return;const m=dm();if(!m||m.phase!=='pick'||!S.chatSetup)return;pRestored=true;
+  if(!PSTAY){try{localStorage.removeItem(PKEY);}catch(e){}return;}
   let s;try{s=JSON.parse(localStorage.getItem(PKEY)||'null');}catch(e){}if(!s||!DEMOS[s.goal])return;
   const d=DEMOS[s.goal],ph=s.phase==='run'?'value':s.phase;     // an example cut off halfway comes back finished
   Object.assign(m,{goal:s.goal,phase:['value','tally','end'].includes(ph)?ph:'value',where:s.where||'',at:d.steps.length,end:true,open:{},seen:{},view:false,ln:s.ln,cl:s.cl,pok:!!s.pok,skipped:!!s.skipped,rem:s.rem,cas:s.cas,back:true,wat:typeof WFX!=='undefined'&&WFX.W[s.goal]?WFX.W[s.goal].s.length:null,wj:null,wv:null});
