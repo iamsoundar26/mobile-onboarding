@@ -141,7 +141,7 @@ function mount(host,m){
     <p class="ti cap" aria-live="polite"></p>
     <p class="ft"><span></span><button type="button" class="again" hidden>Watch again</button></p>`;
     const sf=r.querySelector('.sf');sf.classList.add('snap');sf.querySelectorAll('[data-on]').forEach(e=>e.classList.add('h'));
-    const fit=()=>{const top=host.getBoundingClientRect().top,room=innerHeight-Math.max(0,top)-24,k=bare?Math.min(host.closest('.dmacc')?1:1.3,host.clientWidth/350,Math.max(.6,room/(host.dataset.crop!=null?CROP:470))):Math.min(1.15,host.clientWidth/350);const v=k.toFixed(3);if(k>0&&host.style.getPropertyValue('--k')!==v){host.style.setProperty('--k',v);pan(host);}};new ResizeObserver(()=>requestAnimationFrame(fit)).observe(host);fit();
+    const fit=()=>{const top=host.getBoundingClientRect().top,room=innerHeight-Math.max(0,top)-24,acc=host.closest('.dmacc'),k=bare?Math.min(acc?1:1.3,host.clientWidth/350,acc&&host.dataset.crop==null?9:Math.max(.6,room/(host.dataset.crop!=null?CROP:470))):Math.min(1.15,host.clientWidth/350);const v=k.toFixed(3);if(k>0&&host.style.getPropertyValue('--k')!==v){host.style.setProperty('--k',v);pan(host);}};new ResizeObserver(()=>requestAnimationFrame(fit)).observe(host);fit();
     r.addEventListener('click',e=>{const t=e.target,a=t.closest('.act'),b=t.closest('.rail button'),m=dm();if(!m)return;
       if(t.closest('.again')){replay(host);return;}
       if(b&&host._rp){host._rp=0;}
@@ -205,7 +205,7 @@ stageCards=()=>{if(!wfOn())return stageCardsWF();
     const sum=st==='done'?SUMS[m.goal][si]:'';
     return `<li class="acc ${st} ${mood} ${open?'open':''}"><button class="acch" ${st==='wait'?'disabled':`data-a="dmOpen" data-v="${si}"`} aria-expanded="${open}">
       <span class="accbox">${st==='done'?ic(mood==='warn'?'minus':'check',14):''}</span><span class="acct"><b>${esc(s)}<span class="sr">, ${st==='done'?(mood==='warn'?'done, needs a look':'done'):st==='run'?'in progress':'not started'}</span></b>${st==='run'?'<small class="wfnow"></small>':sum&&!open?`<small>${esc(sum)}</small>`:st==='wait'&&isPhone()&&NX[m.goal]?`<small class="nx">${esc(NX[m.goal][si]||'')}</small>`:''}</span>${st!=='wait'?ic('chevron-down',16,'accchev'):''}</button>
-      ${open?`<div class="accb dmprev"><div class="wfp" data-g="${m.goal}" data-bare${isPhone()&&WFV1?' data-crop':''} data-v="${si}"></div></div>`:''}</li>`;}).join('')}</ol>`;};
+      ${open?`<div class="accb dmprev"><div class="wfp" data-g="${m.goal}" data-bare${isPhone()&&WFV1&&st==='run'?' data-crop':''} data-v="${si}"></div></div>`:''}</li>`;}).join('')}</ol>`;};
 const panelHTMLWF=panelHTML;
 panelHTML=over=>{if(!wfOn())return panelHTMLWF(over);const m=dm(),d=DMX();
   return `<div class="dmhead"><div><b>${d.label}</b><span class="dmsample">Example only</span>${over?`<button class="dmx" data-a="dmClose" aria-label="Close">${ic('x',18)}</button>`:''}</div></div>
