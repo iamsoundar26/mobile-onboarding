@@ -204,7 +204,7 @@ function pTitle(){if(!isPhone()||!S.chatSetup)return;const m=dm();if(!m||S.page=
   const want=t+' · AI Accountant';if(document.title!==want)document.title=want;}
 
 /* ---------- 23. keep the place, so a returning person carries on ---------- */
-const PKEY='aia.phone.v1';
+const PKEY='aia.phone.v13';
 let pNoSave=false;
 function pSave(){if(pNoSave||!isPhone()||FAST||Q.has('test'))return;const m=dm();if(!m||!m.goal){return;}
   try{localStorage.setItem(PKEY,JSON.stringify({goal:m.goal,phase:m.phase,where:m.where,ln:m.ln,cl:m.cl,pok:m.pok,skipped:m.skipped,rem:m.rem,cas:m.cas,ts:Date.now()}));}catch(e){}}

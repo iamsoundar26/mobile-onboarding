@@ -38,11 +38,11 @@ const secInView1=secInView;secInView=()=>{svHold=true;secInView1();};   // the u
 /* ---------- 3. V1 / V2 switch: both are the phone, in a phone frame ----------
    V1: the example as an accordion (one row per stage, the open row shows its screen). V2: the example as one small screen with a row of boxes.
    ?view=desk shows the desktop page without the frame. */
-(()=>{if(PHONE||FAST||Q.get('view')==='desk')return;const K='zane.view.12';
+(()=>{if(PHONE||FAST||Q.get('view')==='desk')return;const K='zane.view.13';
   const tg=document.createElement('div');tg.id='vtog';tg.setAttribute('role','group');tg.setAttribute('aria-label','Show the design');
-  tg.innerHTML=`<button type="button" data-view="v1" aria-pressed="false">${ic('smartphone',14)}V1</button><button type="button" data-view="v2" aria-pressed="false">${ic('smartphone',14)}V2</button>`;document.body.append(tg);
+  tg.innerHTML=`<button type="button" data-view="v1" aria-pressed="false">${ic('smartphone',14)}V1</button><button type="button" data-view="v2" aria-pressed="false">${ic('smartphone',14)}V2</button>`;   // v13: V2 only, so the switch is not shown
   const NOTE={v1:['V1 · Steps as a list','Each step of the example is one row. The open row shows that step on a small screen. Done rows fold to one line.','Tap the open row to go faster. Tap a done row to see it again.'],
-              v2:['V2 · One small screen','The example plays on one small screen, with a row of boxes for the steps.','Tap the screen to go faster. Tap a box to jump to that step, or to see it again after the end.']};
+              v2:['Version 13 · Zane on a phone','The example plays on one small screen, with a row of boxes for the steps.','Tap the screen to go faster. Tap a box to jump to that step, or to see it again after the end.']};
   const src=v=>'index.html?phone'+(v==='v1'?'&v=1':'')+(SIGNUP&&!FAST?'&signup':'');
   let cur='v1';
   const set=v=>{cur=v;tg.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));let p=$('#pview');
@@ -55,5 +55,5 @@ const secInView1=secInView;secInView=()=>{svHold=true;secInView1();};   // the u
     p.querySelector('iframe').src=src(v);p.hidden=false;
     try{sessionStorage.setItem(K,v);}catch(e){}};
   tg.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&b.dataset.view!==cur||b&&!$('#pview'))set(b.dataset.view);});
-  let v=Q.get('view');if(v!=='v1'&&v!=='v2')try{v=sessionStorage.getItem(K);}catch(e){}set(v==='v2'?'v2':'v1');})();
+  let v=Q.get('view');if(v!=='v1'&&v!=='v2')try{v=sessionStorage.getItem(K);}catch(e){}set('v2');})();
 if(PHONE)document.documentElement.classList.add('inphone');
