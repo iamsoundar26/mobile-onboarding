@@ -25,15 +25,15 @@ const STMT=[['03 Nov','NEFT CR CITY ELECTRICALS INV-1041',48200,'City Electrical
 const SALE={c:'Sample Retail Pvt Ltd',g:'33AAACS0000S1ZM',at:'Chennai, Tamil Nadu',item:'Steel storage rack',hsn:'9403',q:50,r:2400,no:'SI/2026/0042'};
 
 const DEMOS={
- bills:{label:'Purchase bill',icon:'file-text',out:'A PDF bill becomes a Tally entry, with the GST checked',me:'Record purchase bills',
+ bills:{label:'Purchase bill',icon:'file-text',out:'A handwritten bill becomes a Tally entry, with the GST checked',me:'Record purchase bills',
   ack:'Here’s how I record a purchase bill. This one is a made-up example. Just watch, you don’t need to do anything.',
   stages:['The bill','Details','Checks','Tally entry'],
-  steps:[['Getting the bill','It came as a PDF in an email',0],['Reading the bill','Model Traders, 1 page',0],
+  steps:[['Getting the bill','It came as a photo in an email',0],['Reading the bill','Model Traders, 1 page',0],
    ['Finding the supplier','Model Traders, with their GST number',1],['Finding the bill number and date','MT/2026/1187, 12 Oct 2026',1],['Finding what was bought','2 items, ₹16,000 before GST',1],
    ['Checking the GST','Same state, so CGST 9% + SGST 9%',2],['Checking the total and GST number','Everything adds up to ₹18,880',2],
    ['Writing the Tally entry','A purchase entry',3],['Choosing the accounts','Packing Materials, GST, and Model Traders',3],['Checking both sides match','₹18,880 on each side',3],['Entry ready','Waiting for your OK',3]],
   res:['Tally entry for Model Traders','₹18,880 · example · see the full entry'],
-  value:['This example bill is now a Tally entry',['I read the supplier, bill number, items and GST from the PDF','I checked the total and the supplier’s GST number','I wrote the purchase entry, ready for Tally'],'With your own bills, you only check my work and say OK. Nothing goes into Tally without your OK.']},
+  value:['This example bill is now a Tally entry',['I read the supplier, bill number, items and GST from the handwritten bill','I checked the total and the supplier’s GST number','I wrote the purchase entry, ready for Tally'],'With your own bills, you only check my work and say OK. Nothing goes into Tally without your OK.']},
  bank:{label:'Bank statement',icon:'landmark',out:'Every bank line matched with your books',me:'Match my bank statement',
   ack:'Here’s how I match a bank statement with your books. This one is a made-up example. Just watch, you don’t need to do anything.',
   stages:['Statement','Transactions','Matching','Needs a look','Summary'],
@@ -75,7 +75,7 @@ function blocks(goal,n,run){                             // n: steps finished; r
   const tick=(t,at)=>`<li class="y${nw(n,at)}">${ic('check',16)}<span>${t}</span></li>`;
   if(goal==='bills'){
     const sub=BILL.items.reduce((t,[,,q,r])=>t+q*r,0),tax=sub*.09;
-    B.push([0,`<div class="dmmail${nw(n,1)}">${ic('mail-open',16)}<span><b>New bill from Model Traders</b><small>Bill MT-2026-1187.pdf · Sample</small></span></div>
+    B.push([0,`<div class="dmmail${nw(n,1)}">${ic('mail-open',16)}<span><b>New bill from Model Traders</b><small>Photo of a handwritten bill.jpg · Sample</small></span></div>
      <div class="dmdoc${run===1?' scan':''}"><i class="sl"></i><div class="dh"><div><b class="${lit(n>2)}">${BILL.v}</b><small>${BILL.a}</small><small class="${lit(n>2)}">GSTIN ${BILL.g}</small></div><div class="r"><b>TAX INVOICE</b><small class="${lit(n>3)}">No. ${BILL.no}</small><small class="${lit(n>3)}">${BILL.d}</small></div></div>
      <table class="${lit(n>4)}"><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr>${BILL.items.map(([d,,q,r])=>`<tr><td>${d}</td><td>${q}</td><td>${n2(r)}</td><td>${n2(q*r)}</td></tr>`).join('')}</table>
      <dl class="dsum"><div><dt>Taxable value</dt><dd>${n2(sub)}</dd></div><div class="${lit(n>5)}"><dt>CGST 9% + SGST 9%</dt><dd>${n2(2*tax)}</dd></div><div class="${lit(n>6)}"><dt><b>Total</b></dt><dd><b>${n2(sub+2*tax)}</b></dd></div></dl></div>`]);
@@ -120,7 +120,7 @@ function panelHTML(over){                                     // computer: the w
    spinner while it runs), "1. The bill" and one short summary. Only the running stage is open, and it shows the work itself
    (the bill, the checks, the entry), not a list of sub-steps. When it is done it folds and the next one opens.
    On a computer the work shows in the panel beside the chat while it runs, so there the rows stay folded. Any done row opens again. */
-const SUMS={bills:['PDF from an email, 1 page','Model Traders, MT/2026/1187, 2 items','Right GST, total adds up to ₹18,880','Purchase entry, ₹18,880 on each side'],
+const SUMS={bills:['Photo of a handwritten bill, 1 page','Model Traders, MT/2026/1187, 2 items','Right GST, total adds up to ₹18,880','Purchase entry, ₹18,880 on each side'],
   bank:['Sample Bank, 1 to 15 Nov 2026','8 transactions','4 sure and 2 likely matches','2 not in the books','4 matched, 2 to confirm, 2 to look at'],
   sales:['Customer, item, quantity, price and place','Sample Retail, 50 steel racks','IGST 18%, ₹21,600','SI/2026/0042, ₹1,41,600','Saved, not sent'],
   gst:['GST credit, Oct 2026','6 bills in the books','3 bills match','3 don’t match','₹6,210 matched, ₹2,880 waiting, 2 to fix']};
