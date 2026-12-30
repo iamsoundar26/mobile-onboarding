@@ -1,0 +1,115 @@
+/* Version 10: version 9's layout with the product's own colours, font and corners (aiaccountant-app-main).
+   Brand blue (--p, #3146B0 as in the product) is for actions. Zane is the lighter blue (--guide) with a white outline, so the pointer still stands out.
+   Type, from the app's typography.tsx: 24 page title, 20 the question being asked and main amounts, 16 section, 14 everything
+   you read or click, 12 support text, 10 tiny badges. 600 = titles, 500 = controls and labels, 400 = text. Nothing in between.
+   The connector, installer and Tally windows keep their real look: see the token reset below. */
+:root{--p:#3146B0;--ph:#2B3D99;--pa:#24337F;--fg:#1F1F1F;--mut:#707070;--line:#F0F0F0;--inp:#BAC3F4;--acc:#F5F6FF;--sec:#E2E5FB;--section:#FBFBFE;--panel:#E5E7F2;--ok:#03A000;--okbg:#EFFFEF;--bad:#FD1717;--badbg:#FEF2F2;--canvas:#F3F3F4;--rb:6px;--done:#67B587;--doing:#D9A02B;--todo:#8A8A90;--lift:0 1px 2px #1010120d;--orb:conic-gradient(from 20deg,#2A3FB0,#8FA2FF 12%,#DCE3FF 20%,#4A63E7 32%,#22348F 44%,#7C92FF 56%,#EEF1FF 64%,#4A63E7 78%,#1C2C82 88%,#2A3FB0)}
+body,#w-web{font-family:"Open Sans",-apple-system,"Segoe UI",sans-serif}
+body{font-size:14px;-webkit-font-smoothing:antialiased}
+/* controls */
+.btn{border-radius:var(--rb);font-weight:500;height:36px;padding:0 14px}
+.btn:hover{background:var(--ph)}
+.btn:active:not(:disabled){background:var(--pa)}
+.btn.o{border-color:var(--inp);box-shadow:var(--lift)}
+#w-web input,#w-web select,#w-web textarea,#sheet input{border-color:var(--inp);border-radius:6px}
+#w-web input:focus,#w-web select:focus,#w-web textarea:focus{border-color:var(--p);box-shadow:0 0 0 1px var(--p)}
+.prog{height:6px;background:var(--sec)}
+.link{color:var(--fg);font-weight:500}
+/* shell */
+.side{width:204px;background:var(--section);padding:0 8px 8px;gap:1px;overflow:auto}
+.logo{font-size:14px;font-weight:600;letter-spacing:-.01em;gap:7px}
+.logo img{height:16px}
+.side .logo{height:48px;flex:none;padding:0 8px}
+.side>button{font-weight:500;color:#4B4B52;padding:7px 10px;border-radius:8px}
+.side>button:hover{background:var(--acc)}
+.side .on,.side>.on:hover{background:var(--sec);color:var(--fg)}
+.side .on .ic{color:var(--p)}
+.side em{background:var(--sec);color:var(--fg);border-radius:99px;padding:0 8px;font-weight:500}
+.side .on em{background:#fff}
+.side h6{font-size:12px;font-weight:500;color:var(--mut);padding:14px 10px 4px}
+.side>.inv{margin-top:auto;display:grid;gap:2px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:var(--lift);white-space:normal}
+.inv span{width:28px;height:28px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.inv b{font-size:12px;font-weight:600;color:var(--fg)}
+.inv small{font-size:12px;line-height:16px;font-weight:400;color:var(--mut)}
+.top{height:48px;background:#fff;color:var(--fg);border-bottom:1px solid var(--line);gap:8px}
+.top:not(.solo) .logo{display:none}
+.solo .logo{margin-right:12px}
+.guide{border:1px solid var(--line);border-radius:8px;color:var(--fg);height:30px;padding:0 10px;font-size:14px;font-weight:500;box-shadow:var(--lift)}
+.pt,.card h1{font-size:24px;line-height:32px;font-weight:600}
+/* get started */
+.two{gap:12px}
+.rows{margin-top:20px}
+.rows>div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows p{flex:1}
+.rows b{display:block;font-weight:500}
+.rows small{font-size:12px;color:var(--mut)}
+.rows .btn{height:32px;font-size:14px}
+.safe{background:none;margin-top:16px;align-items:flex-start;gap:8px}
+.safe .ic{margin-top:1px;color:var(--ok)}
+/* set up Tally */
+.setup{padding:32px 28px}
+.card{border:0;padding:0}
+.card h1{margin-bottom:4px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;border:0;overflow:visible;margin:18px 0 26px}
+.strip div,.strip .off{border:1px solid var(--line)!important;border-radius:99px;padding:5px 12px;background:#fff;color:var(--fg);letter-spacing:0;text-transform:none;font-weight:500;font-size:14px;gap:7px}
+.strip div span{color:var(--mut);font-weight:400}
+.strip i{background:var(--ok)}
+.strip .off i{background:#B4B4BB;animation:none}
+.st,.st.open{padding:15px 0;border:0;border-top:1px solid var(--line);border-radius:0;margin:0;box-shadow:none}
+.st:last-child{border-bottom:1px solid var(--line)}
+.st.open{padding:18px 0 22px}
+.st.open h3{font-weight:600}
+.stages .d span{background:var(--p);border-color:var(--p)}
+.stages span{border-color:var(--inp)}
+/* dialogs, downloads, messages */
+#sheet{background:#f4f4f5b8;backdrop-filter:blur(5px)}
+.dlg{border-radius:8px;border:1px solid var(--line);box-shadow:0 24px 60px #10101229}
+.dlg header{font-size:16px;letter-spacing:-.01em;padding-top:18px}
+.close{border-radius:8px}
+.hi h2{font-size:20px;line-height:28px}
+.dl{border-color:var(--line);border-radius:8px}
+#toast{left:auto;right:372px;transform:none;background:#101012;color:#fff;border:0;border-radius:8px;font-weight:500;font-size:14px;padding:12px 16px;box-shadow:0 10px 30px #10101240}
+/* dashboard */
+.desk{padding:28px 32px}
+/* Voucher Desk: open table under a full-width search */
+.desk{padding:28px 24px}
+/* upload and Sync to Tally */
+.dlg.up{width:min(600px,100%)}
+.dlg.up header{font-size:16px;line-height:24px;padding:22px 24px 0}
+.dlg.up .c{padding:18px 24px 24px;gap:16px}
+.drop{border:0;border-radius:8px;background:var(--acc);min-height:220px}
+.drop:hover{background:var(--sec);box-shadow:inset 0 0 0 1.5px #A9A9B2}
+.dlg.a2t{border-radius:8px}
+.res>span{box-shadow:0 0 0 6px var(--okbg)}
+/* bill review */
+.post{border-color:var(--inp);border-radius:6px}
+.del{border-color:#F3C6C2!important}
+.pg{border-radius:6px;overflow:hidden}
+.lt th{font-weight:500}
+.amt{border-radius:8px}
+/* Zane's bubble */
+.bub{border-radius:8px;font-weight:500}
+.bub b button{border-radius:8px;font-weight:500}
+@media(max-width:900px){
+/* the sidebar becomes an icon rail, so Zane still has something to point at */
+.side{display:flex;width:56px;padding:0 8px 8px}
+.side>button,.side .logo{font-size:0;gap:0;justify-content:center;padding-left:0;padding-right:0}
+.side>button{min-height:34px}
+.side em,.side h6,.side .inv{display:none!important}
+#toast{right:16px}
+}
+/* checklist marks: done, now, later. Shared by the panel and the Set up Tally page. */
+.ck{display:block;flex:none}
+.ck .f{fill:var(--done)}
+.ck .t{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ck .r{fill:none;stroke:var(--todo);stroke-width:2;stroke-dasharray:3.7 2.3}
+.ck.doing .r{stroke:var(--doing);stroke-width:2.2}
+.ck.work{animation:turn 9s linear infinite}
+.vh2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:1600px){
+#bar .note{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+.ck.work{animation:none}
+}
+#bar[hidden]{display:none}

@@ -1,0 +1,31 @@
+/* Layout: the chat is part of the browser page, and on a phone it fills the screen. */
+#dock{display:none}
+.webview{flex:1;min-height:0;display:flex;flex-direction:column}
+.win>#ai{position:absolute;left:0;right:0;top:38px;bottom:0;width:auto;height:auto}
+/* the first screen, before anything is picked: no voice button, no hint, the question box stacks below */
+.intro #mute,.intro .hint{display:none!important}
+.intro #ask{display:flex;flex-direction:column}
+/* shared bits used by the example screens */
+.chips span{font-size:14px;line-height:20px;color:var(--mut);margin-right:4px}
+.full .vh1{font-size:32px;line-height:40px;letter-spacing:-.02em;font-weight:600}
+.vmsg{border:1px solid var(--inp);border-radius:12px;background:#fff;padding:14px 16px 16px;display:grid;gap:12px}
+#w-web .vmsg textarea{width:100%;min-height:0;field-sizing:content;border:1px solid transparent;border-radius:8px;background:var(--acc);padding:12px 14px;font:inherit;font-size:14px;line-height:22px;color:var(--fg);resize:none;outline:0}
+#w-web .vmsg textarea:focus{border-color:var(--p);background:#fff}
+.vgrid{display:grid;grid-template-columns:62px repeat(6,1fr);gap:6px;padding:14px 18px 18px;align-items:center}
+.vgrid small{text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* a real phone shows only the chat: no desktop, no browser frame */
+@media(max-width:600px){
+#w-web{left:0!important;top:0!important;width:100%!important;height:100%!important;border:0;border-radius:0;box-shadow:none;animation:none}
+.win>#ai{top:0!important}
+#desk{background:#fff}
+body{height:100dvh}
+.full .logo{font-size:14px!important;gap:8px!important}
+.full .vh1{font-size:28px;line-height:36px}
+.full .btn{height:44px}
+.chips span{width:100%}
+.chips button{height:44px}
+.vgrid{padding:12px 14px 14px;gap:5px;grid-template-columns:54px repeat(6,1fr)}
+.vmsg .btn{flex:1}
+.full .obturn .obq .btn{flex:1 1 auto}
+}
