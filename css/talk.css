@@ -70,3 +70,4 @@
 #helprow .htalk{gap:8px;padding-right:14px;font-size:14px}
 #helprow .htalk .obface{width:36px;height:36px}
 }
+#ai .pmore .link{white-space:normal;max-width:100%;text-align:left}   /* 30 Dec: the longer invite line wraps on a 320px phone */

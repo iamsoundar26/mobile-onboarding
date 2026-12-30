@@ -42,13 +42,13 @@ function pLinkHTML(){const m=dm(),l=m.ln||(m.ln={via:'',sent:false,err:''}),mail
   const note=`<p class="mut sm">Prototype: nothing is really sent.</p>`;
   if(!l.sent){
     const pick=`<div class="obo">${[['wa','Send on WhatsApp','message-circle'],['mail','Send by email','mail'],['copy','Copy link','copy']].map(([v,t,i])=>`<button data-a="pLink" data-v="${v}" ${l.via===v?'aria-pressed="true"':''}>${ic(i,18)}<b>${t}</b></button>`).join('')}</div>`;
-    const form=l.via==='mail'?`<form class="obf plf" data-f="pMail" novalidate><label class="sm" for="pMail">Send it to</label><input id="pMail" type="email" data-o="phMail" value="${esc(mail)}" placeholder="name@company.com" autocomplete="email" aria-invalid="${!!l.err}" aria-describedby="pMailE"><p class="obe" id="pMailE" role="alert">${l.err||''}</p><div class="obq"><button class="btn">Send the link</button></div></form>`:'';
-    return `${FACE()}<h2 class="obh">Send the setup link to your computer</h2><p class="obt">Open it on the computer that has Tally. It needs Windows 10 or newer.</p>${pick}${form}${note}`;}
+    const form=l.via==='mail'?`<form class="obf plf" data-f="pMail" novalidate><label class="sm" for="pMail">Your email</label><input id="pMail" type="email" data-o="phMail" value="${esc(mail)}" placeholder="name@company.com" autocomplete="email" aria-invalid="${!!l.err}" aria-describedby="pMailE"><p class="obe" id="pMailE" role="alert">${l.err||''}</p><div class="obq"><button class="btn">Send the link</button></div></form>`:'';
+    return `${FACE()}<h2 class="obh">Now try it with your own books</h2><p class="obt">Send yourself the setup link. Open it on the Windows computer that has TallyPrime.</p>${pick}${form}${note}`;}
   const said={wa:['Link ready on WhatsApp','Send it to yourself, then open it on the computer that has Tally.'],
     mail:['Link sent to '+esc(l.to||mail),'Open the email on the computer that has Tally.'],
     copy:['Link copied','Paste it into a message to yourself, then open it on the computer that has Tally.']}[l.via];
   return `${FACE()}<h2 class="obh">${said[0]}</h2><p class="obt">${said[1]}</p>
-    <div class="pwait" role="status">${ck('doing',18,true)}<div><b>Waiting for you to open it on your computer</b><small>${esc(PLINK)}</small></div></div>
+    <div class="pwait" role="status">${ck('doing',18,true)}<div><b>Next: open the link on your Tally computer</b><small>${esc(PLINK)}</small></div></div>
     ${btns(`<button class="btn o" data-a="pResend">${l.via==='copy'?'Copy again':'Resend'}</button>`,'<button class="btn o" data-a="pLinkAgain">Send another way</button>')}${note}`;}
 
 function pCloudHTML(){const m=dm(),c=m.cl||(m.cl={slot:''});
@@ -78,8 +78,9 @@ A.helpClose=()=>{const wasRes=helpCur==='res';helpCloseP1();if(wasRes){pResClose
   addEventListener('touchmove',e=>{if(y0==null||!sec)return;const dy=e.touches[0].clientY-y0;if(dy>0){sec.style.transform=`translateY(${dy}px)`;sec.style.transition='none';}},{passive:true});
   addEventListener('touchend',e=>{if(y0==null||!sec)return;const dy=(e.changedTouches[0].clientY-y0);sec.style.transition='';sec.style.transform='';y0=null;if(dy>90)A.helpClose();},{passive:true});})();
 
-const dmWhereP1=A.dmWhere;A.dmWhere=v=>{const m=dm();if(isPhone()&&m){delete m.ln;delete m.cl;}return dmWhereP1(v);};   // a new answer starts its own step fresh
+const dmWhereP1=A.dmWhere;A.dmWhere=v=>{const m=dm();if(isPhone()&&m){delete m.ln;delete m.cl;delete m.shared;}return dmWhereP1(v);};   // a new answer starts its own step fresh
 Object.assign(A,{
+  dmShare:()=>{if(isPhone()&&dm()){dm().shared=true;toEnd();}toast('In the real product, WhatsApp opens with this invite');},   // the status shows only after sharing
   pResOpen:()=>pResOpen(),
   pLink:v=>{const l=dm().ln;l.via=v;l.err='';track('Setup link: chose '+v);
     if(v==='wa'){l.sent=true;track('Shared the setup link on WhatsApp');}
@@ -148,12 +149,12 @@ demoTurns=()=>{const L=demoTurnsP2();if(!isPhone()||!dm())return L;const m=dm();
     out.splice(j,0,['p-back',`<p class="pback">${ic('circle-check',16)}<span>Welcome back. You’re where you stopped.</span><button class="link" data-a="pRestart">Start over</button></p>`,'turn']);}
   return out;};
 
-/* ---------- 8. scrolled up: never pulled down; a "See result ↓" pill instead ---------- */
+/* ---------- 8. scrolled up: never pulled down; a "Next step ↓" pill instead ---------- */
 const svJumpP1=svJump;
 svJump=()=>{if(!isPhone())return svJumpP1();const t=$('#thread');let b=$('#pjump');
   if(!b){b=document.createElement('button');b.id='pjump';b.type='button';b.onclick=()=>{svHold=false;t.scrollTo({top:t.scrollHeight,behavior:calm()?'auto':'smooth'});b.hidden=true;};$('#ask').prepend(b);}
   const m=dm(),near=t&&t.scrollHeight-t.scrollTop-t.clientHeight<80;
-  b.innerHTML=(m&&m.phase!=='run'&&m.phase!=='pick'?'See result':'See the example')+' '+ic('arrow-down',16);b.hidden=!svHold||near;};
+  b.innerHTML=(m&&m.phase!=='run'&&m.phase!=='pick'?'Next step':'See the example')+' '+ic('arrow-down',16);b.hidden=!svHold||near;};
 addEventListener('scroll',e=>{if(e.target&&e.target.id==='thread'&&isPhone())svJump();},true);
 
 /* ---------- 20 + 21. safety and pricing: the facts still to give, as clear placeholders ---------- */
@@ -189,13 +190,13 @@ pLinkHTML=()=>{const h=pLinkP1(),l=dm().ln;if(!l||!l.sent)return h;
 const phoneEndP2=phoneEnd;
 phoneEnd=()=>{const h=phoneEndP2(),m=dm();if(m.where!=='ca')return h;
   const st=m.cas==='late'?`<div class="pstate notopen" role="status">${ic('circle-alert',18)}<div><b>Your accountant hasn’t accepted yet</b><small>The invite is still waiting for them.</small><button type="button" class="btn" data-a="pRemindCa">Remind them on WhatsApp</button></div></div>`
-    :`<div class="pwait" role="status">${ck('doing',18,true)}<div><b>Waiting for your accountant to accept</b><small>I’ll tell you here when they connect Tally.</small></div></div>`;
+    :!m.shared?'':`<div class="pwait" role="status">${ck('doing',18,true)}<div><b>Waiting for them to connect Tally</b><small>I’ll tell you here when they connect Tally.</small></div></div>`;
   return h.replace('<p class="mut sm">Prototype',st+pRemind()+pPreview([['late','Not accepted yet'],['','Back to waiting']])+'<p class="mut sm">Prototype');};
 
 /* ---------- 22. the tab title says where the person is ---------- */
 function pTitle(){if(!isPhone()||!S.chatSetup)return;const m=dm();if(!m||S.page==='signup'||S.page==='login')return;
   const t=m.phase==='pick'?'What would you like help with':m.phase==='run'?'Example: '+(DEMOS[m.goal]||{}).label:m.phase==='value'?'Your example result':m.phase==='tally'?'Connect your Tally'
-    :m.where==='cloud'?'Cloud Tally help':m.where==='ca'?'Invite your accountant':'Send the setup link';
+    :m.where==='cloud'?'Cloud Tally help':m.where==='ca'?'Invite the person who manages Tally':'Send the setup link';
   const want=t+' · AI Accountant';if(document.title!==want)document.title=want;}
 
 /* ---------- 23. keep the place, so a returning person carries on ---------- */
@@ -259,7 +260,7 @@ function pInstallArt(){
     <rect class="pa-track" x="214" y="64" width="64" height="5" rx="2.5"/><rect class="pa-bar" x="214" y="64" width="64" height="5" rx="2.5"/>
     <g class="pa-ok"><circle cx="246" cy="47" r="11"/><path d="M240 47l4 4 8-8"/></g>
   </svg>
-  <figcaption><span><b>This phone</b>Sends the link</span><span><b>Computer with Tally</b>Install here</span></figcaption></figure>`;}
+  <figcaption><span><b>This phone</b>Sends the link</span><span><b>Computer with Tally</b>Open the link here</span></figcaption></figure>`;}
 const pLinkP3=pLinkHTML;
 pLinkHTML=()=>{const h=pLinkP3(),l=dm().ln;if(l&&l.sent)return h;
   return h.replace('<div class="obo">',pInstallArt()+'<div class="obo">');};

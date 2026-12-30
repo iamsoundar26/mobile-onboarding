@@ -10,7 +10,7 @@ const Visits=(()=>{
     const m=dm();q.push({step,detail,example:m&&m.goal&&DEMOS[m.goal]?DEMOS[m.goal].label:'',sec:Math.round((n-t0)/1000)});if(!timer)timer=setTimeout(send,2000);};
   return {id,add,send};})();
 const VSTEP={example_chosen:()=>['Picked an example'],example_finished:()=>['Finished the example'],example_skipped:()=>['Skipped the example'],example_replayed:()=>['Watched the example again'],result_opened:()=>['Opened the result'],connect_tapped:()=>['Tapped connect'],
-  next_step:p=>['Chose what to do next',PSAID[p.choice]||''],link_shared:p=>p.again?['Sent the link again']:p.via==='mail'?['Entered an email for the link']:null,cloud_time_picked:p=>p.slot?['Picked a call time',label(PSLOT,p.slot)]:null,accountant_reminded:()=>['Reminded the accountant'],
+  next_step:p=>['Chose what to do next',PLOG[p.choice]||''],link_shared:p=>p.again?['Sent the link again']:p.via==='mail'?['Entered an email for the link']:null,cloud_time_picked:p=>p.slot?['Picked a call time',label(PSLOT,p.slot)]:null,accountant_reminded:()=>['Reminded the accountant'],
   talk_opened:()=>['Played the recorded talk'],talk_finished:()=>['Heard the recorded talk to the end'],talk_ended:()=>['Ended the recorded talk early'],talk_person:()=>['Asked for a person'],
   live_started:p=>['Started a live call',p.call||''],live_ended:()=>['Ended the live call']};
 const pevVisit=pev;pev=(n,p)=>{pevVisit(n,p);const f=VSTEP[n],s=f&&f(p||{});if(s)Visits.add(...s);};

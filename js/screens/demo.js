@@ -26,35 +26,35 @@ const SALE={c:'Sample Retail Pvt Ltd',g:'33AAACS0000S1ZM',at:'Chennai, Tamil Nad
 
 const DEMOS={
  bills:{label:'Purchase bill',icon:'file-text',out:'A handwritten bill becomes a Tally entry, with the GST checked',me:'Record purchase bills',
-  ack:'Here’s how I record a purchase bill. This one is a made-up example. Just watch, you don’t need to do anything.',
-  stages:['The bill','Details','Checks','Tally entry'],
+  ack:'Here’s how I record a purchase bill. This is sample data. Just watch, you don’t need to do anything.',
+  stages:['Reading the bill','Finding the details','Checking GST and total','Writing the entry'],
   steps:[['Getting the bill','It came as a photo in an email',0],['Reading the bill','Model Traders, 1 page',0],
    ['Finding the supplier','Model Traders, with their GST number',1],['Finding the bill number and date','MT/2026/1187, 12 Oct 2026',1],['Finding what was bought','2 items, ₹16,000 before GST',1],
    ['Checking the GST','Same state, so CGST 9% + SGST 9%',2],['Checking the total and GST number','Everything adds up to ₹18,880',2],
    ['Writing the Tally entry','A purchase entry',3],['Choosing the accounts','Packing Materials, GST, and Model Traders',3],['Checking both sides match','₹18,880 on each side',3],['Entry ready','Waiting for your OK',3]],
   res:['Tally entry for Model Traders','₹18,880 · example · see the full entry'],
-  value:['This example bill is now a Tally entry',['I read the supplier, bill number, items and GST from the handwritten bill','I checked the total and the supplier’s GST number','I wrote the purchase entry, ready for Tally'],'With your own bills, you only check my work and say OK. Nothing goes into Tally without your OK.']},
+  value:['Your entry is ready to approve',['Supplier, bill number, items and GST, read from even messy handwritten bills','I checked the GST, total and duplicates','I drafted the purchase entry for your OK'],'With your bills, you just review. Nothing goes into Tally without your OK.']},
  bank:{label:'Bank statement',icon:'landmark',out:'Every bank line turned into a voucher for your books',me:'Make vouchers from my bank statement',
-  ack:'Here’s how I turn a bank statement into vouchers for your books. This one is a made-up example. Just watch, you don’t need to do anything.',
-  stages:['Statement','Transactions','Ledgers','All done'],
+  ack:'Here’s how I turn a bank statement into vouchers for your books. This is sample data. Just watch, you don’t need to do anything.',
+  stages:['Reading the statement','Listing transactions','Picking ledgers','Ready to check'],
   steps:[['Reading the statement','Sample Bank, 1 to 15 Nov 2026',0],['Listing each transaction','8 transactions',1],['Checking the totals','Money in and money out both match',1],
    ['Picking a ledger for each one','6 ledgers picked by the AI',2],['Matching with bills','3 settle an invoice or a bill',2],['Checking the books','2 are already entered',2],
    ['Making the vouchers','6 new vouchers',3]],
   res:['Vouchers for 1 to 15 Nov','6 new · 2 already in books · example'],
-  value:['This example statement became vouchers',['6 new vouchers, with the ledger picked for each','3 matched with an invoice or a bill','2 were already in the books, so I left them alone'],'With your own statements, I make the vouchers and you check them. I record only what you say OK to.']}, sales:{label:'Sales invoice',icon:'shopping-cart',out:'One sentence becomes a GST invoice',me:'Create sales invoices',
-  ack:'Here’s how I make a sales invoice from one plain sentence. The customer is made up. Just watch, you don’t need to do anything.',
-  stages:['The request','Customer and items','GST','Invoice','Ready to check'],
+  value:['8 transactions sorted, 6 vouchers ready for review',['6 vouchers drafted, each with a predicted ledger','3 matched with an invoice or a bill','2 were already in the books, so I left them alone'],'With your statements, I draft and you review. Nothing goes into Tally without your OK.']}, sales:{label:'Sales invoice',icon:'shopping-cart',out:'One sentence becomes a GST invoice',me:'Create sales invoices',
+  ack:'Here’s how I make a sales invoice from one plain sentence. This is sample data. Just watch, you don’t need to do anything.',
+  stages:['Reading your message','Finding customer and items','Working out GST','Drafting the invoice','Ready to check'],
   steps:[['Reading the request','Customer, item, quantity, price and place',0],['Finding the customer','Sample Retail Pvt Ltd, Chennai',1],['Adding the items','50 steel storage racks at ₹2,400',1],
    ['Working out the GST','Different states, so IGST 18%',2],['Making the invoice','SI/2026/0042, ₹1,41,600',3],['Saving it, not sending it','Ready for you to check',4]],
   res:['Invoice SI/2026/0042 for Sample Retail','₹1,41,600 with GST · example · see the invoice'],
-  value:['This example sentence is now a GST invoice',['I found the customer and the item','I worked out the GST: IGST, because it goes to another state','I made the invoice and saved it, without sending it'],'With your own books, I use your real customers, items and prices. Nothing is sent until you say so.']},
+  value:['One message is now a GST invoice',['I found the customer and the item','I worked out the GST: IGST, because it goes to another state','I saved the draft. Nothing was sent.'],'With your own books, I use your real customers, items and prices. Nothing is sent until you say so.']},
  gst:{label:'GST recon',icon:'file-check',out:'The GST in your books matched with GSTR-2B',me:'Match my GST with GSTR-2B',
-  ack:'Here’s how I match the GST in your books with GSTR-2B. This one is a made-up example. Just watch, you don’t need to do anything.',
-  stages:['GSTR-2B','Books','Matching','Mismatches','Summary'],
+  ack:'Here’s how I match the GST in your books with GSTR-2B. This is sample data. Just watch, you don’t need to do anything.',
+  stages:['Reading GSTR-2B','Opening the books','Matching each bill','Finding mismatches','Ready to review'],
   steps:[['Getting GSTR-2B','GST credit for Oct 2026',0],['Opening your books','6 purchase bills',1],['Matching each bill','Supplier, bill number and tax',2],
    ['Finding what doesn’t match','3 don’t match',3],['Summing up','3 need your look',4]],
   res:['GST match for Oct 2026','6 bills · example · see each match'],
-  value:['This example GSTR-2B is matched with the books',['3 bills matched by themselves, ₹6,210 of GST credit','1 supplier hasn’t filed yet, so ₹2,880 is waiting','2 to fix: one is ₹90 apart, one bill isn’t in the books'],'With your own books, you only look at the few I set aside. I change only what you say OK to.']}};
+  value:['Only 3 of 6 bills need your review',['3 bills matched by themselves, ₹6,210 of GST credit','1 supplier hasn’t filed: ₹2,880 credit to follow up','2 to review: one is ₹90 apart, one isn’t in the books'],'With your books, you review only the mismatches. I change only what you say OK to.']}};
 const DGOALS=['bills','bank','sales','gst'];
 
 /* ---------- state ---------- */
@@ -122,7 +122,7 @@ function panelHTML(over){                                     // computer: the w
 const SUMS={bills:['Photo of a handwritten bill, 1 page','Model Traders, MT/2026/1187, 2 items','Right GST, total adds up to ₹18,880','Purchase entry, ₹18,880 on each side'],
   bank:['Sample Bank, 1 to 15 Nov 2026','8 transactions, totals match','6 ledgers picked, 2 already in books','6 new vouchers, 2 already in books'],
   sales:['Customer, item, quantity, price and place','Sample Retail, 50 steel racks','IGST 18%, ₹21,600','SI/2026/0042, ₹1,41,600','Saved, not sent'],
-  gst:['GST credit, Oct 2026','6 bills in the books','3 bills match','3 don’t match','₹6,210 matched, ₹2,880 waiting, 2 to fix']};
+  gst:['GST credit, Oct 2026','6 bills in the books','3 bills match','3 don’t match','₹6,210 matched, ₹2,880 waiting, 2 to review']};
 const ACCMOOD={gst:{3:'warn'}};                            // a stage that found something to look at gets an amber box
 const accSide=()=>!cardMode()&&dmPre()&&['run','value'].includes(dm().phase);   // the panel beside the chat shows the work
 function accState(si){const m=dm(),cur=stageAt();return m.end||si<cur?'done':si===cur?'run':'wait';}
@@ -146,8 +146,8 @@ function demoTurns(){
     add('dm-ack',`${FACE()}<p class="obt">${d.ack}</p><div class="dmsteps">${stageCards()}</div>`);
     add('dm-val',`${valHTML(d)}`);
     return L;}
-  if(m.phase==='pick')return add('dm0',`${FACE()}<h1 class="obh vh1">Hi${hi}, I’m ${NAME}. What should I do first?</h1><p class="obt">Pick one. I’ll show you how I do it on a made-up example, then we’ll connect your Tally.</p>
-    <div class="obo">${DGOALS.map(g=>`<button data-a="dmGoal" data-v="${g}">${ic(DEMOS[g].icon,18)}<b>${DEMOS[g].label}</b></button>`).join('')}</div><p class="dmsafe">${ic('lock-keyhole',14)}<span>This is only an example. I won’t look at any of your business data until you connect Tally.</span></p>`,'turn now'),L;
+  if(m.phase==='pick')return add('dm0',`${FACE()}<h1 class="obh vh1">Hi${hi}, I’m ${NAME}. What should I do first?</h1><p class="obt">Pick a task. I’ll show you on sample data in about 5 seconds.</p>
+    <div class="obo">${DGOALS.map(g=>`<button data-a="dmGoal" data-v="${g}">${ic(DEMOS[g].icon,18)}<b>${DEMOS[g].label}</b></button>`).join('')}</div><p class="dmsafe">${ic('lock-keyhole',14)}<span>This is only an example. I don’t see your books until you connect Tally.</span></p>`,'turn now'),L;
   add('dm0',`<p class="obt">Hi${hi}, I’m ${NAME}. What should I do first?</p>`);
   add('dm-me',`<div class="say me">${d.me}</div>`);
   add('dm-ack',`${FACE()}<p class="obt">${d.ack}</p><div class="dmsteps">${stageCards()}</div>`,m.phase==='run'?'turn now':'turn');
@@ -190,8 +190,8 @@ function phoneEnd(){                                       // phone: the setup g
   const T={here:['I’ve sent the setup link to '+to,'You’re on a phone, and Tally works on a Windows computer. '+go],
     other:['I’ve sent the setup link to '+to,go],
     cloud:['Our team will get in touch','They’ll help you set up cloud Tally. They already know what you’ve told me.'],
-    ca:['Here’s the invite for your accountant','Forward it to them on WhatsApp. When they connect Tally, I’ll tell you here.']};
-  return `${FACE()}<h2 class="obh">${T[w][0]}</h2><p class="obt">${T[w][1]}</p>${w==='ca'?`<div class="vmsg"><p class="sm">Hi, I’ve started using AI Accountant for our books. Can you connect our TallyPrime to it? Here’s the invite: aiaccountant.com/invite/7KQ2</p>${btns('<button class="btn" data-a="dmShare">Share on WhatsApp</button>')}</div>`:''}<p class="mut sm">Prototype: nothing is really sent.</p>`;
+    ca:['Invite the person who manages Tally','Forward it to them on WhatsApp. When they connect Tally, I’ll tell you here.']};
+  return `${FACE()}<h2 class="obh">${T[w][0]}</h2><p class="obt">${T[w][1]}</p>${w==='ca'?`<div class="vmsg"><p class="sm">Hi, can you connect our TallyPrime to AI Accountant? Setup only reads our Tally. Here’s the link: aiaccountant.com/invite/7KQ2</p>${btns('<button class="btn" data-a="dmShare">Share on WhatsApp</button>')}</div>`:''}<p class="mut sm">Prototype: nothing is really sent.</p>`;
 }
 
 /* ---------- what it does ---------- */
@@ -262,7 +262,7 @@ const obAsk0=A.obAsk;
 A.obAsk=()=>{const o=S.ob,m=dm(),q=(o.text||'').trim();if(!m||o.step!==0||!q)return obAsk0();o.text='';
   if(m.phase==='pick'){const g=[['gst',/gst|gstr|2b|itc|input credit/i],['bills',/bill|purchase|vendor|supplier/i],['bank',/bank|statement|reconcil|match/i],['sales',/sale|invoice|customer/i]].find(x=>x[1].test(q));if(g)return A.dmGoal(g[0]);}
   if(m.phase==='tally'){const x=[...WHERE].reverse().find(x=>x[3].test(q));if(x)return A.dmWhere(x[0]);}
-  if(/(safe|secur|privacy|private|data|trust|hack|leak)/i.test(q)){m.sec=true;if(m.phase==='pick'){toast('This is only an example. I won’t look at any of your business data until you connect Tally.');return;}return secInView();}
+  if(/(safe|secur|privacy|private|data|trust|hack|leak)/i.test(q)){m.sec=true;if(m.phase==='pick'){toast('This is only an example. I don’t see your books until you connect Tally.');return;}return secInView();}
 
   const hit=OBQA.find(x=>x[0].test(q));toast(hit?hit[1]:m.phase==='run'?'I’m nearly done with the demo. Then I’ll ask you one question.':'Pick one of the options, or ask me a question.');};
 /* the question about Tally, after sign-up, reads as it did before sign-up */

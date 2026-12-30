@@ -9,10 +9,11 @@ Object.entries({'phone-off':'<path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.2
   'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>'}).forEach(([k,v])=>{if(!ICONS[k])ICONS[k]=v;});
 
 /* ---------- 1. the options ---------- */
-const PSAID={wa:'Send the link on WhatsApp',mail:'Email me the link',copy:'Copy the link',ca:'My accountant handles Tally',demo:'Book a demo call'};
-const optsHTML=()=>`${FACE()}<h2 class="obh">Send the setup link to your computer</h2><p class="obt">Open it on the computer that has Tally. It needs Windows 10 or newer.</p>${pInstallArt()}
+const PSAID={wa:'Send the link on WhatsApp',mail:'Email me the link',copy:'Copy the link',ca:'Someone else manages our Tally',demo:'Book a demo call'};
+const PLOG={...PSAID,ca:'My accountant handles Tally'};   // what the Google Sheet and the dashboard record: keep these words, they count by them
+const optsHTML=()=>`${FACE()}<h2 class="obh">Now try it with your own books</h2><p class="obt">Send yourself the setup link. Open it on the Windows computer that has TallyPrime.</p>${pInstallArt()}
   <div class="obo">${[['wa','Send on WhatsApp','message-circle'],['mail','Send by email','mail'],['copy','Copy link','copy']].map(([v,t,i])=>`<button type="button" data-a="pPick" data-v="${v}">${ic(i,18)}<b>${t}</b></button>`).join('')}</div>
-  <div class="pmore"><button type="button" class="link" data-a="pPick" data-v="ca">${ic('user-plus',16)}Invite my accountant</button></div>`;
+  <div class="pmore"><button type="button" class="link" data-a="pPick" data-v="ca">${ic('user-plus',16)}Someone else manages Tally? Invite them</button></div>`;
 const demoTurnsTalk=demoTurns;
 demoTurns=()=>{const L=demoTurnsTalk(),m=dm();if(!isPhone()||!m||!m.goal)return L;
   return L.map(([k,h,c])=>{if(k!=='dm-q')return [k,h,c];
@@ -20,9 +21,9 @@ demoTurns=()=>{const L=demoTurnsTalk(),m=dm();if(!isPhone()||!m||!m.goal)return 
     const said=PSAID[m.where==='other'?(m.ln&&m.ln.via)||m.pick:m.where];
     return [k,said?`<div class="obsaid"><button class="link" data-a="dmWhere" data-v="" aria-label="Change what to do">Change</button><div class="say me">${said}</div></div>`:h,c];});};
 
-/* chosen by email: only the address, not the three ways again */
+/* chosen by email: only the address, not the three ways again, and no picture (it pushed the field behind the bottom bar) */
 const pLinkTalk=pLinkHTML;
-pLinkHTML=()=>{const h=pLinkTalk(),l=dm().ln;return l&&l.only&&l.via==='mail'&&!l.sent?h.replace(/<div class="obo">[\s\S]*?<\/div>/,'').replace('Send the setup link to your computer','Where should I email the link?'):h;};
+pLinkHTML=()=>{const h=pLinkTalk(),l=dm().ln;return l&&l.only&&l.via==='mail'&&!l.sent?h.replace(/<div class="obo">[\s\S]*?<\/div>/,'').replace(/<figure class="pinst"[\s\S]*?<\/figure>/,'').replace('Now try it with your own books','Where should I email the link?').replace('Send yourself the setup link. ',''):h;};
 
 /* a demo call: the same time picker the cloud answer has */
 const phoneEndTalk=phoneEnd;

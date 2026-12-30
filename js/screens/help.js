@@ -14,7 +14,7 @@ Object.entries({
 const li=(i,k,v)=>`<li><span class="dmti">${ic(i,16)}</span><div><b>${k}</b><small>${v}</small></div></li>`;
 const HELP={
   ex:{icon:'layers',q:'Other examples',t:'Try another example',body:()=>{const g=dm()&&dm().goal;
-    return `<p class="hlp">Each one is a made-up example. Pick one to watch it from the start.</p><div class="obo hlo">${DGOALS.map(k=>`<button type="button" data-a="helpEx" data-v="${k}" ${k===g?'aria-current="true"':''}>${ic(DEMOS[k].icon,18)}<span><b>${DEMOS[k].label}</b><small>${k===g?'You’re watching this one':esc(DEMOS[k].out)}</small></span></button>`).join('')}</div>`;}},
+    return `<p class="hlp">Pick a task to see how it works on sample data.</p><div class="obo hlo">${DGOALS.map(k=>`<button type="button" data-a="helpEx" data-v="${k}" ${k===g?'aria-current="true"':''}>${ic(DEMOS[k].icon,18)}<span><b>${DEMOS[k].label}</b><small>${k===g?'You’re watching this one':esc(DEMOS[k].out)}</small></span></button>`).join('')}</div>`;}},
   price:{icon:'indian-rupee',q:'Pricing',t:'Pricing',body:()=>`<ul class="fql">${li('circle-check','No card during setup','You can set up and connect Tally without a card.')}</ul>
     <div class="hgap"><b>Prices and trial: to be added</b><small>Plans, prices and the trial period aren’t decided in this prototype yet. [PRICE AND TRIAL TERMS]</small></div>`},
   safe:{icon:'shield-check',q:'Is my data safe?',t:'Is my data safe?',body:()=>`<ul class="fql">${SEC.map(([i,k,v])=>li(i,k,v)).join('')}</ul>`},

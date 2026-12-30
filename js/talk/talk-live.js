@@ -73,7 +73,7 @@ const LiveTalk=(()=>{
 
   function drop(k){k.done=true;clearTimeout(k.cap);if(k.mic)k.mic.getTracks().forEach(t=>t.stop());if(k.ws){k.ws.onclose=null;k.ws.close(1000);}k.play.forEach(n=>{n.onended=null;try{n.stop();}catch(e){}});if(k.ac&&k.ac.state!=='closed')k.ac.close();}
   function save(k,next){if(!k.id||!k.t0||k.saved)return;k.saved=true;const m=dm();
-    const p=post({action:'save',callId:k.id,started:k.t0,seconds:Math.round((Date.now()-k.t0)/1000),example:m&&m.goal&&DEMOS[m.goal]?DEMOS[m.goal].label:'',next:next?PSAID[next]:'',callback:next==='demo',turns:k.turns.map(t=>({who:t.who,text:t.text.trim()}))})
+    const p=post({action:'save',callId:k.id,started:k.t0,seconds:Math.round((Date.now()-k.t0)/1000),example:m&&m.goal&&DEMOS[m.goal]?DEMOS[m.goal].label:'',next:next?PLOG[next]:'',callback:next==='demo',turns:k.turns.map(t=>({who:t.who,text:t.text.trim()}))})
       .then(r=>{track(r.ok?'Call saved to the sheet':'Call not saved: '+r.error);return r;}).catch(()=>track('Call not saved'));
     last={id:k.id,p,next};}
   function finish(k,next){if(k.done)return;save(k,next);drop(k);c=null;close();pev('live_ended',{next:next||'none'});if(next){A.pPick(next);render();}}
@@ -84,7 +84,7 @@ const LiveTalk=(()=>{
   addEventListener('keydown',e=>{if(e.key==='Escape'&&el)close();});
   addEventListener('pagehide',()=>{if(c){save(c,'');drop(c);c=null;}});
   return {get ready(){return !!cfg()&&!!window.WebSocket&&!!(navigator.mediaDevices&&window.AudioWorkletNode);},get on(){return !!el;},open(){if(el)return;shell();ask();track('Opened the live call');},start,close,end:n=>{if(c&&c.t0)finish(c,n);else{close();if(n){A.pPick(n);render();}}},
-    chose(v){const l=last;if(!l||l.next===v)return;l.next=v;l.p.then(()=>post({action:'next',callId:l.id,next:PSAID[v],callback:v==='demo'})).catch(()=>{});},
+    chose(v){const l=last;if(!l||l.next===v)return;l.next=v;l.p.then(()=>post({action:'next',callId:l.id,next:PLOG[v],callback:v==='demo'})).catch(()=>{});},
     mute(){if(!c)return;c.mute=!c.mute;const b=q('[data-a=lvMute]');b.setAttribute('aria-pressed',c.mute);b.lastChild.textContent=c.mute?'Mic off':'Mic on';q('.tkmic').textContent=c.mute?'Your mic is off.':'Your mic is on.';}};})();
 
 /* closing a call goes one step back in the browser's history, and that finishes a moment later: only then open the next thing, or it would be closed too */
