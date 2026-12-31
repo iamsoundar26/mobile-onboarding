@@ -2,7 +2,7 @@
    Without them it falls back to the browser: Chrome then sends the sound to Google, and Brave blocks it. */
 const Voice=(()=>{
   const R=()=>window.SpeechRecognition||window.webkitSpeechRecognition,syn=window.speechSynthesis;
-  let on=true,rec=null,state='idle',want=0,heard='',current=null,hands=false,hrec=null,last=0,spokeAt=0,ear=null,finish=()=>{};
+  let on=VOICE_ON,rec=null,state='idle',want=0,heard='',current=null,hands=false,hrec=null,last=0,spokeAt=0,ear=null,finish=()=>{};
   const WHY={NotAllowedError:'I can’t hear you. Allow the microphone in the address bar, then click the mic again.',NotFoundError:'I can’t find a microphone. You can type to me.',NotReadableError:'Another app is using the microphone. Close it and try again.'},
     BLOCKED='This browser blocks its speech service. Open this page with serve.py, use Chrome, or type to me.';
   const pick=()=>{const v=syn.getVoices();return v.find(a=>/Tara|Neerja|Heera/.test(a.name))||v.find(a=>/^en[-_]IN/.test(a.lang))||v.find(a=>/^en[-_]GB/.test(a.lang))||v.find(a=>/^en/.test(a.lang));};
@@ -10,7 +10,7 @@ const Voice=(()=>{
   const hush=()=>{if(syn)syn.cancel();Human.stop();current=null;Pal.talking(false);};
   const voice={
     get on(){return on;},get listening(){return state==='listening';},get hands(){return hands;},
-    toggle(){on=!on;if(!on)hush();return on;},hush,
+    toggle(){on=VOICE_ON&&!on;if(!on)hush();return on;},hush,
     say(text,polite,mood='calm'){                    // polite: skip it if something is still being said
       if(!on||FAST||state==='listening')return;
       if(polite&&current)return;hush();
@@ -26,7 +26,7 @@ const Voice=(()=>{
       syn.speak(u);
     },
     start(){                                         // she stops talking the moment you start
-      hush();if(hands)return;if(Human.hears)return voice.listenHere();if(!R()){voice.onError('This browser can’t listen. Use Chrome or Edge, or type to me.');return;}
+      if(!VOICE_ON)return;hush();if(hands)return;if(Human.hears)return voice.listenHere();if(!R()){voice.onError('This browser can’t listen. Use Chrome or Edge, or type to me.');return;}
       if(state!=='idle')return;const id=++want;state='listening';heard='';
       rec=new(R())();rec.lang='en-IN';rec.interimResults=true;rec.continuous=true;
       rec.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ').trim();voice.onText(heard);};
@@ -50,7 +50,7 @@ const Voice=(()=>{
       let limit=0;finish=()=>{if(ear)done(ear.take());};   // before the mic opens (permission question) a release means nothing
       try{const e=await Ear.open(done);if(id!==want)return e.close();ear=e;limit=setTimeout(()=>{if(ear&&!ear.spoke())done(null);},8000);}catch(e){fail(e);}
     },
-    handsFree(v){                                    // keeps listening until turned off, or 2 minutes of silence
+    handsFree(v){v=VOICE_ON&&v;                                    // keeps listening until turned off, or 2 minutes of silence
       if(v===hands)return;hands=v;
       if(!v&&ear){ear.close();ear=null;}if(!v){const h=hrec;hrec=null;if(h)try{h.abort();}catch(e){}voice.onChange();return;}
       if(Human.hears){voice.cancel();last=Date.now();const id=want,off=m=>{voice.handsFree(false);voice.onError(m);};voice.onChange();

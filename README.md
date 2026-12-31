@@ -7,6 +7,8 @@ A clickable prototype of how a new user connects their Tally to AI Accountant fr
 - **Live:** https://iamsoundar26.github.io/mobile-onboarding/
 - **Plain static site:** HTML, CSS and JavaScript only. No build step, no packages, no framework.
 
+> **Voice is hidden for now (31 Dec 2026).** All the voice code is still here. To bring it back, set `VOICE_ON` to `true` in `js/core/env.js`.
+
 ## Run it on your computer
 
 ```

@@ -90,6 +90,6 @@ const LiveTalk=(()=>{
 /* closing a call goes one step back in the browser's history, and that finishes a moment later: only then open the next thing, or it would be closed too */
 const afterBack=f=>{let did=false;const go=()=>{if(did)return;did=true;removeEventListener('popstate',go);setTimeout(f,30);};addEventListener('popstate',go);setTimeout(go,900);};
 const pTalkRec=A.pTalk,pPickRec=A.pPick;
-Object.assign(A,{pTalk:()=>LiveTalk.ready?LiveTalk.open():pTalkRec(),pPick:v=>{pPickRec(v);LiveTalk.chose(v);},
+Object.assign(A,{pTalk:()=>!VOICE_ON?null:LiveTalk.ready?LiveTalk.open():pTalkRec(),pPick:v=>{pPickRec(v);LiveTalk.chose(v);},
   lvStart:()=>{LiveTalk.start();},lvClose:()=>LiveTalk.close(),lvMute:()=>LiveTalk.mute(),lvEnd:()=>LiveTalk.end(null),lvPerson:()=>LiveTalk.end('demo'),
   lvDemo:()=>{afterBack(pTalkRec);LiveTalk.close();},lvRead:()=>{afterBack(()=>A.helpOpen('menu'));LiveTalk.end(null);}});

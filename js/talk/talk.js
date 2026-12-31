@@ -84,5 +84,6 @@ phoneEnd=()=>phoneEndClean().replace(/<div class="prem[\s\S]*?(?=<details class=
 /* 28 Dec: Talk is in the bar at the bottom, with Neo's face, so it doesn't look like the other two. Hidden while an example plays. */
 const helpRowTalk=helpRow;
 helpRow=()=>{helpRowTalk();const r=$('#helprow');if(!r||!isPhone())return;
+  if(!VOICE_ON){r.querySelector('.hx span').textContent='Examples';return;}
   if(!r.querySelector('.htalk')){r.querySelector('.hx span').textContent='Examples';r.insertAdjacentHTML('beforeend',`<button type="button" class="htalk ptalk" data-a="pTalk"><span class="obface" aria-hidden="true">${palSVG()}</span><span>Talk<i> to Neo</i></span></button>`);r.classList.add('h3');}
   const m=dm(),b=r.querySelector('.htalk'),off=!!m&&m.phase==='run';b.hidden=off;r.classList.toggle('h3',!off);};

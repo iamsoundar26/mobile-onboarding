@@ -4,5 +4,5 @@ if(!['127.0.0.1','localhost'].includes(location.hostname)){
   window.ZLIVE={url:'https://script.google.com/macros/s/AKfycbzrQoQTaDJnzTnC-6eQ9hbXcQQPfmpVmMUlsUjNkzYXdVgzGDThNuf8Qoz18PtPyJCp0w/exec',code:'',pub:true,voice:false};
   /* Google's free plan may not be used for people in the EU, UK or Switzerland, so they get the recorded call */
   let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
-  if(!/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/Nicosia|Asia\/Famagusta|Arctic\/)/.test(tz)&&isPhone())fetch(ZLIVE.url).then(r=>r.json()).then(r=>{ZLIVE.voice=r.voice===true;}).catch(()=>{});
+  if(!/^(Europe\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/Nicosia|Asia\/Famagusta|Arctic\/)/.test(tz)&&isPhone()&&VOICE_ON)fetch(ZLIVE.url).then(r=>r.json()).then(r=>{ZLIVE.voice=r.voice===true;}).catch(()=>{});
 }

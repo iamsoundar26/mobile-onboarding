@@ -75,3 +75,6 @@
 .think,.wave i,#mic.on,.pop,.now,.say.new{animation:none}
 .wave i:nth-child(odd){height:14px}
 }
+/* 31 Dec: voice is hidden (VOICE_ON in js/core/env.js). Send takes the mic's place, so typing still works */
+.novoice #mic,.novoice #mute,.novoice #hint,.novoice #hands,.novoice .wave,.novoice .pop.more [data-a=sayList]{display:none!important}
+.novoice #send{display:flex}
