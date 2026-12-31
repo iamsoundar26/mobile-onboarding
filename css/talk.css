@@ -1,4 +1,4 @@
-/* the options after the example, and Talk to Zane (phone only) */
+/* the options after the example, and Talk to Neo (phone only) */
 #ai .pmore{display:grid}
 #ai .pmore .link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:var(--p);white-space:nowrap;border-radius:8px}
 #ai .pmore .link:hover{background:var(--acc)}

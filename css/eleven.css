@@ -1,5 +1,5 @@
 /* Version 10: version 9's layout with the product's own colours, font and corners (aiaccountant-app-main).
-   Brand blue (--p, #3146B0 as in the product) is for actions. Zane is the lighter blue (--guide) with a white outline, so the pointer still stands out.
+   Brand blue (--p, #3146B0 as in the product) is for actions. Neo is the lighter blue (--guide) with a white outline, so the pointer still stands out.
    Type, from the app's typography.tsx: 24 page title, 20 the question being asked and main amounts, 16 section, 14 everything
    you read or click, 12 support text, 10 tiny badges. 600 = titles, 500 = controls and labels, 400 = text. Nothing in between.
    The connector, installer and Tally windows keep their real look: see the token reset below. */
@@ -87,11 +87,11 @@ body{font-size:14px;-webkit-font-smoothing:antialiased}
 .pg{border-radius:6px;overflow:hidden}
 .lt th{font-weight:500}
 .amt{border-radius:8px}
-/* Zane's bubble */
+/* Neo's bubble */
 .bub{border-radius:8px;font-weight:500}
 .bub b button{border-radius:8px;font-weight:500}
 @media(max-width:900px){
-/* the sidebar becomes an icon rail, so Zane still has something to point at */
+/* the sidebar becomes an icon rail, so Neo still has something to point at */
 .side{display:flex;width:56px;padding:0 8px 8px}
 .side>button,.side .logo{font-size:0;gap:0;justify-content:center;padding-left:0;padding-right:0}
 .side>button{min-height:34px}

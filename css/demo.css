@@ -1,4 +1,4 @@
-/* Version 11, 22 Dec 2026: Zane's demo on sample data (demo.js), and the Desktop / Mobile toggle. Same tokens as chat.css and value.css. */
+/* Version 11, 22 Dec 2026: Neo's demo on sample data (demo.js), and the Desktop / Mobile toggle. Same tokens as chat.css and value.css. */
 /* ---------- the toggle at the top ---------- */
 #bar .view{display:inline-flex;border:1px solid #333747;border-radius:7px;padding:2px;gap:2px;margin:0 6px}
 #bar .view button{padding:3px 12px;border-radius:5px;color:#C9CCD6;font-weight:600}

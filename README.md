@@ -1,6 +1,6 @@
 # Tally connect: phone onboarding prototype (v13)
 
-A clickable prototype of how a new user connects their Tally to AI Accountant from a phone. A guide called **Zane** plays four examples on sample data (purchase bill, bank statement, sales invoice, GST recon), then helps the person set up Tally on their computer. The screens are the sign-up / log-in page and Zane's chat.
+A clickable prototype of how a new user connects their Tally to AI Accountant from a phone. A guide called **Neo** plays four examples on sample data (purchase bill, bank statement, sales invoice, GST recon), then helps the person set up Tally on their computer. The screens are the sign-up / log-in page and Neo's chat.
 
 **Everything shown is made up.** The names, bills, GST numbers and amounts are samples. Nothing is sent to Tally or to any real account.
 
@@ -15,7 +15,7 @@ python3 -m http.server 8000
 
 Then open **http://localhost:8000/?live**
 
-`?live` makes it behave like the published site: Zane's lines are recorded clips from `assets/audio/`. Without `?live` it expects a local helper server that isn't in this repo, so recorded voice won't load.
+`?live` makes it behave like the published site: Neo's lines are recorded clips from `assets/audio/`. Without `?live` it expects a local helper server that isn't in this repo, so recorded voice won't load.
 
 On a computer the page shows the phone version in a 390px column. Add `?signup` to start on the sign-up screen (otherwise the prototype opens as if you had already signed in).
 
@@ -26,14 +26,14 @@ index.html            the one page; it only lists the CSS and scripts, in order
 css/                  styles, one file per area (see below)
 js/
   core/               env.js (flags), icons.js, views.js, app.js (state, actions, render), start.js (boot)
-  assistant/          Zane: character.js (face and pointer), brain.js (answers), voice.js, ear.js, human-voice.js
+  assistant/          Neo: character.js (face and pointer), brain.js (answers), voice.js, ear.js, human-voice.js
   screens/            onboard.js (sign-up / log-in), chat.js (the chat panel), demo.js (the four examples),
                       steps.js (steps view, phone column), help.js (questions), phone.js (phone flow), wf.js (example screens)
   talk/               talk.js (last screen, recorded call), talk-live.js (live Gemini call),
                       talk-public.js, talk-visits.js (visit tracking)
 assets/
   images/             logos and the Google / Microsoft sign-in icons
-  audio/              Zane's recorded lines (named by a hash of the text); audio/talk/ is the recorded call
+  audio/              Neo's recorded lines (named by a hash of the text); audio/talk/ is the recorded call
 talk-config.example.js   copy to talk-config.js for live calls on your own computer (git-ignored)
 LICENSE-clicky.txt       licence for one third-party piece (see Licence)
 ```
@@ -54,30 +54,30 @@ CSS, in the order the page loads it: `style.css` (base), `eleven.css`, `panel.cs
 2. The user picks one of the four examples (`js/screens/demo.js`).
 3. On a phone, the example plays as a small product screen with a row of step boxes (`js/screens/wf.js`).
 4. Every example ends on the same screen: send the setup link to your computer by WhatsApp, email or copy (`js/talk/talk.js`).
-5. A footer offers other examples, common questions (`js/screens/help.js`) and **Talk to Zane** (`js/talk/talk.js`, `js/talk/talk-live.js`).
+5. A footer offers other examples, common questions (`js/screens/help.js`) and **Talk to Neo** (`js/talk/talk.js`, `js/talk/talk-live.js`).
 
 ## Where to change things
 
 | To change… | Edit |
 |---|---|
 | The handwritten bill, the statement, the invoice, the step boxes | `js/screens/wf.js` |
-| The wording of each example, and what Zane says during it | `js/screens/demo.js` |
+| The wording of each example, and what Neo says during it | `js/screens/demo.js` |
 | The common questions and their answers | `js/screens/help.js` |
 | The last screen, the recorded call and its captions | `js/talk/talk.js` |
 | The live voice call with Gemini | `js/talk/talk-live.js` |
 | The sign-up and log-in screens | `js/screens/onboard.js`, `css/onboard.css` |
 | Colours, spacing, fonts | `css/style.css`, `css/type.css`, `css/phone.css`, `css/steps.css`, `css/demo.css`, `css/talk.css` |
 | What gets recorded about each visit | `js/talk/talk-visits.js` |
-| Zane's face | `js/assistant/character.js` |
+| Neo's face | `js/assistant/character.js` |
 
 ## Live voice and visit tracking (optional)
 
-On the published page, visits and Zane's live call go through a Google Apps Script attached to a Google Sheet. That script, and the dashboard that reads it, are not in this repo.
+On the published page, visits and Neo's live call go through a Google Apps Script attached to a Google Sheet. That script, and the dashboard that reads it, are not in this repo.
 
 - **`js/talk/talk-public.js`** holds the script's web link. The link can only add known visit steps and start a short, limited call. It can't read the sheet.
 - **`talk-config.js`** is for your own computer only. It holds the team code and **is not committed** (see `.gitignore`). Copy `talk-config.example.js` to `talk-config.js` and fill it in.
 - **Never put an API key or team code in a file in this repo.** The Gemini key lives in the script's private settings in Google.
-- Without any of this, the prototype still works: **Talk to Zane** plays a recorded call.
+- Without any of this, the prototype still works: **Talk to Neo** plays a recorded call.
 
 ## Known gaps
 

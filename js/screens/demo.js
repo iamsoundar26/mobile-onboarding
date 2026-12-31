@@ -1,5 +1,5 @@
 /* Version 11, redone 22 Dec 2026 from Soundar's brief "Autonomous AI Onboarding". The old supplier check is in ../_backup/v11-value-first-before-22dec.
-   The user makes one choice (purchase bill, bank statement, sales invoice or GST recon). Zane then runs the whole demo by itself on SAMPLE data,
+   The user makes one choice (purchase bill, bank statement, sales invoice or GST recon). Neo then runs the whole demo by itself on SAMPLE data,
    says what it is doing, shows the work and the value, and asks the next real question: where TallyPrime is installed.
    Computer: chat on the left, the work in a panel on the right. Phone: the same work as cards in the chat that open and close.
    Nothing in the demo is the user's data, and nothing is posted, sent or matched for real. */
@@ -168,8 +168,9 @@ const resCard=()=>{const d=DMX();return `<div class="dmres">${ck('done',18)}<div
    fix 7 (23 Dec): only the points already treated as confirmed. The real app does write entries to Tally (after an OK),
    so "we never change anything" is gone. The password line names only Google and Microsoft, because email sign-up has a password.
    Not shown until Security confirms them: who sees the data, how it is stored and checked, leaving and deleting. */
-const SEC=[['eye','Setup only reads your Tally','It brings your books into AI Accountant.'],['circle-check','You say OK to every entry','Nothing goes into Tally without your OK.'],
-  ['key-round','Google and Microsoft sign-in','We never see your Google or Microsoft password.']];
+const SEC=[['lock-keyhole','Data Encryption','Your data is encrypted, so no one can read it without permission.'],
+  ['shield-check','ISO 27001 Certified','Our security is certified to the international standard for keeping information safe.'],
+  ['search-check','SOC 2 Type II Certified','Independent auditors tested our security over an extended period, and keep checking it.']];   // 30 Dec: only these three, with Soundar's own headings
 
 /* 22 Dec: the account now exists before this chat starts, so WHY and acctHTML are no longer shown. Kept for the record. */
 const WHY={here:['Next, I’ll connect Tally on this computer. It takes a small app called the Tally helper app, and I’ll guide you through it. First, create your free account so the connection is saved to you.'],
@@ -240,7 +241,7 @@ Object.assign(A,{
 });
 /* sign-up finished: before, it went to the questions; now it goes on from the Tally answer */
 const obEnter0=A.obEnter;
-/* 22 Dec: a short loading screen after sign-up or log-in, then Zane's first screen with their name */
+/* 22 Dec: a short loading screen after sign-up or log-in, then Neo's first screen with their name */
 function bootScreen(o,back){if(FAST)return;const f=esc(o.first||''),L=back?[f?`Welcome back, ${f}`:'Welcome back']:['Creating your account',f?`Setting up your workspace, ${f}`:'Setting up your workspace',`Getting ${NAME} ready`];
   let el=document.getElementById('boot');if(el)el.remove();el=document.createElement('div');el.id='boot';el.setAttribute('role','status');
   el.innerHTML=`<div class="bt"><span class="btlogo"><img src="assets/images/favicon-light.svg" alt=""></span><span class="btface">${palSVG()}</span><p class="btl">${L[0]}</p><div class="btbar"><i></i></div><p class="btn2">AI Accountant</p></div>`;
@@ -295,19 +296,19 @@ function demoDraw(){
   const mode=!m||!m.goal||!inChat()||cardMode()?'':busy?'side':m.view?'over':'';      // beside the chat while the demo runs; over the page when asked for again
   AI.classList.toggle('intro',pre);AI.classList.toggle('signed',!!(S.ob.email&&S.ob.name)||!!(m&&m.auth));
 AI.classList.toggle('dmside',!!mode);AI.classList.toggle('dmover',mode==='over');AI.classList.toggle('dmbusy',busy&&m.phase==='run');
-  let p=$('#dpanel');if(!p){p=document.createElement('div');p.id='dpanel';p.hidden=true;p.setAttribute('aria-label','What Zane is doing');AI.append(p);}
+  let p=$('#dpanel');if(!p){p=document.createElement('div');p.id='dpanel';p.hidden=true;p.setAttribute('aria-label','What Neo is doing');AI.append(p);}
   if(!mode){if(!p.hidden&&!p.classList.contains('leave')){p.classList.add('leave');setTimeout(()=>{if(p.classList.contains('leave')){p.hidden=true;p.classList.remove('leave');}},calm()?0:320);}}
   else{p.classList.remove('leave');p.hidden=false;const h=panelHTML(mode==='over');if(p._h!==h){const first=!p._h;p._h=h;const t=document.createElement('div');t.innerHTML=h;
     if(first||!p.firstChild)p.replaceChildren(...t.childNodes);else morph(p,t);      // change only what changed: the scroll stays, highlights fade instead of jumping
     const b=p.querySelector('.dmbody');if(b&&!m.end)panelFocus(b);}}
   let bar=$('#dmbar');if(!bar){bar=document.createElement('div');bar.id='dmbar';$('#ask').prepend(bar);}
-  bar.hidden=!(busy&&m.phase==='run');if(!bar.hidden&&!bar.firstChild)bar.innerHTML=`<span>${ck('doing',16,true)}Zane is showing you an example</span><span class="dmbarb"><button class="link" data-a="helpOpen" data-v="ex">Change example</button><button class="link" data-a="dmSkip">Skip the example</button></span>`;
+  bar.hidden=!(busy&&m.phase==='run');if(!bar.hidden&&!bar.firstChild)bar.innerHTML=`<span>${ck('doing',16,true)}Neo is showing you an example</span><span class="dmbarb"><button class="link" data-a="helpOpen" data-v="ex">Change example</button><button class="link" data-a="dmSkip">Skip the example</button></span>`;
   if(pre&&m&&m.phase==='pick')$('#askIn').placeholder='Or type what you need help with';
   if(mode==='side'){const hint=$('#hint');if(hint)hint.textContent='';}
 }
 
 /* ---------- 22 Dec: the three answers that aren't "this computer" ---------- */
-/* Same look as the connector steps: Zane's face, a heading, one way back (Change). Each ends with a status card and something to do while waiting. */
+/* Same look as the connector steps: Neo's face, a heading, one way back (Change). Each ends with a status card and something to do while waiting. */
 const WAITS={other:['monitor-check','Waiting for you to open the link on that computer'],cloud:['cloud','Our team will call you'],ca:['user-plus','Waiting for your accountant to accept']};
 const jKind=o=>o.where==='cloud'&&o.rd==='rd'?'other':o.where;
 function jBill(o){

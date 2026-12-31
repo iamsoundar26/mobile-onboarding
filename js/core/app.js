@@ -1,4 +1,4 @@
-/* The app core: state (S), the actions table (A), rendering of the browser page, and the Zane guide loop.
+/* The app core: state (S), the actions table (A), rendering of the browser page, and the Neo guide loop.
    Everything here is global, so the screens and the assistant files that load after it can use it. */
 const $=s=>document.querySelector(s);
 const Q=new URLSearchParams(location.search);
@@ -128,8 +128,8 @@ function baseMood(st){
 function drawFace(){
   const st=nextStep(),t=Voice.listening?'Listening…':S.thinking?'Thinking…':S.confirm||asking()?'Waiting for your yes':st.done?'First bill done':st.reading?'Reading your bill':st.sending?'Sending it to Tally':S.mode==='auto'&&st.user?'Your turn':st.id==='reopen'?'Sync paused':st.wait&&S.sync&&S.sync.phase>=4?'Adding your file':st.wait&&!S.installed?'Waiting for the Tally helper app':st.wait?'Watching the sync':S.mode==='auto'&&!st.user?'Working on it':'Showing you the way';
   if($('#aiState').textContent!==t)$('#aiState').textContent=t;
-  const b=$('#mute'),m=Voice.on?'Turn Zane’s voice off':'Turn Zane’s voice on';if(setHTML(b,ic(Voice.on?'volume-2':'volume-x',18))){b.title=m;b.setAttribute('aria-label',m);}
-  const li=Voice.listening;$('#hint').textContent=li?'Listening. I’ll stop when you pause.':Human.hears?'Click the mic to talk. It stays on this computer.':'Click the mic to talk. Speech is turned into text online.';$('#askIn').placeholder=li?'Listening…':(asksNow()?'Answer, or ask me anything':'Ask Zane');$('.askrow').classList.toggle('typing',!li&&!!$('#askIn').value);
+  const b=$('#mute'),m=Voice.on?'Turn Neo’s voice off':'Turn Neo’s voice on';if(setHTML(b,ic(Voice.on?'volume-2':'volume-x',18))){b.title=m;b.setAttribute('aria-label',m);}
+  const li=Voice.listening;$('#hint').textContent=li?'Listening. I’ll stop when you pause.':Human.hears?'Click the mic to talk. It stays on this computer.':'Click the mic to talk. Speech is turned into text online.';$('#askIn').placeholder=li?'Listening…':(asksNow()?'Answer, or ask me anything':'Ask Neo');$('.askrow').classList.toggle('typing',!li&&!!$('#askIn').value);
   $('#mic').classList.toggle('on',Voice.listening);$('#ai').classList.toggle('hearing',Voice.listening);$('#hands').classList.toggle('on',Voice.hands);$('#hands').setAttribute('aria-checked',Voice.hands);
 }
 function frame(){
@@ -143,7 +143,7 @@ function frame(){
   }
   if(!S.wins.web.open&&(q||st.chat))return Buddy.point(S.run+'shut',()=>$('[data-g="task-web"]'),'I’m waiting in the browser. Open it here.',FAST);
   if(S.doing||(S.mode==='auto'&&!st.user))return; // a step is being done, or autopilot drives the buddy
-  const el=!st.chat&&!S.bye&&targetEl(st);if(!el)return Buddy.hide();   // nothing to point at: Zane is in the chat
+  const el=!st.chat&&!S.bye&&targetEl(st);if(!el)return Buddy.hide();   // nothing to point at: Neo is in the chat
   const g=el.dataset.g,swap=g.startsWith('task-')&&st.target!==g;
   const text=swap?`First, switch to ${{web:'the browser',tally:'TallyPrime',connector:'the Tally helper app'}[st.win]} here.`:line(st);
   Buddy.point(S.run+g+text,()=>$(`[data-g="${g}"]`),text,FAST);

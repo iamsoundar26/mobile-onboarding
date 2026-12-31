@@ -157,10 +157,7 @@ svJump=()=>{if(!isPhone())return svJumpP1();const t=$('#thread');let b=$('#pjump
   b.innerHTML=(m&&m.phase!=='run'&&m.phase!=='pick'?'Next step':'See the example')+' '+ic('arrow-down',16);b.hidden=!svHold||near;};
 addEventListener('scroll',e=>{if(e.target&&e.target.id==='thread'&&isPhone())svJump();},true);
 
-/* ---------- 20 + 21. safety and pricing: the facts still to give, as clear placeholders ---------- */
-const safeBodyP1=HELP.safe.body,priceBodyP1=HELP.price.body;
-HELP.safe.body=()=>isPhone()?safeBodyP1().replace('</ul>',`${li('map-pin','Where your data is stored','[LOCATION]')}${li('users','Who can see it','[ACCESS]')}${li('trash-2','How to delete it','[PROCESS]')}</ul>`):safeBodyP1();
-HELP.price.body=()=>isPhone()?`<ul class="fql">${li('circle-check','No card during setup','You can set up and connect Tally without a card.')}</ul><div class="hgap"><b>Price and trial</b><small>[PRICE AND TRIAL TERMS]</small></div>`:priceBodyP1();
+/* 20 + 21: safety and pricing now have real facts (help.js, demo.js), so a phone shows the same cards as a computer */
 Object.entries({'map-pin':'<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   'trash-2':'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',

@@ -46,7 +46,7 @@ body:has(#vtog) #ai #dmbar{padding-left:0}
 #helpd header{display:flex;align-items:center;gap:12px;padding:16px 16px 12px 20px;border-bottom:1px solid var(--line)}
 #helpd header h2{flex:1;font-size:18px;line-height:26px;font-weight:600;margin:0}
 #helpd .fqb{overflow:auto;padding:16px 20px;display:grid;gap:14px}
-#helpd footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:12px 20px 16px;border-top:1px solid var(--line)}
+#helpd footer{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:16px 20px;border-top:1px solid var(--line)}
 .fql{list-style:none;display:grid;gap:14px;margin:0;padding:0}
 .fql li{display:flex;gap:12px;align-items:flex-start}
 .fql .dmti{flex:none;margin:0}
@@ -61,7 +61,8 @@ body:has(#vtog) #ai #dmbar{padding-left:0}
 .hgap small{color:#6B4B00;font-size:13px;line-height:19px}
 @keyframes hlpin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #helpd.sheet{align-items:flex-end;padding:0}
-#helpd.sheet section{width:100%;max-height:88%;border-radius:16px 16px 0 0;padding-bottom:12px}
+#helpd.sheet section{width:100%;max-height:88%;border-radius:16px 16px 0 0;padding-bottom:max(0px,calc(env(safe-area-inset-bottom) - 8px))}
+#helpd.sheet header{padding:12px 7px 12px 20px}   /* 16px above and below the icon; the ✕ lines up with the boxes under it */
 #helpd.sheet footer .btn{flex:1 1 auto}
 @media(prefers-reduced-motion:reduce){
 #helpd section{animation:none}
@@ -72,3 +73,11 @@ body:has(#vtog) #ai #dmbar{padding-left:0}
 #dmbar .link{white-space:nowrap}
 /* the example screen inside a row or the panel: never wider than its row */
 .wfp{min-width:0;max-width:100%}
+
+/* 30 Dec: Pricing: two boxes, the free week in blue and the lifetime part in green */
+.trc{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.trc li{padding:16px;border-radius:12px;background:var(--acc);border:1px solid #D9DEFA}
+.trc b{display:block;font-size:16px;line-height:24px;font-weight:600;color:var(--p)}
+.trc p{margin:2px 0 0;text-wrap:balance;font-size:14px;line-height:20px;color:#5E6170}
+.trc .life{background:#F1FBF1;border-color:#CDEBCD}
+.trc .life b{color:#056302}

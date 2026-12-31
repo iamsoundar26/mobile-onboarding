@@ -21,7 +21,7 @@
 #ai .obsaid{gap:8px}
 #ai .obsaid .link{font-size:var(--t-meta);color:var(--mut);padding:4px 6px}
 #ai .say.think{font-size:var(--t-body);color:var(--mut)}
-/* Zane's face, smaller, beside the message */
+/* Neo's face, smaller, beside the message */
 #ai .obface{width:28px;height:28px;left:-44px;top:-2px}
 /* choices and buttons */
 #ai .obo{gap:8px}

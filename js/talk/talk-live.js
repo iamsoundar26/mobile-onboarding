@@ -1,4 +1,4 @@
-/* 28 Dec 2026: a real call with Zane (Gemini Live, free plan). On this computer it needs talk-config.js; on the public page talk-public.js turns it on, with limits.
+/* 28 Dec 2026: a real call with Neo (Gemini Live, free plan). On this computer it needs talk-config.js; on the public page talk-public.js turns it on, with limits.
    Without them, or if anything fails, the recorded call in talk.js is used.
    The Gemini key is never here: ../zane-live/Code.gs keeps it, gives a pass for one call, and saves the questions to the Google Sheet. */
 if(['127.0.0.1','localhost'].includes(location.hostname))document.write('<script src="talk-config.js"><\/script>');
@@ -13,11 +13,11 @@ const LiveTalk=(()=>{
 
   function shell(){
     for(const e of document.body.children)if(!e.inert){e.inert=true;e._lk=1;}
-    el=document.createElement('div');el.id='ztalk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Talk to Zane');document.body.append(el);
+    el=document.createElement('div');el.id='ztalk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Talk to Neo');document.body.append(el);
     history.pushState({talk:1},'');pushed=true;}
   const face=`<div class="tkf"><i></i><i></i><span class="obface">${palSVG()}</span></div>`;
   function ask(why){const w=WHY[why],pub=ZLIVE.pub,again=!(pub&&why==='limit');el.dataset.st='';
-    el.innerHTML=`<header><span class="dmsample">${pub?'Beta':'Team test'}</span><p>Your mic is off.</p></header><div class="tkask">${face}<h2 class="tkst" tabindex="-1">${w?w[0]:'Talk to Zane'}</h2><p>${w?w[1]:'Ask about setup, safety or how it works.'}</p>
+    el.innerHTML=`<header><span class="dmsample">${pub?'Beta':'Team test'}</span><p>Your mic is off.</p></header><div class="tkask">${face}<h2 class="tkst" tabindex="-1">${w?w[0]:'Talk to Neo'}</h2><p>${w?w[1]:'Ask about setup, safety or how it works.'}</p>
       <p class="tkok">This call is with an AI. We save your questions to improve our answers. ${pub?'It runs on Google Gemini, and Google may review what you say to improve its products. Please don’t share names, numbers or anything private.':'Please don’t share real customer details.'}</p></div>
       <footer class="tkgo">${again?`<button type="button" class="btn" data-a="lvStart">${ic('mic',18)}${w?'Try again':'Start the call'}</button>`:''}<button type="button" class="btn o" data-a="lvDemo">Play a recorded example</button><button type="button" class="link" data-a="lvClose">Not now</button></footer>`;
     q('h2').focus({preventScroll:true});}
@@ -48,27 +48,27 @@ const LiveTalk=(()=>{
         w.onmessage=e=>{const m=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data));if(m.setupComplete){clearTimeout(late);ok();}else if(!k.done)hear(k,m);};
         w.onclose=()=>{clearTimeout(late);no(Error('drop'));if(k.t0&&!k.done)fail(k,'drop');};});
       if(k.done)return;
-      k.t0=Date.now();k.cap=setTimeout(()=>finish(k,null),r.minutes*60000);q('.tkmic').textContent='Your mic is on.';state('Zane is listening','u');track('Live call with Zane started');pev('live_started',{call:k.id});
+      k.t0=Date.now();k.cap=setTimeout(()=>finish(k,null),r.minutes*60000);q('.tkmic').textContent='Your mic is on.';state('Neo is listening','u');track('Live call with Neo started');pev('live_started',{call:k.id});
       const src=k.ac.createMediaStreamSource(k.mic),rec=new AudioWorkletNode(k.ac,'zrec'),off=k.ac.createGain();off.gain.value=0;src.connect(rec);rec.connect(off);off.connect(k.ac.destination);
       rec.port.onmessage=e=>{if(!k.done)send(k,{realtimeInput:{audio:{data:b64(k.mute?new ArrayBuffer(1280):e.data),mimeType:'audio/pcm;rate=16000'}}});};   // muted: silence, so the call stays open
       send(k,{realtimeInput:{text:'The person has just joined the call. Greet them in one short sentence and ask what they would like to know.'}});
     }catch(e){if(!k.done)fail(k,WHY[e.message]?e.message:'other');}}
 
   function line(k,who,t){let l=k.turns.at(-1);
-    if(!l||l.who!==who){l={who,text:''};k.turns.push(l);l.p=document.createElement('p');l.p.className='tkb '+who;l.p.innerHTML=`<b>${who==='z'?'Zane':'You'}</b><span></span>`;q('.tkl').append(l.p);}
+    if(!l||l.who!==who){l={who,text:''};k.turns.push(l);l.p=document.createElement('p');l.p.className='tkb '+who;l.p.innerHTML=`<b>${who==='z'?'Neo':'You'}</b><span></span>`;q('.tkl').append(l.p);}
     l.text+=t;l.p.lastChild.textContent=l.text.trim();const b=q('.tkl');b.scrollTop=b.scrollHeight;}
   function hear(k,m){const s=m.serverContent;
     if(s){
-      if(s.interrupted){k.play.forEach(n=>{n.onended=null;n.stop();});k.play.clear();k.at=0;state('Zane is listening','u');}
+      if(s.interrupted){k.play.forEach(n=>{n.onended=null;n.stop();});k.play.clear();k.at=0;state('Neo is listening','u');}
       if(s.inputTranscription&&s.inputTranscription.text)line(k,'u',s.inputTranscription.text);
       if(s.outputTranscription&&s.outputTranscription.text)line(k,'z',s.outputTranscription.text);
       for(const p of s.modelTurn&&s.modelTurn.parts||[])if(p.inlineData)sound(k,p.inlineData.data);}
     if(m.toolCall)for(const f of m.toolCall.functionCalls||[]){send(k,{toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{result:'ok'}}]}});
       const v={send_setup_link:'wa',talk_to_person:'demo'}[f.name];if(v&&!k.go){k.go=v;leave(k);}}}
   function sound(k,d){const s=atob(d),n=s.length>>1,b=k.ac.createBuffer(1,n,24000),f=b.getChannelData(0);for(let i=0;i<n;i++){const v=s.charCodeAt(2*i)|s.charCodeAt(2*i+1)<<8;f[i]=(v>32767?v-65536:v)/32768;}
-    const a=k.ac.createBufferSource();a.buffer=b;a.connect(k.ac.destination);k.at=Math.max(k.at,k.ac.currentTime+.06);a.start(k.at);k.at+=b.duration;k.play.add(a);state('Zane is talking','z');
-    a.onended=()=>{k.play.delete(a);if(!k.play.size&&!k.done)state('Zane is listening','u');};}
-  /* let Zane finish the sentence, then move on (8 seconds at most) */
+    const a=k.ac.createBufferSource();a.buffer=b;a.connect(k.ac.destination);k.at=Math.max(k.at,k.ac.currentTime+.06);a.start(k.at);k.at+=b.duration;k.play.add(a);state('Neo is talking','z');
+    a.onended=()=>{k.play.delete(a);if(!k.play.size&&!k.done)state('Neo is listening','u');};}
+  /* let Neo finish the sentence, then move on (8 seconds at most) */
   function leave(k){const t=Date.now();let quiet=0;const i=setInterval(()=>{if(k.done)return clearInterval(i);quiet=k.play.size?0:quiet+1;if(quiet>=6||Date.now()-t>8000){clearInterval(i);finish(k,k.go);}},200);}
 
   function drop(k){k.done=true;clearTimeout(k.cap);if(k.mic)k.mic.getTracks().forEach(t=>t.stop());if(k.ws){k.ws.onclose=null;k.ws.close(1000);}k.play.forEach(n=>{n.onended=null;try{n.stop();}catch(e){}});if(k.ac&&k.ac.state!=='closed')k.ac.close();}

@@ -16,7 +16,7 @@ const GOALS=[['bills','Record purchase bills','file-text',/bill|purchase|vendor/
 const WHERE=[['here','Yes, on this computer','monitor',/^(yes|yeah|yep|haan)\b|\b(this|here|same)\b/i],['other','No, on another computer','monitor-check',/^no\b|\b(other|another|office|server)\b/i],['cloud','It’s on the cloud','cloud',/cloud|hosted|remote/i],['ca','My accountant has it','user-plus',/accountant|\bca\b/i]];
 const label=(list,v)=>(list.find(x=>x[0]===v)||[0,v])[1];
 
-/* ---------- what Zane asks, what the user answered, and the controls ---------- */
+/* ---------- what Neo asks, what the user answered, and the controls ---------- */
 const OB=[null,
  {ask:o=>[`Hi${o.name?' '+esc(o.name.split(' ')[0]):''}, I’m ${NAME}. I’ll set up AI Accountant with you, and I’ll stay with you after that.`,'What would you like off your plate first?'],
   said:o=>label(GOALS,o.goal),
@@ -32,7 +32,7 @@ const OB=[null,
 
 /* questions people ask before they trust us */
 const OBQA=[[/(safe|secur|privacy|private|read|delete|change)/i,'Setup only reads your Tally. After that, nothing goes into Tally without your OK.']
-,[/(how long|time|minutes)/i,'There are two short questions, then we connect Tally. The sync depends on how much data you have, so I won’t guess.'],[/(helper|connector|install|download)/i,'The Tally helper app is a small app for the computer that has Tally. It lets AI Accountant read your Tally.'],[/(price|cost|pay|free)/i,'I don’t have prices here. I won’t ask for a card during setup.'],[/(who|what) are you|your name|human|robot|\bai\b/i,`I’m ${NAME}, your assistant in AI Accountant. I’m software, not a person. I’ll help with setup and with your daily work.`]];
+,[/(how long|time|minutes)/i,'There are two short questions, then we connect Tally. The sync depends on how much data you have, so I won’t guess.'],[/(helper|connector|install|download)/i,'The Tally helper app is a small app for the computer that has Tally. It lets AI Accountant read your Tally.'],[/(price|cost|pay|free)/i,'It’s free for 7 days. You can use the accounting bot and accounting dashboard for life. I won’t ask for a card during setup.'],[/(who|what) are you|your name|human|robot|\bai\b/i,`I’m ${NAME}, your assistant in AI Accountant. I’m software, not a person. I’ll help with setup and with your daily work.`]];
 
 /* ---------- pages ---------- */
 let tst=0;const turn=n=>{tst=(n+3)%3;const a=$('.au');if(a)a.dataset.n=tst;};
@@ -128,7 +128,7 @@ if(o.where==='ca'&&!isMail((o.ca||'').trim())){o.err.ca='Please enter a valid em
   /* the same setup in two ways; what is already done stays done when the user switches */
   toChat:()=>{S.page='welcome';},
   obChat:()=>{const o=S.ob,ready=billsOn();if(ready){o.done=true;}
-    Object.assign(S,{manual:false,chatSetup:true,voucherModal:false,mode:o.done?o.mode:null,page:'welcome'});track(ready?'Asked for Zane':'Back to the chat');},
+    Object.assign(S,{manual:false,chatSetup:true,voucherModal:false,mode:o.done?o.mode:null,page:'welcome'});track(ready?'Asked for Neo':'Back to the chat');},
   obAsk:()=>{const o=S.ob,q=(o.text||'').trim();if(!q||o.busy)return;
     const ques=/\?$|^(what|why|how|is|are|who|do|does|can|will|where)\b/i.test(q),hit=OBQA.find(x=>x[0].test(q));
     if(ques)return reply(q,hit?hit[1]:'I can’t answer that yet. I know about safety, the Tally helper app and these questions.');

@@ -1,6 +1,6 @@
-/* Zane, a soft blue cloud that travels with a blue arrow. The arrow points, the cloud reacts. Same drawing as version 8.
+/* Neo, a soft blue cloud that travels with a blue arrow. The arrow points, the cloud reacts. Same drawing as version 8.
    The arrow and its flight (arc, 0.6-1.4s, size pulse) are ported from Clicky, MIT, see LICENSE-clicky.txt. */
-const NAME='Zane';
+const NAME='Neo';
 const MOODS={ // eyes, brows, mouth path, tilt, when it is used
   calm:    ['open','none','',0,'Nothing to do yet. Eyes follow your mouse.'],
   point:   ['open','none','M33 43q4.5 4 9 0',0,'Showing you where to click.'],
@@ -51,7 +51,7 @@ const Buddy=(()=>{
   const draw=(lean=0,s=1,rot=-35)=>{el.style.transform=`translate(${x-6}px,${y-4}px)`;el.classList.toggle('up',y+SZ>innerHeight);tri.style.transform=`rotate(${rot}deg) scale(${s})`;body.style.transform=`rotate(${lean}deg) scale(${s})`;};
   const quiet=()=>{bub.className='bub';txt.textContent=rest.textContent='';act.innerHTML='';typed++;side=null;spot.style.display='none';};
   let side=null,looked=0;
-  /* four places around Zane; take the first that does not hide another button. Looked at a few times a second, not every frame. */
+  /* four places around Neo; take the first that does not hide another button. Looked at a few times a second, not every frame. */
   function place(){
     const w=bub.offsetWidth,h=bub.offsetHeight,n=mode==='point'&&get(),r=n&&n.getBoundingClientRect(),up=r?r.top-y-h-10:-h-6;
     const at={br:[SZ-2,18],bl:[-w-6,18],tr:[y+SZ>innerHeight?SZ:4,up],tl:[-w+20,up]};

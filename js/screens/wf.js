@@ -1,4 +1,4 @@
-/* 24 Dec (later): on a phone, the example plays as a small product screen, taken from "Zane real workflows":
+/* 24 Dec (later): on a phone, the example plays as a small product screen, taken from "Neo real workflows":
    a row of stage boxes, one short line for what is happening, and the bill, statement or invoice moving underneath.
    Tap the screen to go faster. Tap a stage box to jump to it. Desktop keeps the accordion.
    The screen sits in its own shadow root, so its styles never touch the chat's. */

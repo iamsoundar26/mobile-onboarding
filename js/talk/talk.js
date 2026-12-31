@@ -1,10 +1,10 @@
 /* 28 Dec 2026, phone only. After the example:
    1. Every example ends on the same screen: send the setup link to your computer (WhatsApp, email, copy).
       Inviting the accountant is a quiet link under it. Talk is in the bar at the bottom.
-   2. "Talk to Zane": a scripted, recorded conversation of about 30 seconds that ends with the link on WhatsApp.
-      The microphone is never used. Zane only says what is already confirmed; he has no price, so he says so.
+   2. "Talk to Neo": a scripted, recorded conversation of about 30 seconds that ends with the link on WhatsApp.
+      The microphone is never used. Neo only says what is already confirmed; the free trial is from Soundar (30 Dec).
    3. From the talk, a person is one tap away: pick a time for a demo call.
-   The clips are assets/audio/talk/1.m4a to 9.m4a (Kokoro on this computer: Zane = am_fenrir, the customer = hf_alpha). Change a line here = record it again. */
+   The clips are assets/audio/talk/1.m4a to 9.m4a (Kokoro on this computer: Neo = am_fenrir, the customer = hf_alpha). Change a line here = record it again. */
 Object.entries({'phone-off':'<path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/><path d="M22 2 2 22"/>',
   'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/>'}).forEach(([k,v])=>{if(!ICONS[k])ICONS[k]=v;});
 
@@ -33,8 +33,8 @@ phoneEnd=()=>{const m=dm();if(m.where!=='demo')return phoneEndTalk();const c=m.c
     ${btns('<button class="btn" data-a="pPick" data-v="wa">Send me the setup link</button>','<button class="btn o" data-a="pSlot" data-v="">Change the time</button>')}<p class="mut sm">Prototype: nothing is really booked.</p>`;};
 
 /* ---------- 2. the talk ---------- */
-const TALK=[['z','Hi, I’m Zane. What would you like to know before we connect your Tally?'],['u','Will this change anything in my Tally?'],['z','No. Setup only reads your Tally. Nothing goes in without your OK.'],
-  ['u','And what does it cost?'],['z','I don’t have the price yet, so I won’t guess. You don’t need a card to set up.'],['u','Okay. My Tally is on the office computer.'],
+const TALK=[['z','Hi, I’m Neo. What would you like to know before we connect your Tally?'],['u','Will this change anything in my Tally?'],['z','No. Setup only reads your Tally. Nothing goes in without your OK.'],
+  ['u','And what does it cost?'],['z','It’s free for 7 days. You can use the accounting bot and accounting dashboard for life. For the rest, you pick a plan.'],['u','Okay. My Tally is on the office computer.'],
   ['z','Shall I send the setup link to your WhatsApp? You can open it on that computer.'],['u','Yes, send it.'],['z','Done. The link is ready on WhatsApp. Open it on the computer that has Tally.']];
 const Talk=(()=>{let el=null,au=null,tok=0,mute=false,from=null,timer=0,next=null,pushed=false;
   const q=s=>el.querySelector(s),state=(t,c)=>{q('.tkst').textContent=t;el.dataset.st=c;};
@@ -45,20 +45,20 @@ const Talk=(()=>{let el=null,au=null,tok=0,mute=false,from=null,timer=0,next=nul
     au.onended=end;au.onerror=slow;au.src=`assets/audio/talk/${i+1}.m4a`;au.muted=mute;au.play().then(()=>{if(!done)timer=setTimeout(end,15000);},slow);});
   async function run(){const id=++tok;
     for(let i=0;i<TALK.length;i++){const[w,t]=TALK[i];if(id!==tok)return;
-      state(w==='z'?'Zane is talking':'Zane is listening',w);
-      const p=document.createElement('p');p.className='tkb '+w;p.innerHTML=`<b>${w==='z'?'Zane':'You'}</b><span>${esc(t)}</span>`;q('.tkl').append(p);q('.tkl').scrollTo({top:q('.tkl').scrollHeight,behavior:calm()?'auto':'smooth'});
+      state(w==='z'?'Neo is talking':'Neo is listening',w);
+      const p=document.createElement('p');p.className='tkb '+w;p.innerHTML=`<b>${w==='z'?'Neo':'You'}</b><span>${esc(t)}</span>`;q('.tkl').append(p);q('.tkl').scrollTo({top:q('.tkl').scrollHeight,behavior:calm()?'auto':'smooth'});
       await say(i,t,id);if(id!==tok)return;await nap(350);}
-    if(id!==tok)return;state('Link ready','ok');track('Talked to Zane to the end');pev('talk_finished');await nap(700);if(id!==tok)return;close();A.pPick('wa');render();}
+    if(id!==tok)return;state('Link ready','ok');track('Talked to Neo to the end');pev('talk_finished');await nap(700);if(id!==tok)return;close();A.pPick('wa');render();}
   function close(){if(!el)return;tok++;clearTimeout(timer);au.onended=au.onerror=null;au.pause();el.remove();el=null;for(const e of document.body.children)if(e._tk){e.inert=false;delete e._tk;}
     if(pushed){pushed=false;history.back();}
     const b=$('#ai [data-a=pTalk]');if(b)b.focus({preventScroll:true});}
   function open(){if(el)return;Human.stop();au=au||new Audio();mute=false;
     for(const e of document.body.children)if(!e.inert){e.inert=true;e._tk=1;}
-    el=document.createElement('div');el.id='ztalk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Talk to Zane');
+    el=document.createElement('div');el.id='ztalk';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Talk to Neo');
     el.innerHTML=`<header><span class="dmsample">Example only</span><p>Recorded. Your mic is off.</p></header><div class="tkf"><i></i><i></i><span class="obface">${palSVG()}</span></div><p class="tkst" role="status"></p><div class="tkl" aria-live="polite"></div>
       <footer><div class="tkc"><button type="button" data-a="tkMute" aria-pressed="false">${ic('volume-2',22)}<span>Sound on</span></button><button type="button" class="end" data-a="tkEnd">${ic('phone-off',22)}<span>End</span></button><button type="button" data-a="tkType">${ic('circle-help',22)}<span>Read answers</span></button></div>
       <button type="button" class="link" data-a="tkDemo">Talk to a person instead</button></footer>`;
-    document.body.append(el);history.pushState({talk:1},'');pushed=true;q('.end').focus({preventScroll:true});track('Opened Talk to Zane');pev('talk_opened');run();}
+    document.body.append(el);history.pushState({talk:1},'');pushed=true;q('.end').focus({preventScroll:true});track('Opened Talk to Neo');pev('talk_opened');run();}
   addEventListener('popstate',()=>{if(el&&pushed){pushed=false;close();}});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&el)close();});
   document.addEventListener('visibilitychange',()=>{if(!el)return;if(document.hidden)au.pause();else if(au.src&&!au.ended)au.play().catch(()=>{});});
@@ -81,8 +81,8 @@ const pTitleTalk=pTitle;pTitle=()=>{pTitleTalk();const m=dm();if(isPhone()&&m&&m
 const phoneEndClean=phoneEnd;
 phoneEnd=()=>phoneEndClean().replace(/<div class="prem[\s\S]*?(?=<details class="pprev")/,'').replace(/<details class="pprev"[\s\S]*?<\/details>/,'').replace(/<p class="mut sm">Prototype: nothing is really sent\.<\/p>/,'');
 
-/* 28 Dec: Talk is in the bar at the bottom, with Zane's face, so it doesn't look like the other two. Hidden while an example plays. */
+/* 28 Dec: Talk is in the bar at the bottom, with Neo's face, so it doesn't look like the other two. Hidden while an example plays. */
 const helpRowTalk=helpRow;
 helpRow=()=>{helpRowTalk();const r=$('#helprow');if(!r||!isPhone())return;
-  if(!r.querySelector('.htalk')){r.querySelector('.hx span').textContent='Examples';r.insertAdjacentHTML('beforeend',`<button type="button" class="htalk ptalk" data-a="pTalk"><span class="obface" aria-hidden="true">${palSVG()}</span><span>Talk<i> to Zane</i></span></button>`);r.classList.add('h3');}
+  if(!r.querySelector('.htalk')){r.querySelector('.hx span').textContent='Examples';r.insertAdjacentHTML('beforeend',`<button type="button" class="htalk ptalk" data-a="pTalk"><span class="obface" aria-hidden="true">${palSVG()}</span><span>Talk<i> to Neo</i></span></button>`);r.classList.add('h3');}
   const m=dm(),b=r.querySelector('.htalk'),off=!!m&&m.phase==='run';b.hidden=off;r.classList.toggle('h3',!off);};
